@@ -1,41 +1,41 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Earuva Teja | Python Backend and Full-Stack Developer</title>
-<meta name="description" content="Python developer building REST APIs and web apps with Django, DRF, FastAPI, React and Next.js. Based in Hyderabad, Telangana." />
-<link rel="canonical" href="https://earuvateja.github.io/" />
+<meta name="description" content="Python developer building REST APIs and web apps with Django, Django REST Framework, FastAPI, React and Next.js. Based in Hyderabad, Telangana." />
 <meta name="author" content="Earuva Teja" />
 <meta name="theme-color" content="#0A0B0F" />
+<link rel="canonical" href="https://earuvateja.github.io/" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Earuva Teja Portfolio" />
+<meta property="og:site_name" content="Earuva Teja" />
 <meta property="og:title" content="Earuva Teja | Python Backend and Full-Stack Developer" />
-<meta property="og:description" content="Django, DRF, FastAPI, React and Next.js. Portfolio of Earuva Teja." />
+<meta property="og:description" content="Django, Django REST Framework, FastAPI, React and Next.js. Portfolio of Earuva Teja." />
 <meta property="og:url" content="https://earuvateja.github.io/" />
 <meta property="og:image" content="https://earuvateja.github.io/src/png/footer-anime.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Earuva Teja","jobTitle":"Python Backend and Full-Stack Developer","email":"mailto:earuvateja@gmail.com","url":"https://earuvateja.github.io/","sameAs":["https://github.com/EaruvaTeja","https://www.linkedin.com/in/earuva-teja-5b5146298"],"alumniOf":"Kakatiya University College of Engineering and Technology","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"}}
+{"@context":"https://schema.org","@type":"Person","name":"Earuva Teja","jobTitle":"Python Backend and Full-Stack Developer","email":"mailto:earuvateja@gmail.com","telephone":"+919100159469","url":"https://earuvateja.github.io/","sameAs":["https://github.com/EaruvaTeja","https://www.linkedin.com/in/earuva-teja-5b5146298"],"alumniOf":"Kakatiya University College of Engineering and Technology","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500..800&family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&display=swap" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232DE2D6'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='800' text-anchor='middle' fill='%230A0B0F'%3EET%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500..800&family=Manrope:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232DE2D6'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='800' text-anchor='middle' fill='%230A0B0F'%3EET%3C/text%3E%3C/svg%3E" />
 <link rel="preload" href="src/png/footer-anime.png" as="image" fetchpriority="high" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Background: grid revealed by a spotlight that follows the pointer -->
-<div class="bg" aria-hidden="true"><div class="bg__grid"></div><div class="bg__glow"></div><div class="bg__veil"></div></div>
+<!-- Ambient background: drifting light, grain, pointer spotlight -->
+<div class="bg" aria-hidden="true"><i class="bg__orb bg__orb--a"></i><i class="bg__orb bg__orb--b"></i><i class="bg__spot"></i><i class="bg__grain"></i></div>
 
 <!-- Loader -->
 <div class="loader" id="loader" role="status" aria-label="Loading portfolio">
   <div class="loader__half loader__half--top"></div>
   <div class="loader__half loader__half--bottom"></div>
-  <div class="loader__hair" id="hair" aria-hidden="true"></div>
+  <div class="loader__hair" id="loaderHair" aria-hidden="true"></div>
   <div class="loader__inner">
     <img class="loader__char" id="loaderChar" src="src/png/footer-anime.png" alt="" width="1024" height="1536" />
     <div class="loader__count" id="loaderCount" aria-hidden="true">000</div>
@@ -46,56 +46,84 @@
 <!-- Pointer -->
 <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span><span class="cursor__label" id="cursorLabel"></span></div>
 
-<!-- Progress + nav -->
+<!-- Progress + navigation -->
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="container nav__inner">
-    <a class="wordmark" href="#home" aria-label="Earuva Teja, back to top"><span class="wordmark__mark" aria-hidden="true">ET</span>Earuva Teja</a>
+    <a class="wordmark" href="#home" aria-label="Earuva Teja, back to top"><span class="wordmark__mark" aria-hidden="true">ET</span><span>Earuva Teja</span></a>
     <nav class="nav__links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav__tools">
-      <button class="kbd-btn" id="paletteBtn" type="button" aria-haspopup="dialog" aria-label="Quick jump, shortcut Control or Command K">
+      <button class="pill-btn" id="paletteBtn" type="button" aria-haspopup="dialog" aria-label="Quick jump. Shortcut: Control or Command K">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <span class="kbd-label">Quick jump</span><span class="kbd" aria-hidden="true">⌘K</span>
+        <span class="pill-btn__label">Quick jump</span><kbd aria-hidden="true">⌘K</kbd>
       </button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light and dark theme">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
       <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn background sound on">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
       </button>
-      <a class="btn-resume" href="src/pdf/EaruvaTeja_Resume.pdf" download>Resume</a>
+      <a class="btn btn--solid btn--sm" href="src/pdf/EaruvaTeja_Resume.pdf" download>Resume</a>
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
       </button>
     </div>
   </div>
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" aria-hidden="true">
-  <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  <a href="#about"><span>01</span>About</a><a href="#experience"><span>02</span>Experience</a><a href="#work"><span>03</span>Work</a><a href="#skills"><span>04</span>Skills</a><a href="#education"><span>05</span>Education</a><a href="#contact"><span>06</span>Contact</a>
 </nav>
-<nav class="rail" aria-label="Page sections">
-  <a href="#about"><span>About</span></a><a href="#experience"><span>Experience</span></a><a href="#work"><span>Work</span></a><a href="#skills"><span>Skills</span></a><a href="#education"><span>Education</span></a><a href="#contact"><span>Contact</span></a>
-</nav>
+<nav class="rail" aria-label="Page sections"><ol>
+  <li><a href="#about"><span class="rail__t">About</span><span class="rail__n">01</span></a></li>
+  <li><a href="#experience"><span class="rail__t">Experience</span><span class="rail__n">02</span></a></li>
+  <li><a href="#work"><span class="rail__t">Work</span><span class="rail__n">03</span></a></li>
+  <li><a href="#skills"><span class="rail__t">Skills</span><span class="rail__n">04</span></a></li>
+  <li><a href="#education"><span class="rail__t">Education</span><span class="rail__n">05</span></a></li>
+  <li><a href="#contact"><span class="rail__t">Contact</span><span class="rail__n">06</span></a></li>
+</ol></nav>
 
 <!-- Quick jump -->
 <dialog class="palette" id="palette" aria-label="Quick jump">
   <div class="palette__head">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input class="palette__input" id="pInput" type="text" placeholder="Search sections and actions" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pList" aria-autocomplete="list" aria-activedescendant="" />
+    <input class="palette__input" id="pInput" type="text" placeholder="Jump to a section or run an action" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pList" aria-autocomplete="list" aria-activedescendant="" />
     <button class="palette__close" id="pClose" type="button">Esc</button>
   </div>
   <div class="palette__body"><ul id="pList" role="listbox" aria-label="Results"></ul></div>
-  <div class="palette__foot">
-    <span><span class="kbd">↑</span><span class="kbd">↓</span> move</span>
-    <span><span class="kbd">↵</span> open</span>
-    <span><span class="kbd">esc</span> close</span>
+  <div class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+</dialog>
+
+
+<!-- Keyboard shortcuts -->
+<dialog class="shortcuts" id="shortcuts" aria-labelledby="shortcutsTitle">
+  <div class="shortcuts__inner">
+    <div class="shortcuts__head"><h3 id="shortcutsTitle">Keyboard shortcuts</h3><button class="case__close" id="shortcutsClose" type="button" aria-label="Close shortcuts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <dl class="shortcuts__list">
+      <div><dt><kbd>Ctrl</kbd> + <kbd>K</kbd></dt><dd>Quick jump</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Quick jump</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>This sheet</dd></div>
+      <div><dt><kbd>T</kbd></dt><dd>Toggle theme</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Toggle sound</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Move between skill groups</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Close any dialog or menu</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<!-- Project case dialog -->
+<dialog class="case" id="caseDlg" aria-labelledby="caseTitle">
+  <div class="case__inner">
+    <button class="case__close" id="caseClose" type="button" aria-label="Close project details">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="case__meta" id="caseMeta"></p>
+    <h3 class="case__title" id="caseTitle"></h3>
+    <p class="case__desc" id="caseDesc"></p>
+    <div class="tags" id="caseTags"></div>
+    <a class="btn btn--solid" id="caseLink" href="#" target="_blank" rel="noopener">Open repository
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </div>
 </dialog>
 
@@ -103,214 +131,208 @@
 
 <!-- HERO -->
 <section class="hero" id="home" aria-label="Introduction">
-  <div class="container hero__grid">
-    <div>
-      <p class="hero__kicker" data-reveal><span class="pulse" aria-hidden="true"></span>Hyderabad, Telangana</p>
+  <div class="hero__grid container">
+    <div class="hero__copy">
+      <p class="hero__kicker reveal"><span class="live" aria-hidden="true"></span>Hyderabad, Telangana · Open to roles</p>
       <h1 class="name" aria-label="Earuva Teja">
-        <span class="name__line" aria-hidden="true">
-          <span class="name__l"><span class="name__g">E</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__l"><span class="name__g">r</span></span><span class="name__l"><span class="name__g">u</span></span><span class="name__l"><span class="name__g">v</span></span><span class="name__l"><span class="name__g">a</span></span>
-        </span>
-        <span class="name__line" aria-hidden="true">
-          <span class="name__l"><span class="name__g">T</span></span><span class="name__l"><span class="name__g">e</span></span><span class="name__l"><span class="name__g">j</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__l"><span class="name__g">.</span></span>
-        </span>
+        <span class="name__line" aria-hidden="true"><span class="name__l"><span class="name__g">E</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__l"><span class="name__g">r</span></span><span class="name__l"><span class="name__g">u</span></span><span class="name__l"><span class="name__g">v</span></span><span class="name__l"><span class="name__g">a</span></span></span>
+        <span class="name__line" aria-hidden="true"><span class="name__l"><span class="name__g">T</span></span><span class="name__l"><span class="name__g">e</span></span><span class="name__l"><span class="name__g">j</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__l name__dot"><span class="name__g">.</span></span></span>
       </h1>
-      <p class="hero__role" id="role" data-reveal>Python backend and full-stack developer</p>
-      <p class="hero__lede" data-reveal>I build REST APIs, web apps and the data workflows behind them, using Django, DRF, FastAPI, React and Next.js.</p>
-      <div class="hero__actions" data-reveal>
-        <a class="btn btn--primary" href="#work" data-magnetic data-cursor="">View work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn--ghost btn--download" href="src/pdf/EaruvaTeja_Resume.pdf" download data-magnetic>Download resume
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 12l6 6 6-6M4 20h16"/></svg></a>
+      <p class="hero__role" id="role">Python backend and full-stack developer</p>
+      <p class="hero__lede reveal">I build REST APIs, web apps and the data workflows behind them, using Django, Django REST Framework, FastAPI, React and Next.js.</p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--solid" href="#work" data-magnetic>View work <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="src/pdf/EaruvaTeja_Resume.pdf" download data-magnetic>Download resume</a>
       </div>
-      <div class="hero__meta" data-reveal>
-        <div><strong>B.Tech CS, 2025</strong>Kakatiya University</div>
-        <div><strong>Python stack</strong>Django, DRF, FastAPI</div>
-        <div><strong>Open to</strong>Backend or full-stack roles</div>
-      </div>
+      <dl class="hero__facts reveal">
+        <div><dt>Degree</dt><dd>B.Tech CS, 2025</dd></div>
+        <div><dt>Core stack</dt><dd>Django, DRF, FastAPI</dd></div>
+        <div><dt>Looking for</dt><dd>Backend or full-stack</dd></div>
+      </dl>
     </div>
 
-    <div class="char" id="heroChar" data-reveal>
-      <div class="char__halo" aria-hidden="true"></div>
+    <div class="hero__art reveal">
+      <div class="halo" aria-hidden="true"></div>
       <div class="figure" data-figure>
         <div class="figure__stage">
-          <img class="figure__img" src="src/png/footer-anime.png" alt="Illustrated character with glasses and headphones. The eyes follow your cursor." width="1024" height="1536" />
+          <img class="figure__img" src="src/png/footer-anime.png" alt="Illustrated character with glasses and headphones. The eyes follow your pointer." width="1024" height="1536" />
           <span class="eye eye--l" aria-hidden="true"><span class="pupil"></span><span class="lid"></span></span>
           <span class="eye eye--r" aria-hidden="true"><span class="pupil"></span><span class="lid"></span></span>
         </div>
       </div>
-      <div class="char__badge" aria-hidden="true"><strong>Recent work</strong>APIs, dashboards, payments</div>
     </div>
   </div>
-  <a class="scroll-cue" href="#about" aria-label="Scroll to about">Scroll<span class="scroll-cue__bar" aria-hidden="true"></span></a>
+  <a class="scroll-cue" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>
 </section>
 
-<!-- MARQUEE -->
+<!-- MARQUEE: written once, cloned once by the script for a seamless loop -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track" id="marquee">
-    <span class="marquee__item">Django</span><span class="marquee__item">Django REST Framework</span><span class="marquee__item">FastAPI</span><span class="marquee__item">React.js</span><span class="marquee__item">Next.js</span><span class="marquee__item">Tailwind CSS</span><span class="marquee__item">MySQL</span><span class="marquee__item">JWT</span><span class="marquee__item">Razorpay</span><span class="marquee__item">Pandas</span>
+    <div class="marquee__group">
+      <span>Django</span><span>Django REST Framework</span><span>FastAPI</span><span>React.js</span><span>Next.js</span><span>Tailwind CSS</span><span>MySQL</span><span>JWT</span><span>Razorpay</span><span>Pandas</span>
+    </div>
   </div>
 </div>
 
 <!-- ABOUT -->
-<section id="about" aria-labelledby="about-h">
+<section id="about" class="sec" aria-labelledby="about-h">
+  <span class="ghost" aria-hidden="true">About</span>
   <div class="container">
-    <div class="head" data-reveal>
-      <span class="kicker">01 / About</span>
-      <h2 id="about-h" data-split>Clean APIs first. Interfaces that stay out of the way.</h2>
-    </div>
-    <div class="about__grid">
-      <p class="lead" id="lead">Python developer with hands-on experience building REST APIs and web applications with Django REST Framework and FastAPI, connected to React and Next.js frontends.</p>
-
-      <div class="card card--span-5 card--big" data-reveal data-spot>
-        <div>
-          <div class="card__label">Based in</div>
-          <div class="card__value">Hyderabad, Telangana</div>
-        </div>
+    <header class="sec-head reveal">
+      <span class="eyebrow">01 — About</span>
+      <h2 id="about-h" class="split">Clean APIs first. Interfaces that stay out of the way.</h2>
+    </header>
+    <p class="lead" id="lead">Python developer with hands-on experience building REST APIs and web applications with Django REST Framework and FastAPI, connected to React and Next.js frontends.</p>
+    <div class="bento">
+      <article class="card c-5 reveal" data-spot>
+        <span class="card__label">Based in</span>
+        <p class="card__value">Hyderabad, Telangana</p>
         <span class="status"><i aria-hidden="true"></i>Open to backend and full-stack Python roles</span>
-      </div>
-
-      <div class="card card--span-7" data-reveal data-spot>
-        <div class="about__body">
-          <p>I design relational data models in MySQL, secure endpoints with JWT authentication, and wire backends to frontends styled with Tailwind CSS and shadcn/ui. My recent work includes a full-stack food delivery platform with online payments and an order management system with role-based access.</p>
-          <p>I bring data analysis experience from an AI/ML internship and a Data Science certification, and I am looking for a backend or full-stack Python role where I can keep building and growing with a team.</p>
-        </div>
-      </div>
-
-      <div class="card card--span-4" data-reveal data-spot>
-        <div class="card__label">Degree</div>
-        <div class="card__value">B.Tech, Computer Science, 2025</div>
-      </div>
-      <div class="card card--span-4" data-reveal data-spot>
-        <div class="card__label">Currently</div>
-        <div class="card__value">M.Tech, 2026 to 2028</div>
-      </div>
-      <div class="card card--span-4 card--big" data-reveal data-spot>
-        <div class="card__label">Fare prediction model</div>
-        <div class="stat-num"><span data-count="18">18</span><small>%</small></div>
-        <div class="card__label">improvement over the baseline</div>
-      </div>
+      </article>
+      <article class="card c-7 reveal" data-spot>
+        <p>I design relational data models in MySQL, secure endpoints with JWT authentication, and wire backends to frontends styled with Tailwind CSS and shadcn/ui. My recent work includes a full-stack food delivery platform with online payments and an order management system with role-based access.</p>
+        <p>I bring data analysis experience from an AI/ML internship and a Data Science certification, and I am looking for a backend or full-stack Python role where I can keep growing with a team.</p>
+      </article>
+      <article class="card c-4 reveal" data-spot>
+        <span class="card__label">Degree</span>
+        <p class="card__value">B.Tech, Computer Science, 2025</p>
+      </article>
+      <article class="card c-4 reveal" data-spot>
+        <span class="card__label">Currently</span>
+        <p class="card__value">M.Tech, 2026 to 2028</p>
+      </article>
+      <article class="card c-4 card--stat reveal" data-spot>
+        <span class="card__label">Fare prediction model</span>
+        <p class="stat"><span data-count="18">18</span><small>%</small></p>
+        <span class="card__label">improvement over the baseline</span>
+      </article>
     </div>
   </div>
 </section>
 
+<!-- AT A GLANCE: every figure below comes from the resume -->
+<section class="glance" aria-label="At a glance">
+  <div class="container glance__grid">
+    <div class="glance__item reveal"><span class="glance__n" data-count="2">2</span><span class="glance__l">professional roles</span></div>
+    <div class="glance__item reveal"><span class="glance__n" data-count="5">5</span><span class="glance__l">featured projects</span></div>
+    <div class="glance__item reveal"><span class="glance__n" data-count="18">18</span><span class="glance__l">% over baseline in fare prediction</span></div>
+    <div class="glance__item reveal"><span class="glance__n" data-count="2028">2028</span><span class="glance__l">M.Tech completion year</span></div>
+  </div>
+</section>
+
 <!-- EXPERIENCE -->
-<section id="experience" aria-labelledby="exp-h">
+<section id="experience" class="sec" aria-labelledby="exp-h">
+  <span class="ghost" aria-hidden="true">Work life</span>
   <div class="container">
-    <div class="head" data-reveal>
-      <span class="kicker">02 / Experience</span>
-      <h2 id="exp-h" data-split>Where I have worked.</h2>
-    </div>
+    <header class="sec-head reveal">
+      <span class="eyebrow">02 — Experience</span>
+      <h2 id="exp-h" class="split">Where I have worked.</h2>
+    </header>
     <div class="timeline" id="timeline">
       <span class="timeline__rail" aria-hidden="true"></span>
       <span class="timeline__fill" id="timelineFill" aria-hidden="true"></span>
-
-      <article class="job" data-reveal>
-        <div class="job__top">
+      <article class="job reveal">
+        <header class="job__head">
           <div>
             <h3>AI/ML Engineer Intern</h3>
             <p class="job__co">tensorGo and Simplilearn</p>
           </div>
-          <span class="job__date">Oct 2026 to Dec 2026</span>
-        </div>
+          <span class="chip">Oct 2026 to Dec 2026</span>
+        </header>
         <ul class="job__list">
           <li>Cleaned, preprocessed and explored datasets with Python, Pandas, NumPy and Spark SQL, including feature engineering and EDA.</li>
           <li>Helped train and evaluate models with Scikit-learn, comparing them on accuracy, precision, recall and F1-score, and built Tableau dashboards for KPI reporting.</li>
           <li>Completed industry-aligned projects through the IBM-partnered Simplilearn program, earned the Data Scientist certification, and documented workflows for the team.</li>
         </ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Spark SQL</span><span class="tag">Tableau</span></div>
+        <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>XGBoost</span><span>Spark SQL</span><span>Tableau</span></div>
       </article>
-
-      <article class="job" data-reveal>
-        <div class="job__top">
+      <article class="job reveal">
+        <header class="job__head">
           <div>
             <h3>OSP Fiber Engineer</h3>
             <p class="job__co">AT&amp;T Green Field F2 Jobs, LCP Tech LLP</p>
           </div>
-          <span class="job__date">Dec 2025 to Oct 2026</span>
-        </div>
+          <span class="chip">Dec 2025 to Oct 2026</span>
+        </header>
         <ul class="job__list">
           <li>Prepared outside plant fiber designs and placement drawings for AT&amp;T Green Field F2 jobs in the fiber FTTH placement team.</li>
           <li>Used AutoCAD, Aramis and QGIS to create and update drawings and route data for new fiber builds.</li>
           <li>Coordinated with team members and reviewers to resolve review comments and meet delivery timelines.</li>
         </ul>
-        <div class="tags"><span class="tag">AutoCAD</span><span class="tag">QGIS</span><span class="tag">Aramis</span></div>
+        <div class="tags"><span>AutoCAD</span><span>QGIS</span><span>Aramis</span></div>
       </article>
     </div>
   </div>
 </section>
 
 <!-- WORK: pinned horizontal gallery on desktop, stacked on mobile -->
-<section id="work" aria-labelledby="work-h">
+<section id="work" class="sec sec--work" aria-labelledby="work-h">
   <div class="work-stage" id="workStage">
     <div class="container work-head">
-      <div class="head" data-reveal>
-        <span class="kicker">03 / Work</span>
-        <h2 id="work-h" data-split>Projects I have built end to end.</h2>
-      </div>
+      <header class="sec-head sec-head--tight reveal">
+        <span class="eyebrow">03 — Work</span>
+        <h2 id="work-h" class="split">Projects I have built end to end.</h2>
+      </header>
+      <div class="work-meta"><p class="work-hint" aria-hidden="true">Scroll to explore <span class="arrow">→</span></p><p class="work-index" aria-live="off"><span id="workIndex">01</span> / 05</p></div>
     </div>
-
     <div class="work-track" id="workTrack">
-      <article class="pcard" data-spot>
-        <div class="pcard__visual" aria-hidden="true"><span class="pcard__chip">Django · DRF · Razorpay</span><span class="pcard__mono">FD</span><pre class="excerpt"><code># stack excerpt, illustrative
+      <article class="pcard" data-spot data-title="Full-Stack Food Delivery Platform" data-date="Jul 2026 to Dec 2026" data-link="https://github.com/EaruvaTeja" data-stack="Django, DRF, MySQL, JWT, Razorpay, Next.js">
+        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">01</span><span class="pcard__mono">FD</span><pre class="excerpt"><code># stack excerpt, illustrative
 class OrderSerializer(ModelSerializer):
     fields = ["id", "status", "total"]</code></pre></div>
         <div class="pcard__body">
-          <div class="pcard__meta"><span class="pcard__index">01</span><span class="pcard__date">Jul 2026 to Dec 2026</span></div>
+          <p class="pcard__meta">Jul 2026 to Dec 2026</p>
           <h3>Full-Stack Food Delivery Platform</h3>
-          <p>A modular Django backend split into apps for users, restaurants, menu items, orders and payments, each exposing REST APIs through Django REST Framework. JWT authentication, MySQL data models, and Razorpay for online payments. A React and Next.js frontend with shadcn/ui consumes the APIs.</p>
-          <div class="tags"><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">Razorpay</span><span class="tag">Next.js</span></div>
-          <div class="pcard__links"><a class="link-arrow" href="https://github.com/EaruvaTeja" target="_blank" rel="noopener" data-cursor="View">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <p class="pcard__desc">A modular Django backend split into apps for users, restaurants, menu items, orders and payments, each exposing REST APIs through Django REST Framework. JWT authentication, MySQL data models, and Razorpay for online payments. A React and Next.js frontend with shadcn/ui consumes the APIs.</p>
+          <div class="tags"><span>Django</span><span>DRF</span><span>MySQL</span><span>JWT</span><span>Razorpay</span><span>Next.js</span></div>
+          <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
         </div>
       </article>
-
-      <article class="pcard" data-spot>
-        <div class="pcard__visual" aria-hidden="true"><span class="pcard__chip">Role-based access</span><span class="pcard__mono">OM</span><pre class="excerpt"><code># stack excerpt, illustrative
+      <article class="pcard" data-spot data-title="Order Management System" data-date="Mar 2026 to Jul 2026" data-link="https://github.com/EaruvaTeja/Shopping-app" data-stack="Django REST, MySQL, JWT, GitHub Actions">
+        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">02</span><span class="pcard__mono">OM</span><pre class="excerpt"><code># stack excerpt, illustrative
 class IsRoleAdmin(BasePermission):
     def has_permission(self, req, view): ...</code></pre></div>
         <div class="pcard__body">
-          <div class="pcard__meta"><span class="pcard__index">02</span><span class="pcard__date">Mar 2026 to Jul 2026</span></div>
+          <p class="pcard__meta">Mar 2026 to Jul 2026</p>
           <h3>Order Management System</h3>
-          <p>A modular Django REST Framework backend with MySQL to manage users, products and orders through serializers, viewsets and relational models. JWT with role-based access control, an admin dashboard for records and operational reports, and GitHub Actions CI/CD for deployments.</p>
-          <div class="tags"><span class="tag">Django REST</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">GitHub Actions</span></div>
-          <div class="pcard__links"><a class="link-arrow" href="https://github.com/EaruvaTeja/Shopping-app" target="_blank" rel="noopener" data-cursor="View">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <p class="pcard__desc">A modular Django REST Framework backend with MySQL to manage users, products and orders through serializers, viewsets and relational models. JWT with role-based access control, an admin dashboard for records and operational reports, and GitHub Actions CI/CD for deployments.</p>
+          <div class="tags"><span>Django REST</span><span>MySQL</span><span>JWT</span><span>GitHub Actions</span></div>
+          <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
         </div>
       </article>
-
-      <article class="pcard" data-spot>
-        <div class="pcard__visual" aria-hidden="true"><span class="pcard__chip">+18% vs baseline</span><span class="pcard__mono">FF</span><pre class="excerpt"><code># stack excerpt, illustrative
+      <article class="pcard" data-spot data-title="Flight Fare Prediction and Delay Analysis" data-date="Oct 2025 to Feb 2026" data-link="https://github.com/EaruvaTeja" data-stack="Python, Scikit-learn, XGBoost, EDA">
+        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">03</span><span class="pcard__mono">FF</span><pre class="excerpt"><code># stack excerpt, illustrative
 model = XGBClassifier(n_estimators=300)
 model.fit(X_train, y_train)</code></pre></div>
         <div class="pcard__body">
-          <div class="pcard__meta"><span class="pcard__index">03</span><span class="pcard__date">Oct 2025 to Feb 2026</span></div>
+          <p class="pcard__meta">Oct 2025 to Feb 2026</p>
           <h3>Flight Fare Prediction and Delay Analysis</h3>
-          <p>An end-to-end fare prediction workflow covering data cleaning, feature engineering and EDA, with regression models that improved on the baseline by 18%. Extended to delay prediction, comparing Logistic Regression, Random Forest and XGBoost, and selected XGBoost on precision, recall and F1-score.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">EDA</span></div>
-          <div class="pcard__links"><a class="link-arrow" href="https://github.com/EaruvaTeja" target="_blank" rel="noopener" data-cursor="View">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <p class="pcard__desc">An end-to-end fare prediction workflow covering data cleaning, feature engineering and EDA, with regression models that improved on the baseline by 18%. Extended to delay prediction, comparing Logistic Regression, Random Forest and XGBoost, and selected XGBoost on precision, recall and F1-score.</p>
+          <div class="tags"><span>Python</span><span>Scikit-learn</span><span>XGBoost</span><span>EDA</span></div>
+          <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
         </div>
       </article>
-
-      <article class="pcard" data-spot>
-        <div class="pcard__visual" aria-hidden="true"><span class="pcard__chip">Google Sheets · Apps Script</span><span class="pcard__mono">TE</span><pre class="excerpt"><code>// stack excerpt, illustrative
+      <article class="pcard" data-spot data-title="Thriveni Enterprise" data-date="Solar production app" data-link="https://github.com/EaruvaTeja/EaruvaTeja" data-stack="Next.js, Google Sheets, Apps Script">
+        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">04</span><span class="pcard__mono">TE</span><pre class="excerpt"><code>// stack excerpt, illustrative
 const rows = sheet.getDataRange().getValues();</code></pre></div>
         <div class="pcard__body">
-          <div class="pcard__meta"><span class="pcard__index">04</span><span class="pcard__date">Solar production app</span></div>
+          <p class="pcard__meta">Solar production app</p>
           <h3>Thriveni Enterprise</h3>
-          <p>A solar production web application with a Next.js frontend, Google Sheets as the database, and Google Apps Script for automated email notifications.</p>
-          <div class="tags"><span class="tag">Next.js</span><span class="tag">Google Sheets</span><span class="tag">Apps Script</span></div>
-          <div class="pcard__links"><a class="link-arrow" href="https://github.com/EaruvaTeja/EaruvaTeja" target="_blank" rel="noopener" data-cursor="View">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <p class="pcard__desc">A solar production web application with a Next.js frontend, Google Sheets as the database, and Google Apps Script for automated email notifications.</p>
+          <div class="tags"><span>Next.js</span><span>Google Sheets</span><span>Apps Script</span></div>
+          <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
         </div>
       </article>
-
-      <article class="pcard" data-spot>
-        <div class="pcard__visual" aria-hidden="true"><span class="pcard__chip">Telegram · FastAPI · VPS</span><span class="pcard__mono">HM</span><pre class="excerpt"><code># stack excerpt, illustrative
+      <article class="pcard" data-spot data-title="Hearth Media Player" data-date="Web video library" data-link="https://github.com/EaruvaTeja" data-stack="FastAPI, REST, VPS">
+        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">05</span><span class="pcard__mono">HM</span><pre class="excerpt"><code># stack excerpt, illustrative
 @app.get("/stream/{file_id}")
 async def stream(file_id: str): ...</code></pre></div>
         <div class="pcard__body">
-          <div class="pcard__meta"><span class="pcard__index">05</span><span class="pcard__date">Web video library</span></div>
+          <p class="pcard__meta">Web video library</p>
           <h3>Hearth Media Player</h3>
-          <p>A web-based video library and player that streams content directly from Telegram servers, backed by a FastAPI REST API hosted on a VPS.</p>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">REST</span><span class="tag">VPS</span></div>
-          <div class="pcard__links"><a class="link-arrow" href="https://github.com/EaruvaTeja" target="_blank" rel="noopener" data-cursor="View">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <p class="pcard__desc">A web-based video library and player that streams content directly from Telegram servers, backed by a FastAPI REST API hosted on a VPS.</p>
+          <div class="tags"><span>FastAPI</span><span>REST</span><span>VPS</span></div>
+          <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
         </div>
       </article>
     </div>
@@ -319,126 +341,92 @@ async def stream(file_id: str): ...</code></pre></div>
 
   <div class="container">
     <div class="others">
-      <a class="other" data-reveal href="https://github.com/EaruvaTeja/Aircargo-Database" target="_blank" rel="noopener" data-cursor="Open">
-        <div class="other__top"><span>Database project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
-        <h4>Aircargo Database</h4>
-        <p>Relational database design for air cargo records.</p>
-      </a>
-      <a class="other" data-reveal href="https://lunetra-studio.netlify.app/" target="_blank" rel="noopener" data-cursor="Open">
-        <div class="other__top"><span>Live site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
-        <h4>Lunetra Studio</h4>
-        <p>A live web project, deployed on Netlify.</p>
-      </a>
-      <a class="other" data-reveal href="https://comickaze.in" target="_blank" rel="noopener" data-cursor="Open">
-        <div class="other__top"><span>Live site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
-        <h4>Comickaze</h4>
-        <p>A live web project on its own domain.</p>
-      </a>
+      <a class="other reveal" href="https://github.com/EaruvaTeja/Aircargo-Database" target="_blank" rel="noopener"><span class="other__k">Database project</span><h4>Aircargo Database</h4><p>Relational database design for air cargo records.</p><span class="other__go" aria-hidden="true">↗</span></a>
+      <a class="other reveal" href="https://lunetra-studio.netlify.app/" target="_blank" rel="noopener"><span class="other__k">Live site</span><h4>Lunetra Studio</h4><p>A live web project, deployed on Netlify.</p><span class="other__go" aria-hidden="true">↗</span></a>
+      <a class="other reveal" href="https://comickaze.in" target="_blank" rel="noopener"><span class="other__k">Live site</span><h4>Comickaze</h4><p>A live web project on its own domain.</p><span class="other__go" aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills" class="skills" aria-labelledby="skills-h">
+<!-- SKILLS: tabbed, keyboard friendly -->
+<section id="skills" class="sec" aria-labelledby="skills-h">
+  <span class="ghost" aria-hidden="true">Toolkit</span>
   <div class="container">
-    <div class="head" data-reveal>
-      <span class="kicker">04 / Skills</span>
-      <h2 id="skills-h" data-split>The toolkit I reach for.</h2>
-    </div>
-    <div class="skills__grid">
-      <div class="card skill" data-reveal data-spot>
-        <h3>Backend <small>core</small></h3>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">JWT Auth</span></div>
+    <header class="sec-head reveal">
+      <span class="eyebrow">04 — Skills</span>
+      <h2 id="skills-h" class="split">The toolkit I reach for.</h2>
+    </header>
+    <div class="tabs">
+      <div class="tabs__list" role="tablist" aria-label="Skill groups">
+        <button class="tab" role="tab" id="tab-backend" aria-controls="panel-skills" aria-selected="true" tabindex="0" data-tab="0">Backend</button>
+        <button class="tab" role="tab" id="tab-frontend" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="1">Frontend</button>
+        <button class="tab" role="tab" id="tab-data" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="2">Data and ML</button>
+        <button class="tab" role="tab" id="tab-db" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="3">Databases</button>
+        <button class="tab" role="tab" id="tab-cloud" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="4">Cloud and tools</button>
       </div>
-      <div class="card skill" data-reveal data-spot>
-        <h3>Frontend <small>ui</small></h3>
-        <div class="tags"><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">shadcn/ui</span><span class="tag">Tailwind CSS</span><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div>
-      </div>
-      <div class="card skill" data-reveal data-spot>
-        <h3>Databases <small>data</small></h3>
-        <div class="tags"><span class="tag">MySQL</span><span class="tag">PyMySQL</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">MongoDB</span><span class="tag">SQL</span></div>
-      </div>
-      <div class="card skill" data-reveal data-spot>
-        <h3>Data and ML <small>analysis</small></h3>
-        <div class="tags"><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Seaborn</span><span class="tag">EDA</span><span class="tag">Tableau</span></div>
-      </div>
-      <div class="card skill" data-reveal data-spot>
-        <h3>Cloud and big data <small>scale</small></h3>
-        <div class="tags"><span class="tag">Azure</span><span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Spark SQL</span></div>
-      </div>
-      <div class="card skill" data-reveal data-spot>
-        <h3>Tools <small>workflow</small></h3>
-        <div class="tags"><span class="tag">Git</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Playwright</span><span class="tag">Postman</span><span class="tag">Razorpay API</span><span class="tag">VS Code</span><span class="tag">Jupyter</span></div>
+      <div class="tabs__panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-backend" tabindex="0">
+        <div class="panel-list" data-panel="0">
+          <span>Python</span><span>Django</span><span>Django REST Framework</span><span>FastAPI</span><span>REST APIs</span><span>JWT Authentication</span>
+        </div>
+        <div class="panel-list" data-panel="1" hidden>
+          <span>React.js</span><span>Next.js</span><span>shadcn/ui</span><span>Tailwind CSS</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span>
+        </div>
+        <div class="panel-list" data-panel="2" hidden>
+          <span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>Seaborn</span><span>EDA</span><span>Tableau</span><span>PySpark</span><span>Spark SQL</span>
+        </div>
+        <div class="panel-list" data-panel="3" hidden>
+          <span>MySQL</span><span>PyMySQL</span><span>PostgreSQL</span><span>Redis</span><span>MongoDB</span><span>SQL</span>
+        </div>
+        <div class="panel-list" data-panel="4" hidden>
+          <span>Azure</span><span>Databricks</span><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>Playwright</span><span>Postman</span><span>Razorpay API</span><span>VS Code</span><span>Jupyter</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- EDUCATION -->
-<section id="education" aria-labelledby="edu-h">
+<section id="education" class="sec" aria-labelledby="edu-h">
   <div class="container">
-    <div class="head" data-reveal>
-      <span class="kicker">05 / Education</span>
-      <h2 id="edu-h" data-split>Education and certifications.</h2>
-    </div>
-    <div class="edu">
-      <div class="edu-item" data-reveal>
-        <span class="score">2026 to 2028 · in progress</span>
-        <h3>M.Tech</h3>
-        <p>Siddhartha Institute of Technology and Science.</p>
-      </div>
-      <div class="edu-item" data-reveal>
-        <span class="score">2021 to 2025 · CGPA 7.4/10</span>
-        <h3>B.Tech, Computer Science and Engineering</h3>
-        <p>Kakatiya University College of Engineering and Technology.</p>
-      </div>
-      <div class="edu-item" data-reveal>
-        <span class="score">2019 to 2021 · CGPA 6.6/10</span>
-        <h3>Intermediate (MPC)</h3>
-        <p>Sri Chaitanya Junior College.</p>
-      </div>
-      <div class="edu-item" data-reveal>
-        <span class="score">2018 to 2019 · CGPA 8.8/10</span>
-        <h3>Secondary School Certificate</h3>
-        <p>Grace Mission High School.</p>
-      </div>
-      <div class="edu-item edu-item--wide" data-reveal>
-        <span class="score">2025</span>
-        <h3>Data Science Certification</h3>
-        <p>Simplilearn and IBM. Capstone projects covering Python, machine learning, Tableau and data analytics.</p>
-      </div>
-    </div>
+    <header class="sec-head reveal">
+      <span class="eyebrow">05 — Education</span>
+      <h2 id="edu-h" class="split">Education and certifications.</h2>
+    </header>
+    <ol class="edu">
+      <li class="edu-item reveal"><span class="score">2026 to 2028 · in progress</span><h3>M.Tech</h3><p>Siddhartha Institute of Technology and Science.</p></li>
+      <li class="edu-item reveal"><span class="score">2021 to 2025 · CGPA 7.4/10</span><h3>B.Tech, Computer Science and Engineering</h3><p>Kakatiya University College of Engineering and Technology.</p></li>
+      <li class="edu-item reveal"><span class="score">2019 to 2021 · CGPA 6.6/10</span><h3>Intermediate (MPC)</h3><p>Sri Chaitanya Junior College.</p></li>
+      <li class="edu-item reveal"><span class="score">2018 to 2019 · CGPA 8.8/10</span><h3>Secondary School Certificate</h3><p>Grace Mission High School.</p></li>
+      <li class="edu-item edu-item--wide reveal"><span class="score">2025</span><h3>Data Science Certification</h3><p>Simplilearn and IBM. Capstone projects covering Python, machine learning, Tableau and data analytics.</p></li>
+    </ol>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="contact" aria-labelledby="contact-h">
+<section id="contact" class="sec sec--contact" aria-labelledby="contact-h">
+  <span class="ghost" aria-hidden="true">Contact</span>
   <div class="container contact__grid">
-    <div>
-      <h2 id="contact-h" data-split>Let's build something useful.</h2>
-      <button class="copy-btn" id="copyEmail" type="button" data-magnetic data-cursor="Copy">
+    <div class="contact__copy reveal">
+      <span class="eyebrow">06 — Contact</span>
+      <h2 id="contact-h" class="split">Let's build something useful.</h2>
+      <button class="copy-email" id="copyEmail" type="button" data-cursor="Copy">
         <span id="emailText">earuvateja@gmail.com</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
       </button>
-      <div class="contact__info" data-reveal>
-        <p>Phone: <a href="tel:+919100159469">+91 9100159469</a></p>
-        <p>Hyderabad, Telangana, India</p>
-      </div>
+      <p class="contact__meta">Phone <a href="tel:+919100159469">+91 9100159469</a><br />Hyderabad, Telangana, India</p>
     </div>
-    <div class="socials">
-      <a class="social" data-reveal href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener" data-cursor="Open">
-        <div><div class="social__name">LinkedIn</div><div class="social__handle">earuva-teja</div></div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-      <a class="social" data-reveal href="https://github.com/EaruvaTeja" target="_blank" rel="noopener" data-cursor="Open">
-        <div><div class="social__name">GitHub</div><div class="social__handle">EaruvaTeja</div></div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-      <a class="social" data-reveal href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener" data-cursor="Open">
-        <div><div class="social__name">Instagram</div><div class="social__handle">_mr_heist_x</div></div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-    </div>
+    <form class="form reveal" id="contactForm" novalidate>
+      <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required /><span class="field__err" aria-live="polite"></span></div>
+      <div class="field"><label for="fEmail">Your email</label><input id="fEmail" name="email" type="email" autocomplete="email" required /><span class="field__err" aria-live="polite"></span></div>
+      <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" name="message" rows="4" required></textarea><span class="field__err" aria-live="polite"></span></div>
+      <button class="btn btn--solid btn--block" type="submit" data-magnetic>Open in mail app <span class="arrow" aria-hidden="true">→</span></button>
+      <p class="form__note">Opens your mail app with the message filled in. Nothing is stored or sent from this page.</p>
+    </form>
+  </div>
+  <div class="container socials reveal">
+    <a class="social" href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener"><span class="social__n">LinkedIn</span><span class="social__h">earuva-teja</span><span aria-hidden="true">↗</span></a>
+    <a class="social" href="https://github.com/EaruvaTeja" target="_blank" rel="noopener"><span class="social__n">GitHub</span><span class="social__h">EaruvaTeja</span><span aria-hidden="true">↗</span></a>
+    <a class="social" href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener"><span class="social__n">Instagram</span><span class="social__h">_mr_heist_x</span><span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
@@ -447,40 +435,17 @@ async def stream(file_id: str): ...</code></pre></div>
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container">
-    <div class="footer__top">
-      <h2 class="name footer__name" aria-label="Earuva Teja">
-        <span class="name__line" aria-hidden="true">
-          <span class="name__l"><span class="name__g">E</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__l"><span class="name__g">r</span></span><span class="name__l"><span class="name__g">u</span></span><span class="name__l"><span class="name__g">v</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__sp"></span><span class="name__l"><span class="name__g">T</span></span><span class="name__l"><span class="name__g">e</span></span><span class="name__l"><span class="name__g">j</span></span><span class="name__l"><span class="name__g">a</span></span>
-        </span>
-      </h2>
-      <div class="footer__cta">
-        <p>Open to backend and full-stack Python roles. Send a message, or take a look at the resume.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="mailto:earuvateja@gmail.com" data-magnetic>Email me
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--ghost btn--download" href="src/pdf/EaruvaTeja_Resume.pdf" download data-magnetic>Resume</a>
-        </div>
-      </div>
+    <h2 class="name name--footer" aria-label="Earuva Teja">
+      <span class="name__line" aria-hidden="true"><span class="name__l"><span class="name__g">E</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__l"><span class="name__g">r</span></span><span class="name__l"><span class="name__g">u</span></span><span class="name__l"><span class="name__g">v</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__sp" aria-hidden="true"></span><span class="name__l"><span class="name__g">T</span></span><span class="name__l"><span class="name__g">e</span></span><span class="name__l"><span class="name__g">j</span></span><span class="name__l"><span class="name__g">a</span></span></span>
+    </h2>
+    <div class="footer__grid">
+      <nav class="footer__col" aria-label="Footer sections"><h4>Sections</h4><ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+      <div class="footer__col"><h4>Elsewhere</h4><ul><li><a href="https://github.com/EaruvaTeja" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div class="footer__col"><h4>Contact</h4><ul><li><a href="mailto:earuvateja@gmail.com">earuvateja@gmail.com</a></li><li><a href="tel:+919100159469">+91 9100159469</a></li><li>Hyderabad, Telangana</li></ul></div>
     </div>
-
-    <div class="footer__cols">
-      <div class="footer__col">
-        <h4>Sections</h4>
-        <ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
-      </div>
-      <div class="footer__col">
-        <h4>Elsewhere</h4>
-        <ul><li><a href="https://github.com/EaruvaTeja" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener">Instagram</a></li></ul>
-      </div>
-      <div class="footer__col">
-        <h4>Contact</h4>
-        <ul><li><a href="mailto:earuvateja@gmail.com">earuvateja@gmail.com</a></li><li><a href="tel:+919100159469">+91 9100159469</a></li><li>Hyderabad, Telangana</li></ul>
-      </div>
-    </div>
-
     <div class="footer__bottom">
-      <div class="footer__char">
-        <div class="figure" data-figure style="width:56px">
+      <div class="footer__who">
+        <div class="figure figure--mini" data-figure>
           <div class="figure__stage">
             <img class="figure__img" src="src/png/footer-anime.png" alt="" width="1024" height="1536" loading="lazy" />
             <span class="eye eye--l" aria-hidden="true"><span class="pupil"></span><span class="lid"></span></span>
@@ -489,15 +454,12 @@ async def stream(file_id: str): ...</code></pre></div>
         </div>
         <span>&copy; <span id="year"></span> Earuva Teja. Built with HTML, CSS and JavaScript.</span>
       </div>
-      <button class="to-top" id="toTop" type="button">Back to top
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      <button class="to-top" id="toTop" type="button">Back to top <span aria-hidden="true">↑</span></button>
     </div>
   </div>
 </footer>
 
-<button class="fab" id="fab" type="button" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
+<button class="fab" id="fab" type="button" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="bgAudio" loop preload="none" src="src/mp3/preloader.mp3"></audio>
 
