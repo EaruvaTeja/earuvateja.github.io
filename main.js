@@ -242,15 +242,17 @@
     if (!hasGSAP || reduce || seenBefore) { loader.classList.add("is-gone"); heroIntro(); return; }
     var counter = { v: 0 };
     var halves = $$(".loader__half");
-    var char = $("#loaderChar"), hair = $("#loaderHair");
+    var words = $$(".loader__word > span", loader);
+    var bar = $("#loaderBar"), body = $(".loader__body", loader);
+    gsap.set(words, { yPercent: 110 });
     var tl = gsap.timeline({ onComplete: finishLoader });
-    tl.to(hair, { scaleX: 1, duration: 1, ease: "expo.inOut" }, 0.1)
-      .to(char, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out" }, 0.25)
-      .to(counter, { v: 100, duration: 1.2, ease: "power2.inOut",
-        onUpdate: function () { loaderCount.textContent = String(Math.round(counter.v)).padStart(3, "0"); } }, 0.3)
-      .to(halves[0], { yPercent: -101, duration: 1, ease: "expo.inOut" }, ">+0.1")
-      .to(halves[1], { yPercent: 101, duration: 1, ease: "expo.inOut" }, "<")
-      .to([hair, char, loaderCount], { opacity: 0, duration: 0.25 }, "<");
+    tl.to(words, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.12 }, 0.1)
+      .to(bar, { scaleX: 1, duration: 1.3, ease: "power2.inOut" }, 0.25)
+      .to(counter, { v: 100, duration: 1.3, ease: "power2.inOut",
+        onUpdate: function () { loaderCount.textContent = String(Math.round(counter.v)).padStart(3, "0"); } }, 0.25)
+      .to(body, { opacity: 0, y: -24, duration: 0.5, ease: "power2.in" }, 1.85)
+      .to(halves[0], { yPercent: -101, duration: 1, ease: "expo.inOut" }, 2.05)
+      .to(halves[1], { yPercent: 101, duration: 1, ease: "expo.inOut" }, "<");
     loaderSkip.addEventListener("click", function () { tl.progress(1); });
     window.addEventListener("keydown", function once(e) {
       if (e.key === "Tab") return;
@@ -387,6 +389,19 @@
   /* M. Skills tabs: roving focus, arrow keys, Home and End ----------------------------- */
   var tabs = $$(".tab");
   var panels = $$(".panel-list");
+  var PANEL_META = [
+    { t: "Backend", n: "Server-side Python, APIs and authentication." },
+    { t: "Frontend", n: "Interfaces built with React, Next.js and Tailwind." },
+    { t: "Data and ML", n: "Analysis, models and data pipelines." },
+    { t: "Databases", n: "Relational and document storage." },
+    { t: "Cloud and tools", n: "Delivery, cloud platforms and developer tooling." }
+  ];
+  panels.forEach(function (list) {
+    $$("span", list).forEach(function (s, k) {
+      s.style.setProperty("--i", String(k));
+      s.setAttribute("data-n", String(k + 1).padStart(2, "0"));
+    });
+  });
   function selectTab(i, focus) {
     tabs.forEach(function (t, j) {
       var on = j === i;
@@ -394,12 +409,11 @@
       t.tabIndex = on ? 0 : -1;
       if (on && focus) t.focus();
     });
-    panels.forEach(function (p, j) {
-      p.hidden = j !== i;
-      if (j === i) { p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; }
-    });
-    var panel = $("#panel-skills");
-    panel.setAttribute("aria-labelledby", tabs[i].id);
+    panels.forEach(function (p, j) { p.hidden = j !== i; });
+    $("#panelTitle").textContent = PANEL_META[i].t;
+    $("#panelNote").textContent = PANEL_META[i].n;
+    $("#panelCount").textContent = String(i + 1).padStart(2, "0") + " / " + String(tabs.length).padStart(2, "0") + " · " + panels[i].children.length + " skills";
+    $("#panel-skills").setAttribute("aria-labelledby", tabs[i].id);
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { selectTab(i, false); });
@@ -528,6 +542,17 @@
     { group: "Links", label: "Instagram", hint: "_mr_heist_x", icon: "↗", run: function () { window.open("https://www.instagram.com/_mr_heist_x/", "_blank", "noopener"); } }
   ];
   var pIndex = 0, pVisible = [];
+  function highlight(host, text, q) {
+    host.textContent = "";
+    var i = q ? text.toLowerCase().indexOf(q) : -1;
+    if (i < 0) { host.textContent = text; return; }
+    host.appendChild(document.createTextNode(text.slice(0, i)));
+    var m = document.createElement("mark");
+    m.className = "hit";
+    m.textContent = text.slice(i, i + q.length);
+    host.appendChild(m);
+    host.appendChild(document.createTextNode(text.slice(i + q.length)));
+  }
   function renderPalette() {
     var q = pInput.value.trim().toLowerCase();
     pVisible = ITEMS.filter(function (it) {
@@ -538,17 +563,28 @@
     if (!pVisible.length) {
       var empty = document.createElement("li");
       empty.className = "palette__empty";
-      empty.textContent = "Nothing matches \u201C" + pInput.value.trim() + "\u201D";
+      empty.setAttribute("role", "presentation");
+      var strong = document.createElement("strong");
+      strong.textContent = "No match for \u201C" + pInput.value.trim() + "\u201D";
+      var hint = document.createElement("span");
+      hint.textContent = "Try \u201Cwork\u201D, \u201Cskills\u201D or \u201Ctheme\u201D.";
+      empty.appendChild(strong); empty.appendChild(hint);
       pList.appendChild(empty);
       pInput.setAttribute("aria-activedescendant", "");
       return;
     }
+    var counts = {};
+    pVisible.forEach(function (it) { counts[it.group] = (counts[it.group] || 0) + 1; });
     var last = "";
     pVisible.forEach(function (it, i) {
       if (it.group !== last) {
         last = it.group;
         var g = document.createElement("li");
-        g.className = "palette__group"; g.setAttribute("role", "presentation"); g.textContent = it.group;
+        g.className = "palette__group";
+        g.setAttribute("role", "presentation");
+        var gl = document.createElement("span"); gl.textContent = it.group;
+        var gc = document.createElement("b"); gc.textContent = counts[it.group];
+        g.appendChild(gl); g.appendChild(gc);
         pList.appendChild(g);
       }
       var li = document.createElement("li");
@@ -556,12 +592,20 @@
       li.id = "pal-" + i;
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", String(i === pIndex));
-      var icon = document.createElement("span"); icon.className = "palette__icon"; icon.textContent = it.icon; icon.setAttribute("aria-hidden", "true");
-      var text = document.createElement("span"); text.className = "palette__text";
-      var t1 = document.createElement("span"); t1.textContent = it.label;
-      var t2 = document.createElement("small"); t2.textContent = it.hint;
-      text.appendChild(t1); text.appendChild(t2);
-      var key = document.createElement("span"); key.className = "palette__key"; key.textContent = it.group === "Sections" ? "#" + it.label.toLowerCase() : "";
+      var icon = document.createElement("span");
+      icon.className = "palette__icon";
+      icon.textContent = it.icon;
+      icon.setAttribute("aria-hidden", "true");
+      var text = document.createElement("span");
+      text.className = "palette__text";
+      var title = document.createElement("span");
+      highlight(title, it.label, q);
+      var sub = document.createElement("small");
+      highlight(sub, it.hint, q);
+      text.appendChild(title); text.appendChild(sub);
+      var key = document.createElement("span");
+      key.className = "palette__key";
+      key.textContent = "Enter";
       li.appendChild(icon); li.appendChild(text); li.appendChild(key);
       li.addEventListener("pointermove", function () { if (pIndex !== i) { pIndex = i; markPalette(); } });
       li.addEventListener("click", function () { runPalette(i); });
@@ -655,14 +699,35 @@
     });
   }
 
-  var marqueeEl = $("#marquee");
-  if (marqueeEl && "IntersectionObserver" in window) {
+  var tracks = $$("[data-marquee]");
+  tracks.forEach(function (t) {
+    if (!reduce && t.firstElementChild) {
+      var c = t.firstElementChild.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      t.appendChild(c);
+    }
+  });
+  if ("IntersectionObserver" in window) {
     var marqueeIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        marqueeEl.style.animationPlayState = en.isIntersecting ? "running" : "paused";
-      });
+      entries.forEach(function (en) { en.target.style.animationPlayState = en.isIntersecting ? "running" : "paused"; });
     });
-    marqueeIO.observe(marqueeEl);
+    tracks.forEach(function (t) { marqueeIO.observe(t); });
+  }
+  var mqY = window.scrollY, mqBoost = 1, mqTarget = 1;
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY;
+    mqTarget = 1 + Math.min(4, Math.abs(y - mqY) / 14);
+    mqY = y;
+  }, { passive: true });
+  if (!reduce) {
+    (function marqueeLoop() {
+      mqBoost = lerp(mqBoost, mqTarget, 0.1);
+      mqTarget = lerp(mqTarget, 1, 0.06);
+      tracks.forEach(function (t) {
+        t.getAnimations().forEach(function (a) { a.playbackRate = mqBoost; });
+      });
+      requestAnimationFrame(marqueeLoop);
+    })();
   }
 
   /* Nav labels scramble briefly on hover (desktop) */
@@ -694,13 +759,7 @@
   }
 
   /* R. Boot ------------------------------------------------------------------------------- */
-  var mq = $("#marquee");
-  if (mq && !reduce && mq.firstElementChild) {
-    var clone = mq.firstElementChild.cloneNode(true);
-    clone.setAttribute("aria-hidden", "true");
-    mq.appendChild(clone);
-  }
-  runLoader();
+    runLoader();
   scrollChoreography();
   pinnedGallery();
   trackWorkIndex();
