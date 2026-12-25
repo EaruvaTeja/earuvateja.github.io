@@ -124,7 +124,9 @@
       var linkEl = t && t.closest && t.closest("a, button, [data-magnetic]");
       cursor.classList.toggle("is-label", !!(labelEl && labelEl.getAttribute("data-cursor")));
       label.textContent = labelEl ? labelEl.getAttribute("data-cursor") : "";
+      var textEl = t && t.closest && t.closest("p, h1, h2, h3, h4, li");
       cursor.classList.toggle("is-link", !labelEl && !!linkEl);
+      cursor.classList.toggle("is-text", !labelEl && !linkEl && !!textEl);
     }, { passive: true });
     document.addEventListener("pointerdown", function () { cursor.classList.add("is-down"); });
     document.addEventListener("pointerup", function () { cursor.classList.remove("is-down"); });
@@ -145,6 +147,11 @@
         spot.y = lerp(spot.y, spot.ty, 0.09);
         bgEl.style.setProperty("--sx", spot.x.toFixed(1) + "px");
         bgEl.style.setProperty("--sy", spot.y.toFixed(1) + "px");
+        var px = spot.x / window.innerWidth - 0.5, py = spot.y / window.innerHeight - 0.5;
+        bgEl.style.setProperty("--ox1", (px * -60).toFixed(1) + "px");
+        bgEl.style.setProperty("--oy1", (py * -40).toFixed(1) + "px");
+        bgEl.style.setProperty("--ox2", (px * 40).toFixed(1) + "px");
+        bgEl.style.setProperty("--oy2", (py * 30).toFixed(1) + "px");
         if (Math.abs(spot.x - spot.tx) > 0.3 || Math.abs(spot.y - spot.ty) > 0.3) requestAnimationFrame(tick);
         else spotRunning = false;
       })();
@@ -547,7 +554,11 @@
 
   /* ----------------------------------------------------------------- boot */
   var mq = $("#marquee");
-  if (mq && !reduce) mq.innerHTML += mq.innerHTML;
+  if (mq && !reduce && mq.firstElementChild) {
+    var clone = mq.firstElementChild.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    mq.appendChild(clone);
+  }
 
   runLoader();
   scrollEffects();
