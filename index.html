@@ -1,870 +1,453 @@
 <!DOCTYPE html>
-<html lang="en">
-<!-- 
-█████████████████████████████████████████████████████████████
-█░░░░░░░░░░░░░░█░░░░░░░░░░░░░░█████████░░░░░░█░░░░░░░░░░░░░░█
-█░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█████████░░▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█
-█░░░░░░▄▀░░░░░░█░░▄▀░░░░░░░░░░█████████░░▄▀░░█░░▄▀░░░░░░▄▀░░█
-█████░░▄▀░░█████░░▄▀░░█████████████████░░▄▀░░█░░▄▀░░██░░▄▀░░█
-█████░░▄▀░░█████░░▄▀░░░░░░░░░░█████████░░▄▀░░█░░▄▀░░░░░░▄▀░░█
-█████░░▄▀░░█████░░▄▀▄▀▄▀▄▀▄▀░░█████████░░▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█
-█████░░▄▀░░█████░░▄▀░░░░░░░░░░█░░░░░░██░░▄▀░░█░░▄▀░░░░░░▄▀░░█
-█████░░▄▀░░█████░░▄▀░░█████████░░▄▀░░██░░▄▀░░█░░▄▀░░██░░▄▀░░█
-█████░░▄▀░░█████░░▄▀░░░░░░░░░░█░░▄▀░░░░░░▄▀░░█░░▄▀░░██░░▄▀░░█
-█████░░▄▀░░█████░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀▄▀▄▀▄▀▄▀░░█░░▄▀░░██░░▄▀░░█
-█████░░░░░░█████░░░░░░░░░░░░░░█░░░░░░░░░░░░░░█░░░░░░██░░░░░░█
-█████████████████████████████████████████████████████████████
-
-What are you doing here?! you sneaky developer...
--->
-
+<html lang="en" class="no-js">
 <head>
-  <!-- don't forget to remove this >>>>(google tag manager) script, if you are using this page/code -->
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YMWDE0VTD3"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag("js", new Date());
-    gtag("config", "G-YMWDE0VTD3");
-  </script>
-  
-  <!-- Metadata -->
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#000" />
-  <meta name="description" content="Earuva Teja | Portfolio, Visit and know about me & my projects/designs. I value simple content structure, clean design patterns, and thoughtful interactions." />
-  <meta name="keywords" content="Earuva Teja,Earuva Teja portfolio,Earuva Teja Portfolio,Earuva Teja ,Earuva Teja site,Earuva Teja Site,Earuva Teja me,Earuva Teja web,Earuva Teja github,Earuva Teja site,Earuva Teja uiverse,uiverse,Earuva Teja uiverse,Earuva Teja frontend developer,frontend developer,Earuva Teja Hyderabad,Earuva Teja" />
-  <meta name="author" content="Earuva Teja" />
-  <meta property="og:image" content="https://raw.githubusercontent.com/EaruvaTeja/earuvateja.github.io/refs/heads/main/website.png" />
-  <meta property="og:title" content="Earuva Teja | Portfolio" />
-  <meta property="og:description" content="Hi! My name is Teja. I'm a web developer and digital visual artist. Visit and know about me & my projects/designs. I value simple content structure, clean design patterns, and thoughtful interactions." />
-  <meta property="og:url" content="https://vinodjangid.site" />
-  <meta property="og:site_name" content="Earuva Teja Portfolio" />
-  <meta name="twitter:image:src" content="https://raw.githubusercontent.com/EaruvaTeja/earuvateja.github.io/refs/heads/main/website.png" />
-  <meta name="twitter:site" content="@Portfolio" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Earuva Teja | Portfolio" />
-  <meta name="twitter:description" content="Hi! My name is Teja. I'm a web developer and digital visual artist. Visit and know about me & my projects/designs. I value simple content structure, clean design patterns, and thoughtful interactions." />
-  
-  <title>Earuva Teja | Portfolio</title>
-  <link rel="icon" type="image/x-icon" href="src/png/main-favicon.png" />
-  
-  <!-- External resources -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Passions+Conflict&family=Orbitron&family=Fira+Code&family=Six+Caps" />
-  
-  <!-- Buy Me a Coffee Widget CSS -->
-  <style>
-    /* Custom styles for the Buy Me a Coffee widget */
-    .bmc-button-container {
-        left: 20px !important; /* Move widget slightly left */
-        right: auto !important;
-    }
-    
-    .bmc-button {
-        width: 50px !important;
-        height: 50px !important;
-        border-radius: 50% !important; /* Make it circular */
-        transition: all 0.3s ease !important;
-    }
-    
-    .bmc-button:hover {
-        transform: scale(1.1) !important;
-    }
-    
-    .bmc-button img {
-        width: 30px !important;
-        height: 30px !important;
-    }
-    
-    /* Make popup responsive */
-    @media (max-width: 768px) {
-        .bmc-button-container {
-            left: 15px !important;
-            bottom: 15px !important;
-        }
-        
-        .bmc-button {
-            width: 45px !important;
-            height: 45px !important;
-        }
-        
-        .bmc-button img {
-            width: 25px !important;
-            height: 25px !important;
-        }
-        
-        .bmc-popup-container {
-            width: 90% !important;
-            max-width: 400px !important;
-            left: 50% !important;
-            transform: translateX(-50%) !important;
-            border-radius: 15px !important; /* Rounded corners */
-        }
-        
-        .bmc-popup-content {
-            border-radius: 15px !important;
-            padding: 15px !important;
-        }
-        
-        .bmc-popup-close {
-            top: 10px !important;
-            right: 10px !important;
-        }
-    }
-    
-    /* Additional styling for better appearance */
-    .bmc-popup-container {
-        border-radius: 10px !important; /* Slightly rounded corners */
-        box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
-    }
-    
-    .bmc-popup-content {
-        border-radius: 10px !important;
-    }
-    
-    .bmc-btn {
-        border-radius: 5px !important; /* Rounded button corners */
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Earuva Teja | Python Backend and Full-Stack Developer</title>
+<meta name="description" content="Python developer building REST APIs and web apps with Django, DRF, FastAPI, React and Next.js. Based in Hyderabad, Telangana." />
+<link rel="canonical" href="https://earuvateja.github.io/" />
+<meta name="theme-color" content="#0B0D12" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Earuva Teja | Python Backend and Full-Stack Developer" />
+<meta property="og:description" content="Django, DRF, FastAPI, React and Next.js. Portfolio of Earuva Teja." />
+<meta property="og:url" content="https://earuvateja.github.io/" />
+<meta property="og:image" content="https://earuvateja.github.io/src/png/footer-anime.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Earuva Teja","jobTitle":"Python Backend and Full-Stack Developer","email":"mailto:earuvateja@gmail.com","url":"https://earuvateja.github.io/","sameAs":["https://github.com/EaruvaTeja","https://www.linkedin.com/in/earuva-teja-5b5146298"],"alumniOf":"Kakatiya University College of Engineering and Technology","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0D12'/%3E%3Ctext x='16' y='22' font-family='serif' font-size='15' font-weight='600' text-anchor='middle' fill='%2316B5AD'%3EET%3C/text%3E%3C/svg%3E" />
+<link rel="preload" href="src/png/footer-anime.png" as="image" fetchpriority="high" />
+<link rel="stylesheet" href="styles.css" />
 </head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<body class="body">
-  <!-- Audio Player -->
-  <audio loop id="audioPlayer" style="display: none">
-    <source src="src/mp3/preloader.mp3" type="audio/mp3" />
-  </audio>
+<!-- ============================ LOADER ============================ -->
+<div class="loader" id="loader" role="status" aria-label="Loading portfolio">
+  <div class="loader__half loader__half--top"></div>
+  <div class="loader__half loader__half--bottom"></div>
+  <div class="loader__hair" id="hair" aria-hidden="true"></div>
+  <div class="loader__inner">
+    <img class="loader__char" id="loaderChar" src="src/png/footer-anime.png" alt="" width="210" height="315" />
+    <div class="loader__count" id="loaderCount" aria-hidden="true">000</div>
+  </div>
+  <button class="loader__skip" id="loaderSkip" type="button">Skip intro</button>
+</div>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
-  <noscript>Allow Javascript</noscript>
+<!-- ============================ CURSOR ============================ -->
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
 
-  <!-- Header -->
-  <header>
-    <div class="cursor-inner" id="cursor-inner"></div>
-    <div class="cursor-outer" id="cursor-outer"></div>
+<!-- ============================ PROGRESS + NAV ============================ -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="wordmark" href="#home" data-magnetic><span class="wordmark__dot" aria-hidden="true"></span>Earuva Teja</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__tools">
+      <button class="kbd" id="paletteBtn" type="button" aria-label="Open command palette, shortcut Control or Command K">
+        <span class="kbd__label">Quick jump</span>&nbsp;<span aria-hidden="true">⌘K</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light and dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn background sound on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
+      <a class="btn-resume" href="src/pdf/EaruvaTeja_Resume.pdf" download>Resume</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" aria-hidden="true">
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#work">Work</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
 
-    <div class="navbar" id="navbar">
-      <div class="hey">Hey whatsup!</div>
-      <div class="logo" tabindex="0" aria-label="vinod jangid logo">
-        <div class="logo-top">
-          <img src="src/png/nav-avatar.png" alt="animation-head" id="nav-avatar" />
-        </div>
+<!-- ============================ COMMAND PALETTE ============================ -->
+<dialog class="palette" id="palette" aria-label="Quick jump">
+  <input class="palette__input" id="paletteInput" type="text" placeholder="Jump to a section or run an action…" autocomplete="off" aria-controls="paletteList" aria-autocomplete="list" />
+  <ul class="palette__list" id="paletteList" role="listbox" aria-label="Results"></ul>
+  <div class="palette__foot"><span>↑ ↓ move</span><span>↵ select</span><span>esc close</span></div>
+</dialog>
+
+<nav class="rail" aria-label="Page sections">
+  <a href="#about"><span>About</span></a>
+  <a href="#experience"><span>Experience</span></a>
+  <a href="#work"><span>Work</span></a>
+  <a href="#skills"><span>Skills</span></a>
+  <a href="#education"><span>Education</span></a>
+  <a href="#contact"><span>Contact</span></a>
+</nav>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="home" aria-labelledby="heroTitle">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="container hero__grid">
+    <div>
+      <p class="hero__kicker" data-reveal><span class="pulse" aria-hidden="true"></span>Hyderabad, Telangana</p>
+      <h1 class="hero__title" id="heroTitle" data-split>
+        <span class="line">Earuva</span>
+        <span class="line">Teja.</span>
+      </h1>
+      <p class="hero__role" data-scramble data-reveal>Python backend and full-stack developer</p>
+      <p class="hero__lede" data-reveal>I build REST APIs, web apps and the data workflows behind them, using Django, DRF, FastAPI, React and Next.js.</p>
+      <div class="hero__actions" data-reveal>
+        <a class="btn btn--primary" href="#work" data-magnetic>View work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost btn--download" href="src/pdf/EaruvaTeja_Resume.pdf" download data-magnetic>Download resume
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 12l6 6 6-6M4 20h16"/></svg></a>
       </div>
-      <div class="navbar-tabs" id="navbar-tabs">
-        <ul class="navbar-tabs-ul">
-          <li class="home activeThistab navbar-tabs-li" data-aos="fade-down" data-aos-delay="100">
-            <a href="#home" tabindex="0" aria-label="Home menu button">&#60;/Home&#62;</a>
-          </li>
-          <li class="about navbar-tabs-li" data-aos="fade-down" data-aos-delay="300">
-            <a href="#about" aria-label="about menu button">&#60;/AboutMe&#62;</a>
-          </li>
-          <li class="skills navbar-tabs-li" data-aos="fade-down" data-aos-delay="500">
-            <a href="#skills" aria-label="skills menu button">&#60;/Skills&#62;</a>
-          </li>
-          <li class="projects navbar-tabs-li" data-aos="fade-down" data-aos-delay="700">
-            <a href="#projects" aria-label="projects menu button">&#60;/Projects&#62;</a>
-          </li>
-        </ul>
+      <div class="hero__meta" data-reveal>
+        <div><strong>B.Tech CS, 2025</strong>Kakatiya University</div>
+        <div><strong>Python stack</strong>Django, DRF, FastAPI</div>
+        <div><strong>Open to</strong>Backend or full-stack roles</div>
       </div>
     </div>
-  </header>
 
-  <!-- Main Content -->
-  <main>
-    <!-- Hamburger Menu -->
-    <div class="hamburger" id="hamburger" data-aos="fade">
-      <div class="hamburgerbase">
-        <button id="hamburger-button" onclick="hamburgerMenu()" tabindex="0" aria-label="Menu Button">
-          <span class="burger-bar" id="burger-bar1"></span>
-          <span class="burger-bar" id="burger-bar2"></span>
-          <span class="burger-bar" id="burger-bar3"></span>
+    <div class="char" id="charWrap" data-reveal>
+      <div class="char__halo" aria-hidden="true"></div>
+      <img class="char__img" id="charImg" src="src/png/footer-anime.png" alt="Illustrated character whose eyes follow your cursor" width="440" height="586" />
+      <span class="char__eye char__eye--l" id="eyeL" aria-hidden="true"></span>
+      <span class="char__eye char__eye--r" id="eyeR" aria-hidden="true"></span>
+      <div class="char__badge" aria-hidden="true"><strong>Recent work</strong>APIs, dashboards, payments</div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label="Scroll to about">Scroll<span class="scroll-cue__bar" aria-hidden="true"></span></a>
+</section>
+
+<!-- ============================ MARQUEE ============================ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marquee">
+    <span class="marquee__item">Django</span><span class="marquee__item">Django REST Framework</span><span class="marquee__item">FastAPI</span><span class="marquee__item">React.js</span><span class="marquee__item">Next.js</span><span class="marquee__item">Tailwind CSS</span><span class="marquee__item">MySQL</span><span class="marquee__item">JWT</span><span class="marquee__item">Razorpay</span><span class="marquee__item">Pandas</span>
+  </div>
+</div>
+
+<!-- ============================ ABOUT ============================ -->
+<section id="about" aria-labelledby="about-h">
+  <div class="container">
+    <div class="head" data-reveal>
+      <span class="head__num">01 / About</span>
+      <h2 id="about-h" data-split>Clean APIs first. Interfaces that stay out of the way.</h2>
+    </div>
+    <div class="about__grid">
+      <div>
+        <p class="about__lead" data-reveal>Python developer with hands-on experience building REST APIs and web applications with Django, Django REST Framework and FastAPI, connected to React and Next.js frontends.</p>
+        <div class="about__body">
+          <p data-reveal>I design relational data models in MySQL, secure endpoints with JWT authentication, and wire backends to frontends styled with Tailwind CSS and shadcn/ui. My recent work includes a full-stack food delivery platform with online payments and an order management system with role-based access.</p>
+          <p data-reveal>I bring data analysis experience from an AI/ML internship and a Data Science certification, and I am looking for a backend or full-stack Python role where I can keep building and growing with a team.</p>
+        </div>
+        <span class="status" data-reveal><i aria-hidden="true"></i>Open to backend and full-stack Python roles</span>
+      </div>
+      <div class="stats">
+        <div class="stat" data-reveal data-spot>
+          <div class="stat__label">Location</div>
+          <div class="stat__value">Hyderabad, Telangana</div>
+        </div>
+        <div class="stat" data-reveal data-spot>
+          <div class="stat__label">Degree</div>
+          <div class="stat__value">B.Tech, Computer Science (2025)</div>
+        </div>
+        <div class="stat" data-reveal data-spot>
+          <div class="stat__label">Currently</div>
+          <div class="stat__value">M.Tech, 2026 to 2028</div>
+        </div>
+        <div class="stat" data-reveal data-spot>
+          <div class="stat__label">Fare prediction model</div>
+          <div class="stat__value"><span data-count="18">18</span>% over baseline</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EXPERIENCE ============================ -->
+<section id="experience" aria-labelledby="exp-h">
+  <div class="container">
+    <div class="head" data-reveal>
+      <span class="head__num">02 / Experience</span>
+      <h2 id="exp-h" data-split>Where I have worked.</h2>
+    </div>
+    <div class="timeline" id="timeline">
+      <span class="timeline__rail" aria-hidden="true"></span>
+      <span class="timeline__fill" id="timelineFill" aria-hidden="true"></span>
+      <article class="job" data-reveal>
+        <div class="job__top">
+          <h3>AI/ML Engineer Intern</h3>
+          <span class="job__date">Oct 2026 to Dec 2026</span>
+        </div>
+        <p class="job__co">tensorGo and Simplilearn</p>
+        <ul>
+          <li>Cleaned, preprocessed and explored datasets with Python, Pandas, NumPy and Spark SQL, including feature engineering and EDA.</li>
+          <li>Helped train and evaluate models with Scikit-learn, comparing them on accuracy, precision, recall and F1-score, and built Tableau dashboards for KPI reporting.</li>
+          <li>Completed industry-aligned projects through the IBM-partnered Simplilearn program, earned the Data Scientist certification, and documented workflows for the team.</li>
+        </ul>
+        <div class="tags" style="margin-top:20px"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Spark SQL</span><span class="tag">Tableau</span></div>
+      </article>
+      <article class="job" data-reveal>
+        <div class="job__top">
+          <h3>OSP Fiber Engineer</h3>
+          <span class="job__date">Dec 2025 to Oct 2026</span>
+        </div>
+        <p class="job__co">AT&amp;T Green Field F2 Jobs, LCP Tech LLP</p>
+        <ul>
+          <li>Prepared outside plant fiber designs and placement drawings for AT&amp;T Green Field F2 jobs in the fiber FTTH placement team.</li>
+          <li>Used AutoCAD, Aramis and QGIS to create and update drawings and route data for new fiber builds.</li>
+          <li>Coordinated with team members and reviewers to resolve review comments and meet delivery timelines.</li>
+        </ul>
+        <div class="tags" style="margin-top:20px"><span class="tag">AutoCAD</span><span class="tag">QGIS</span><span class="tag">Aramis</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WORK (pinned gallery) ============================ -->
+<section id="work" aria-labelledby="work-h">
+  <div class="work-stage" id="workStage">
+  <div class="container work-head">
+    <div class="head" data-reveal>
+      <span class="head__num">03 / Work</span>
+      <h2 id="work-h" data-split>Projects I have built end to end.</h2>
+    </div>
+  </div>
+  <div class="work-track" id="workTrack">
+
+    <article class="pcard" data-spot>
+      <div class="pcard__visual" aria-hidden="true"><span class="pcard__chip">Django · DRF · Razorpay</span><span class="pcard__mono">FD</span><pre class="excerpt" aria-label="Illustrative code excerpt"><code># stack excerpt, illustrative
+class OrderSerializer(ModelSerializer):
+    fields = ["id", "status", "total"]</code></pre></div>
+      <div class="pcard__body">
+        <div class="pcard__meta"><span class="pcard__index">01</span><span class="pcard__date">Jul 2026 to Dec 2026</span></div>
+        <h3>Full-Stack Food Delivery Platform</h3>
+        <p>A modular Django backend split into apps for users, restaurants, menu items, orders and payments, each exposing REST APIs through Django REST Framework. JWT authentication, MySQL data models, and Razorpay for online payments. A React and Next.js frontend with shadcn/ui consumes the APIs.</p>
+        <div class="tags"><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">Razorpay</span><span class="tag">Next.js</span></div>
+        <div class="pcard__links"><a class="link-arrow" href="https://github.com/EaruvaTeja" target="_blank" rel="noopener">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="pcard" data-spot>
+      <div class="pcard__visual" aria-hidden="true"><span class="pcard__chip">Role-based access</span><span class="pcard__mono">OM</span><pre class="excerpt" aria-label="Illustrative code excerpt"><code># stack excerpt, illustrative
+class IsRoleAdmin(BasePermission):
+    def has_permission(self, req, view): ...</code></pre></div>
+      <div class="pcard__body">
+        <div class="pcard__meta"><span class="pcard__index">02</span><span class="pcard__date">Mar 2026 to Jul 2026</span></div>
+        <h3>Order Management System</h3>
+        <p>A modular Django REST Framework backend with MySQL to manage users, products and orders through serializers, viewsets and relational models. JWT with role-based access control, an admin dashboard for records and operational reports, and GitHub Actions CI/CD for deployments.</p>
+        <div class="tags"><span class="tag">Django REST</span><span class="tag">MySQL</span><span class="tag">JWT</span><span class="tag">GitHub Actions</span></div>
+        <div class="pcard__links"><a class="link-arrow" href="https://github.com/EaruvaTeja/Shopping-app" target="_blank" rel="noopener">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="pcard" data-spot>
+      <div class="pcard__visual" aria-hidden="true"><span class="pcard__chip">+18% vs baseline</span><span class="pcard__mono">FF</span><pre class="excerpt" aria-label="Illustrative code excerpt"><code># stack excerpt, illustrative
+model = XGBClassifier(n_estimators=300)
+model.fit(X_train, y_train)</code></pre></div>
+      <div class="pcard__body">
+        <div class="pcard__meta"><span class="pcard__index">03</span><span class="pcard__date">Oct 2025 to Feb 2026</span></div>
+        <h3>Flight Fare Prediction and Delay Analysis</h3>
+        <p>An end-to-end fare prediction workflow covering data cleaning, feature engineering and EDA, with regression models that improved on the baseline by 18%. Extended to delay prediction, comparing Logistic Regression, Random Forest and XGBoost, and selected XGBoost on precision, recall and F1-score.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">EDA</span></div>
+        <div class="pcard__links"><a class="link-arrow" href="https://github.com/EaruvaTeja" target="_blank" rel="noopener">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="pcard" data-spot>
+      <div class="pcard__visual" aria-hidden="true"><span class="pcard__chip">Google Sheets · Apps Script</span><span class="pcard__mono">TE</span><pre class="excerpt" aria-label="Illustrative code excerpt"><code>// stack excerpt, illustrative
+const rows = sheet.getDataRange().getValues();</code></pre></div>
+      <div class="pcard__body">
+        <div class="pcard__meta"><span class="pcard__index">04</span><span class="pcard__date">Solar production app</span></div>
+        <h3>Thriveni Enterprise</h3>
+        <p>A solar production web application with a Next.js frontend, Google Sheets as the database, and Google Apps Script for automated email notifications.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">Google Sheets</span><span class="tag">Apps Script</span></div>
+        <div class="pcard__links"><a class="link-arrow" href="https://github.com/EaruvaTeja/EaruvaTeja" target="_blank" rel="noopener">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+      </div>
+    </article>
+
+    <article class="pcard" data-spot>
+      <div class="pcard__visual" aria-hidden="true"><span class="pcard__chip">Telegram · FastAPI · VPS</span><span class="pcard__mono">HM</span><pre class="excerpt" aria-label="Illustrative code excerpt"><code># stack excerpt, illustrative
+@app.get("/stream/{file_id}")
+async def stream(file_id: str): ...</code></pre></div>
+      <div class="pcard__body">
+        <div class="pcard__meta"><span class="pcard__index">05</span><span class="pcard__date">Web video library</span></div>
+        <h3>Hearth Media Player</h3>
+        <p>A web-based video library and player that streams content directly from Telegram servers, backed by a FastAPI REST API hosted on a VPS.</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">REST</span><span class="tag">VPS</span></div>
+        <div class="pcard__links"><a class="link-arrow" href="https://github.com/EaruvaTeja" target="_blank" rel="noopener">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+      </div>
+    </article>
+
+  </div>
+  <div class="work-progress" aria-hidden="true"><i id="workBar"></i></div>
+  </div>
+  <div class="container">
+    <div class="others">
+      <a class="other" data-reveal href="https://github.com/EaruvaTeja/Aircargo-Database" target="_blank" rel="noopener">
+        <div class="other__top"><span>Database project</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        <h4>Aircargo Database</h4>
+        <p>Relational database design for air cargo records.</p>
+      </a>
+      <a class="other" data-reveal href="https://lunetra-studio.netlify.app/" target="_blank" rel="noopener">
+        <div class="other__top"><span>Live site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        <h4>Lunetra Studio</h4>
+        <p>A live web project, deployed on Netlify.</p>
+      </a>
+      <a class="other" data-reveal href="https://comickaze.in" target="_blank" rel="noopener">
+        <div class="other__top"><span>Live site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        <h4>Comickaze</h4>
+        <p>A live web project on its own domain.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SKILLS ============================ -->
+<section id="skills" class="skills" aria-labelledby="skills-h">
+  <div class="container">
+    <div class="head" data-reveal>
+      <span class="head__num">04 / Skills</span>
+      <h2 id="skills-h" data-split>The toolkit I reach for.</h2>
+    </div>
+    <div class="skills__grid">
+      <div class="skill-card" data-reveal data-spot>
+        <h3>Backend <small>core</small></h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">DRF</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">JWT Auth</span></div>
+      </div>
+      <div class="skill-card" data-reveal data-spot>
+        <h3>Frontend <small>ui</small></h3>
+        <div class="tags"><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">shadcn/ui</span><span class="tag">Tailwind CSS</span><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div>
+      </div>
+      <div class="skill-card" data-reveal data-spot>
+        <h3>Databases <small>data</small></h3>
+        <div class="tags"><span class="tag">MySQL</span><span class="tag">PyMySQL</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">MongoDB</span><span class="tag">SQL</span></div>
+      </div>
+      <div class="skill-card" data-reveal data-spot>
+        <h3>Data and ML <small>analysis</small></h3>
+        <div class="tags"><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Seaborn</span><span class="tag">EDA</span><span class="tag">Tableau</span></div>
+      </div>
+      <div class="skill-card" data-reveal data-spot>
+        <h3>Cloud and big data <small>scale</small></h3>
+        <div class="tags"><span class="tag">Azure</span><span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Spark SQL</span></div>
+      </div>
+      <div class="skill-card" data-reveal data-spot>
+        <h3>Tools <small>workflow</small></h3>
+        <div class="tags"><span class="tag">Git</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Playwright</span><span class="tag">Postman</span><span class="tag">Razorpay API</span><span class="tag">VS Code</span><span class="tag">Jupyter</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EDUCATION ============================ -->
+<section id="education" aria-labelledby="edu-h">
+  <div class="container">
+    <div class="head" data-reveal>
+      <span class="head__num">05 / Education</span>
+      <h2 id="edu-h" data-split>Education and certifications.</h2>
+    </div>
+    <div class="edu">
+      <div class="edu-item" data-reveal>
+        <span class="score">2026 to 2028</span>
+        <h3>M.Tech</h3>
+        <p>Siddhartha Institute of Technology and Science. CGPA in progress.</p>
+      </div>
+      <div class="edu-item" data-reveal>
+        <span class="score">2021 to 2025 · CGPA 7.4/10</span>
+        <h3>B.Tech, Computer Science and Engineering</h3>
+        <p>Kakatiya University College of Engineering and Technology.</p>
+      </div>
+      <div class="edu-item" data-reveal>
+        <span class="score">2019 to 2021 · CGPA 6.6/10</span>
+        <h3>Intermediate (MPC)</h3>
+        <p>Sri Chaitanya Junior College.</p>
+      </div>
+      <div class="edu-item" data-reveal>
+        <span class="score">2018 to 2019 · CGPA 8.8/10</span>
+        <h3>Secondary School Certificate</h3>
+        <p>Grace Mission High School.</p>
+      </div>
+      <div class="edu-item edu-item--wide" data-reveal>
+        <span class="score">2025</span>
+        <h3>Data Science Certification</h3>
+        <p>Simplilearn and IBM. Capstone projects covering Python, machine learning, Tableau and data analytics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <div class="container contact__grid">
+    <div>
+      <h2 id="contact-h" data-split>Let's build something useful.</h2>
+      <div class="contact__actions" data-reveal>
+        <button class="copy-btn" id="copyEmail" type="button" data-magnetic>
+          <span id="emailText">earuvateja@gmail.com</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
         </button>
       </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div class="mobiletogglemenu" id="mobiletogglemenu">
-      <ul class="mobile-navbar-tabs-ul" id="mobile-ul">
-        <li id="home-mobile-tab" class="mobile-navbar-tabs-li home activeThismobiletab" onclick="hidemenubyli()">
-          <a href="#home" tabindex="0" aria-label="Home menu button">&#60;/Home&#62;</a>
-        </li>
-        <li id="aboutme-mobile-tab" class="mobile-navbar-tabs-li about" onclick="hidemenubyli()">
-          <a href="#about" tabindex="0" aria-label="about menu button">&#60;/AboutMe&#62;</a>
-        </li>
-        <li id="skills-mobile-tab" class="mobile-navbar-tabs-li skills" onclick="hidemenubyli()">
-          <a href="#skills" tabindex="0" aria-label="skills menu button">&#60;/Skills&#62;</a>
-        </li>
-        <li id="projects-mobile-tab" class="mobile-navbar-tabs-li projects" onclick="hidemenubyli()">
-          <a href="#projects" tabindex="0" aria-label="projects menu button">&#60;/Projects&#62;</a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Landing Page -->
-    <section class="landing-page-container" id="home">
-      <div class="blob"></div>
-      <div class="text-content">
-        <article id="hello-friend" data-aos="fade-up" data-aos-delay="0">
-          <p class="jello">𝗡</p>
-          <p class="jello">𝗔</p>
-          <p class="jello">𝗠</p>
-          <p class="jello">𝗔</p>
-          <p class="jello">𝗦</p>
-          <p class="jello">𝗧</p>
-          <p class="jello">𝗛</p>
-          <p class="jello">𝗘</p>&nbsp;
-          <p class="jello">𝗣</p>
-          <p class="jello">𝗘</p>
-          <p class="jello">𝗢</p>
-          <p class="jello">𝗣</p>
-          <p class="jello">𝗟</p>
-          <p class="jello">𝗘</p>&nbsp;
-          <p class="jello">𝗜</p>
-          <p class="jello">'</p>
-          <p class="jello">𝗠</p>
-        </article>
-        <article id="name" data-aos="fade-up" data-aos-delay="200">
-          <p class="jello">E</p>
-          <p class="jello">a</p>
-          <p class="jello">r</p>
-          <p class="jello">u</p>
-          <p class="jello">v</p>
-          <p class="jello">a</p>&nbsp;
-          <p class="jello">T</p>
-          <p class="jello">e</p>
-          <p class="jello">j</p>
-          <p class="jello">a</p>
-        </article>
-        <article id="work" data-aos="fade-up" data-aos-delay="400">
-          <div><p class="jello">A</p></div>
-          <div>
-            <p class="jello">J</p>
-            <p class="jello">u</p>
-            <p class="jello">n</p>
-            <p class="jello">i</p>
-            <p class="jello">o</p>
-            <p class="jello">r</p>
-          </div>
-          <div>
-            <p class="jello">D</p>
-            <p class="jello">a</p>
-            <p class="jello">t</p>
-            <p class="jello">a</p>
-          </div>
-          <div>
-            <p class="jello">S</p>
-            <p class="jello">c</p>
-            <p class="jello">i</p>
-            <p class="jello">e</p>
-            <p class="jello">n</p>
-            <p class="jello">t</p>
-            <p class="jello">i</p>
-            <p class="jello">s</p>
-            <p class="jello">t</p>
-          </div>
-          <div><p class="jello">&</p></div>
-          <div>
-            <p class="jello">A</p>
-            <p class="jello">n</p>
-            <p class="jello">a</p>
-            <p class="jello">l</p>
-            <p class="jello">y</p>
-            <p class="jello">s</p>
-            <p class="jello">t</p>
-          </div>
-        </article>
-        <p id="info-para" data-aos="fade-up" data-aos-delay="600">
-          I thrive on structuring raw data into actionable insights.
-          I clean, preprocess, and analyze datasets to uncover patterns, build predictive models, and drive strategic decisions.
-          My work bridges exploration and execution, transforming data into powerful business solutions
-        </p>
-        <div class="contact-btn-div" data-aos="fade-up" data-aos-delay="800">
-          <a href="mailto:earuvateja@gmail.com" tabindex="-1">
-            <button class="letsTalkBtn">
-              <p class="letsTalkBtn-text">Let's Talk!</p>
-              <span class="letsTalkBtn-BG"></span>
-            </button>
-          </a>
-          <div class="setting-container" id="setting-container">
-            <input type="checkbox" id="switchforsetting" onclick="settingtoggle()" />
-            <label for="switchforsetting" class="needtobeinvert" id="labelforsetting" tabindex="0" aria-label="settings for sound and appearance"></label>
-            <div class="visualmodetogglebuttoncontainer" id="visualmodetogglebuttoncontainer">
-              <input type="checkbox" id="switchforvisualmode" onclick="visualmode()" />
-              <label for="switchforvisualmode" id="labelforvisualmode" tabindex="0" aria-label="switch appearance"></label>
-            </div>
-            <div class="soundtogglebuttoncontainer" id="soundtogglebuttoncontainer">
-              <input type="checkbox" id="switchforsound" onclick="playpause()" />
-              <label for="switchforsound" id="labelforsound" tabindex="0" aria-label="switch sound" class="needtobeinvert"></label>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about-section-container" id="about" data-aos="fade-up">
-      <div class="about-section">
-        <div class="section-heading">
-          <h2 class="section-heading-article" tabindex="0" aria-label="About me heading">&#60;/AboutMe&#62;</h2>
-          <p class="sectionHeadingP"></p>
-        </div>
-        <div class="info-dp-section">
-          <div class="about-info">
-            <p tabindex="0">
-              I'm Earuva Teja, a B.Tech Computer Science Engineering graduate (May 2025) from Kakatiya University College of Engineering and Technology (KUCET), with a strong foundation in programming, data handling, and analytical problem-solving.
-
-              My core expertise lies in Python, SQL, TensorFlow, and statistical modeling—skills I've applied through hands-on projects in regression analysis, predictive modeling, and large-scale data processing. Through the IBM Data Science Professional Certificate (via Simplilearn), I've built end-to-end ML solutions that extract actionable insights from real-world datasets.
-
-              Alongside my academic journey, I've developed practical knowledge in C, Java, databases, and computer networks, enabling me to understand both system-level and data-level challenges. I'm actively upskilling in generative AI and advanced analytics via Coursera and Simplilearn to stay ahead in this fast-evolving field.
-
-              With a mindset grounded in both data science and data analysis, I thrive on uncovering insights that drive smart decision-making. From optimizing processes to creating data dashboards or building models, I aim to deliver measurable business value through data.
-
-              I'm now eager to join forward-thinking teams as a Data Scientist or Data Analyst, where I can contribute meaningfully, grow continuously, and help solve impactful real-world problems through data.
-            </p>
-            <br />
-            <p tabindex="0">
-              Instead of creating an online Concepts Art website, i started
-              enjoying web development. Creating custom things for web taught
-              me a lot about design & development!
-            </p>
-            <br />
-            <p tabindex="0">
-              My main focus these days is building interesting & creative web
-              designs, I like to code things from scratch, and enjoy bringing
-              ideas to life in the browser.
-            </p>
-            <!-- Resume Button -->
-            <button class="resume-btn" id="resume-btn" onclick="openURL()">
-              <div class="sign">
-                <svg viewBox="0 0 640 512">
-                  <path d="M144 480C64.5 480 0 415.5 0 336c0-62.8 40.2-116.2 96.2-135.9c-.1-2.7-.2-5.4-.2-8.1c0-88.4 71.6-160 160-160c59.3 0 111 32.2 138.7 80.2C409.9 102 428.3 96 448 96c53 0 96 43 96 96c0 12.2-2.3 23.8-6.4 34.6C596 238.4 640 290.1 640 352c0 70.7-57.3 128-128 128H144zm79-167l80 80c9.4 9.4 24.6 9.4 33.9 0l80-80c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-39 39V184c0-13.3-10.7-24-24-24s-24 10.7-24 24V318.1l-39-39c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9z" />
-                </svg>
-              </div>
-              <div class="text">Resume</div>
-            </button>
-          </div>
-          <div class="dp" data-aos="fade-up">
-            <img src="src\webp\Teja (2).webp" alt="Earuva Teja" tabindex="0" aria-label="image of teja" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills-section-container" id="skills">
-      <div class="skills-section">
-        <div class="section-heading" data-aos="fade-up">
-          <h2 class="section-heading-article" tabindex="0" aria-label="skills heading">&#60;/Skills&#62;</h2>
-          <p class="sectionHeadingP"></p>
-        </div>
-        <div class="frontend-dev-section">
-          <h3 class="frontend-dev-heading" data-aos="fade-up" tabindex="0" aria-label="As a Data scientist and frontend a developer these are the skills i have">Tech Stack</h3>
-          <ul class="tech-stack-wrapper">
-            <!-- Tech Stack Items -->
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/pythonlogo.png" alt="Python" class="tech-stack-logo" />
-              <span class="tooltip">PYTHON</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/javalogo.png" alt="Java" class="tech-stack-logo" />
-              <span class="tooltip">JAVA</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/numpylogo.png" alt="NumPy" class="tech-stack-logo" />
-              <span class="tooltip">NUMPY</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/pandaslogo.png" alt="Pandas" class="tech-stack-logo" />
-              <span class="tooltip">PANDAS</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/tensorflowlogo.png" alt="TensorFlow" class="tech-stack-logo" />
-              <span class="tooltip">TENSORFLOW</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/matplotliblogo.png" alt="Matplotlib" class="tech-stack-logo" />
-              <span class="tooltip">MATPLOTLIB</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/seabornlogo.png" alt="Seaborn" class="tech-stack-logo" />
-              <span class="tooltip">SEABORN</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/tableaulogo.png" alt="Tableau" class="tech-stack-logo" />
-              <span class="tooltip">TABLEAU</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/powerbilogo.png" alt="Power BI" class="tech-stack-logo" />
-              <span class="tooltip">POWERBI</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/mysqllogo.png" alt="MySQL" class="tech-stack-logo" />
-              <span class="tooltip">MYSQL</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/mongodblogo.png" alt="MongoDB" class="tech-stack-logo" />
-              <span class="tooltip">MONGODB</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/jupyternotebooklogo.png" alt="Jupyter" class="tech-stack-logo" />
-              <span class="tooltip">JUPYTER NOTEBOOK</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/mlailogo.png" alt="ML & AI" class="tech-stack-logo" />
-              <span class="tooltip">ML & AI</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/htmllogo.png" alt="HTML" class="tech-stack-logo" />
-              <span class="tooltip">HTML</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/csslogo.png" alt="CSS" class="tech-stack-logo" />
-              <span class="tooltip">CSS</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/jslogo.png" alt="JavaScript" class="tech-stack-logo" />
-              <span class="tooltip">JS</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/reactlogo.png" alt="React" class="tech-stack-logo" />
-              <span class="tooltip">REACT</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/githublogo.png" alt="GitHub" class="tech-stack-logo" />
-              <span class="tooltip">GITHUB</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/clogo.png" alt="C Language" class="tech-stack-logo" />
-              <span class="tooltip">C</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/pslogo.png" alt="Photoshop" class="tech-stack-logo" />
-              <span class="tooltip">ADOBE PS</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="./src/png/microsoftapplicationslogo.png" alt="Microsoft SUITE" class="tech-stack-logo" />
-              <span class="tooltip">MICROSOFT SUITE</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="https://companieslogo.com/img/orig/databricks_BIG-3be0f84a.png?t=1699346237" alt="Data Bricks" class="tech-stack-logo" />
-              <span class="tooltip">Data Bricks</span>
-            </li>
-            <li class="tech-stack-box" data-aos="fade-up">
-              <img src="https://pyspark.com/wp-content/uploads/2022/09/Capint-1-7.png" alt="PySpark" class="tech-stack-logo" />
-              <span class="tooltip">PySpark</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="projects-section-container" id="projects">
-      <div class="projects-section-div">
-        <div class="section-heading" data-aos="fade-up">
-          <h2 class="section-heading-article" tabindex="0" aria-label="My projects starts from here">
-            &#60;/Projects&#62;
-          </h2>
-          <p class="sectionHeadingP"></p>
-        </div>
-        <div class="project-boxes-div">
-          <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box project-box2" id="project-box2">
-              <div class="info-div">
-                <img src="https://cdn.freebiesupply.com/logos/large/2x/teja-1-logo-black-and-white.png" alt="Ds & ML project" class="faviconforProject" />
-                <article class="ProjectHeading">Data Science & ML </article>
-                <p class="ProjectDescription">
-                  • <strong>Flight Fare Prediction:</strong> Built a regression model to predict flight ticket prices, achieving an R² score of 0.96 .<br>
-                  • <strong>Car Price Prediction:</strong> Pre-processed used car listings and trained a regression model to estimate car prices.<br>
-                  • <strong>House Price Prediction:</strong> Processed housing data and developed a machine learning model to estimate property values using regression techniques.<br>
-                </p>
-                <div class="project-buttons">
-                  <a href="https://github.com/Earuvateja" target="_blank" class="cta"
-                    aria-label="Visit project Live">
-                    <span>view project</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="src/webp/prediction.webp" alt="Ds & ML project" />
-              </div>
-            </div>
-          </div>
-          <!-- ---------------------- -->
-          <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box project-box2" id="project-box2">
-              <div class="info-div">
-                <img src="https://www.pngkey.com/png/full/70-701721_python-logo-png-transparent-images-programming-in-python.png" alt="Python development project" class="faviconforProject" />
-                <article class="ProjectHeading">Python Development</article>
-                <p class="ProjectDescription">
-                  • <strong>Shopping App Backend:</strong> Developed a Python-based backend to handle product listings, admin/user authentication, and secure 
-                  payment processing. 
-                </p>
-                <div class="project-buttons">
-                  <a href="https://github.com/EaruvaTeja/Shopping-app" target="_blank" class="cta"
-                    aria-label="Visit stopscams Live">
-                    <img src="src/svg/github.svg" alt="github redirect button" />
-                    <span>Live view</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="https://media.sproutsocial.com/uploads/2022/09/Screen-Shot-2022-09-13-at-2.24.08-AM.png" alt="Python development project" />
-              </div>
-            </div>
-          </div>
-          <!-- ---------------------- -->
-          <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box project-box2" id="project-box2">
-              <div class="info-div">
-                <img src="https://th.bing.com/th/id/OIP.Ic_-QGZZHfCT0cxK2S4EBwHaFI?rs=1&pid=ImgDetMain" alt="Mysql Project" class="faviconforProject" />
-                <article class="ProjectHeading">SQL & Data Analysis</article>
-                <p class="ProjectDescription">
-                  • <strong>Employee Performance Analysis:</strong> Utilized MySQL queries to assess employee productivity, determine department-wise 
-                    efficiency, and identify areas for performance enhancement. <br>
-                  •<strong> Air Cargo Analysis:</strong> Conducted SQL-based analysis on passenger and ticket data to identify busiest routes, customer trends, 
-                    and revenue insights for airline optimization. 
-                </p>
-                <div class="project-buttons">
-                  <a href="https://github.com/EaruvaTeja/Aircargo-Database" target="_blank" class="github-redirect"
-                    aria-label="mysql GitHub">
-                    <img src="src/svg/github.svg" alt="github redirect button" />
-                  </a>
-                  <a href="https://github.com/EaruvaTeja/Aircargo-Database" target="_blank" class="cta"
-                    aria-label="Visit github Live">
-                    <span>view project</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="https://thumbs.dreamstime.com/z/air-cargo-infographics-carto-isometric-aircraft-logistic-system-symbols-vector-illustration-290311001.jpg?w=576" alt="My sql projects" />
-              </div>
-            </div>
-          </div>
-          <!-- ---------------------- -->
-          <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box project-box2" id="project-box2">
-              <div class="info-div">
-                <img src="https://th.bing.com/th/id/OIP.VBm_65mDJOriXchW68vyAAHaEO?rs=1&pid=ImgDetMain" alt="Tableau visualization" class="faviconforProject" />
-                <article class="ProjectHeading">Data Visualization - Tableau</article>
-                <p class="ProjectDescription">
-                  • <strong>Tesla Stock Price Analysis:</strong> Designed a Tableau dashboard to track Tesla's daily stock prices, trends, and moving averages<br> 
-                  • <strong>UT Mart Sales Analytics:</strong> Created interactive visualizations to analyze top-selling products.<br>
-                  • <strong>Amazon Shipping Analytics:</strong> Developed Tableau charts to assess on-time delivery rates and regional transit performance.<br> 
-                </p>
-                <div class="project-buttons">
-                  <a href="https://github.com/EaruvaTeja" target="_blank" class="cta"
-                    aria-label="Visit Project link">
-                    <span>view project</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="https://images.ctfassets.net/aw6mkmszlj4x/10fX1b81W2pUN6aCTpLM7n/a0b97fc81ac97569c841ea2ddb7e9153/Databox_Sales_Dashboard.png" alt="Tableau project" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-          <!-- ---------------------- -->
-  <!--        <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box project-box2" id="project-box2">
-              <div class="info-div">
-                <img src="src/webp/pexelicon-favicon.webp" alt="pexelicon website favicon" class="faviconforProject" />
-                <article class="ProjectHeading">Pexelicons</article>
-                <p class="ProjectDescription">
-                  Pexelicons: A world of personalized file folder icons to
-                  transform your PC into a reflection of your style.
-                </p>
-                <div class="project-buttons">
-                  <a href="https://github.com/vinodjangid07/Pexelicons" target="_blank" class="github-redirect"
-                    aria-label="Visit Pexelicons on GitHub">
-                    <img src="src/svg/github.svg" alt="github redirect button" />
-                  </a>
-                  <a href="https://vinodjangid07.github.io/Pexelicons/" target="_blank" class="cta"
-                    aria-label="Visit Pexelicons Live">
-                    <span>Live view</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="src/webp/Group 76.webp" alt="Pexelicon website preview image" />
-              </div>
-            </div>
-          </div>
-          -->
-        
-          <!-- --------------------- -->
-    <!--
-          <div data-aos="fade-up" class="project-box-wrapper">
-            <div class="project-box project-box2" id="project-box2">
-              <div class="info-div">
-                <img src="src/webp/lunetra-favicon.webp" alt="lunetra website favicon" class="faviconforProject" />
-                <article class="ProjectHeading">Lunetra Studio</article>
-                <p class="ProjectDescription">
-                  Lunetra Studio: A fashion-forward site showcasing elegant collections with modern design, built to highlight quality, story, and craftsmanship.
-                </p>
-                <div class="project-buttons">
-                  <a href="https://lunetra-studio.netlify.app/" target="_blank" class="cta"
-                    aria-label="Visit lunetra Live">
-                    <span>Live view</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="src/webp/lunetra-preview.webp" alt="Lunetra website preview image" />
-              </div>
-            </div>
-          </div>
-      -->
-          <!-- --------------------- -->
-      
-<!--         </div> -->
-<!--       </div> -->
-<!--     </section> -->
-<!--   </main> -->
-
-  
-     <!--
-    <section class="projects-section-container" id="projects">
-      <div class="projects-section-div">
-        <div class="section-heading" data-aos="fade-up">
-          <h2 class="section-heading-article" tabindex="0" aria-label="My projects starts from here">&#60;/Projects&#62;</h2>
-          <p class="sectionHeadingP"></p>
-        </div>
-        <div class="project-boxes-div">
-          <div class="project-box-wrapper" data-aos="fade-up">
-            <div class="project-box project-box2" id="project-box2">
-              <div class="info-div">
-                <img src="src/webp/prediction.webp" alt="Pexelicon website preview image" />
-                <article class="ProjectHeading">Data Science & Machine Learning</article>
-                <p class="ProjectDescription">
-                  • <strong>Flight Fare Prediction:</strong> Built a regression model to predict flight ticket prices, achieving an R² score of 0.96 after data cleaning and preprocessing.<br>
-                  • <strong>Car Price Prediction:</strong> Pre-processed used car listings and trained a regression model to estimate car prices.<br>
-                  • <strong>House Price Prediction:</strong> Processed housing data and developed a machine learning model to estimate property values using regression techniques.<br>
-                </p>
-                <div class="project-buttons">
-                  <a href="https://github.com/EaruvaTeja/EaruvaTeja" target="_blank" class="github-redirect" aria-label="Visit Pexelicons on GitHub">
-                    <img src="" alt="github redirect button" />
-                  </a>
-                  <a href="" target="_blank" class="cta" aria-label="Visit Pexelicons Live">
-                    <span>Live view</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="" alt="Pexelicon website preview image" />
-              </div>
-            </div>
-          </div>
-          <div class="project-box-wrapper" data-aos="fade-up">
-            <div class="project-box project-box5" id="project-box5">
-              <div class="info-div">
-                <img src="src/webp/cropped-1086600-192x192.webp" alt="comickaze website favicon" class="faviconforProject" />
-                <article class="ProjectHeading">ComicKaze</article>
-                <p class="ProjectDescription">
-                  ComicKaze abcd.......etc.
-                </p>
-                <div class="project-buttons">
-                  <a href="https://comickaze.in" target="_blank" class="cta" aria-label="Visit Comickaze live">
-                    <span>Live view</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="src/webp/comickaze-preview.webp" alt="comickaze website preview image" />
-              </div>
-            </div>
-          </div>
-          <div class="project-box-wrapper" data-aos="fade-up">
-            <div class="project-box project-box4" id="project-box4">
-              <div class="info-div">
-                <img src="src/webp/qr-favicon.webp" alt="Qr generator website favicon" class="faviconforProject" />
-                <article class="ProjectHeading">QR Generator</article>
-                <p class="ProjectDescription">
-                  A webpage to make a QR Code from text using API.
-                </p>
-                <div class="project-buttons">
-                  <a href="https://github.com/EaruvaTeja/EaruvaTeja" target="_blank" class="github-redirect" aria-label="Visit qr generator on github">
-                    <img src="src/svg/github.svg" alt="github redirect button" />
-                  </a>
-                  <a href="https://vinodjangid.site/QR-Generator/" target="_blank" class="cta" aria-label="Visit qr generator live">
-                    <span>Live view</span>
-                    <svg viewBox="0 0 13 10" height="10px" width="15px">
-                      <path d="M1,5 L11,5"></path>
-                      <polyline points="8 1 12 5 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="image-div">
-                <img src="src/webp/QRgeneratorProject.webp" alt="qr generator website preview image" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
--->
-  <!-- Footer -->
-  <footer id="footer">
-    <button class="fas" id="backtotopbutton" onclick="scrolltoTopfunction()">
-      <article aria-label="Back to top">&#8592;BACK TO TOP</article>
-    </button>
-    <div class="footer-background">
-      <div class="footer-blob"></div>
-    </div>
-    <div class="footer-foreground">
-      <div class="footercontainer">
-        <div class="two-words">
-          <article tabindex="0" aria-label="Learning, Living, and Leveling Up, my quote">"Learning, Living, and Leveling Up."</article>
-        </div>
-        <div class="social-media-container">
-          <div class="getintouch-heading">
-            <article><pre>GetinTouch();</pre></article>
-          </div>
-          <div class="logos">
-            <a href="https://www.instagram.com/_mr_heist_x/?hl=en/" target="_blank" tabindex="0" aria-label="My instagram">
-              <svg viewBox="0 0 448 512" class="SocialHandle">
-                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/in/earuva-teja-5b5146298?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" aria-label="My Linkdin">
-              <svg class="SocialHandle" viewBox="0 0 448 512">
-                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
-              </svg>
-            </a>
-            <a href="https://github.com/EaruvaTeja/EaruvaTeja" target="_blank" aria-label="My github">
-              <svg viewBox="0 0 496 512" class="SocialHandle">
-                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" />
-              </svg>
-            </a>
-            <a href="mailto:earuvateja@gmail.com" target="_blank" aria-label="My G mail">
-              <svg id="GmailLogo" viewBox="0 0 512 512">
-                <path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z" />
-              </svg>
-            </a>
-          </div>
-        </div>
-        <div class="footer-avatar-container">
-          <img src="src/png/footer-avatar-vinod.png" alt="animation-head" class="footer-avatar-img" id="footer-wala-avatar" />
-          <div class="footer-avatar-face">
-            <div class="footer-avatar-eye footer-left-eye">
-              <div class="footer-pupil"></div>
-            </div>
-            <div class="footer-avatar-eye footer-right-eye">
-              <div class="footer-pupil"></div>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <article>
-            Design & Built by Earuva Teja &#169; twentytwenty4
-          </article>
-        </div>
+      <div class="contact__info" data-reveal>
+        <p>Phone: <a href="tel:+919100159469">+91 9100159469</a></p>
+        <p>Hyderabad, Telangana, India</p>
       </div>
     </div>
-  </footer>
+    <div class="socials">
+      <a class="social" data-reveal href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener">
+        <div><div class="social__name">LinkedIn</div><div class="social__handle">earuva-teja</div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="social" data-reveal href="https://github.com/EaruvaTeja" target="_blank" rel="noopener">
+        <div><div class="social__name">GitHub</div><div class="social__handle">EaruvaTeja</div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="social" data-reveal href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener">
+        <div><div class="social__name">Instagram</div><div class="social__handle">_mr_heist_x</div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
 
-  <!-- Scripts -->
-<script src="main.js"></script>
-<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<script>
-  AOS.init();
+</main>
 
-  function openURL() {
-    var url = "src/pdf/EaruvaTeja_Resume.pdf";
-    window.open(url, "_blank");
-  }
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__char">
+      <img src="src/png/footer-anime.png" alt="" width="48" height="72" loading="lazy" />
+      <span>&copy; <span id="year"></span> Earuva Teja. Built with care.</span>
+    </div>
+    <button class="to-top" type="button" id="toTopInline">Back to top</button>
+  </div>
+</footer>
 
-  const cursorInner = document.getElementById("cursor-inner");
-  const cursorOuter = document.getElementById("cursor-outer");
-  const links = document.querySelectorAll("a,label,button");
+<button class="fab" id="fab" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="bgAudio" loop preload="none" src="src/mp3/preloader.mp3"></audio>
 
-  document.addEventListener("mousemove", function (e) {
-    const posX = e.clientX;
-    const posY = e.clientY;
+<!-- GSAP 3.12.5 + ScrollTrigger, pinned versions from cdnjs. Page still works without them. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
 
-    cursorInner.style.left = posX + "px";
-    cursorInner.style.top = posY + "px";
 
-    cursorOuter.animate(
-      { left: posX + "px", top: posY + "px" },
-      { duration: 500, fill: "forwards" }
-    );
-
-    links.forEach((link) => {
-      link.addEventListener("mouseenter", () => {
-        cursorInner.classList.add("hover");
-        cursorOuter.classList.add("hover");
-      });
-      link.addEventListener("mouseleave", () => {
-        cursorInner.classList.remove("hover");
-        cursorOuter.classList.remove("hover");
-      });
-    });
-  });
-</script>
-
-<!-- Buy Me a Coffee Widget -->
-<script data-name="BMC-Widget" data-cfasync="false" 
-  src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" 
-  data-id="earuvateja" 
-  data-description="Support me on Buy me a coffee!" 
-  data-message="Thank you for visiting!" 
-  data-color="#16b5ad" 
-  data-position="Right" 
-  data-x_margin="18" 
-  data-y_margin="18">
-</script>
-
+<script defer src="main.js"></script>
 </body>
 </html>
-
-
-
-
-
-

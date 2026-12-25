@@ -7,7 +7,6 @@
 [![Latest Release](https://img.shields.io/badge/Latest%20Release-30%20may%202024-yellow.svg)](https://github.com/EaruvaTeja)
 
 
-<img width="100%" alt="Portfolio Screenshot" src="website.png">
 
 
 :star: Star me on GitHub — it helps!
