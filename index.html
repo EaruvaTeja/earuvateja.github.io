@@ -20,7 +20,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500..800&family=Manrope:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232DE2D6'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='800' text-anchor='middle' fill='%230A0B0F'%3EET%3C/text%3E%3C/svg%3E" />
 <link rel="preload" href="src/png/footer-anime.png" as="image" fetchpriority="high" />
 <link rel="stylesheet" href="styles.css" />
@@ -31,16 +31,25 @@
 <!-- Ambient background: drifting light, grain, pointer spotlight -->
 <div class="bg" aria-hidden="true"><i class="bg__orb bg__orb--a"></i><i class="bg__orb bg__orb--b"></i><i class="bg__spot"></i><i class="bg__grain"></i></div>
 
-<!-- Loader -->
+<!-- Loader: name reveal, progress, curtain -->
 <div class="loader" id="loader" role="status" aria-label="Loading portfolio">
   <div class="loader__half loader__half--top"></div>
   <div class="loader__half loader__half--bottom"></div>
-  <div class="loader__hair" id="loaderHair" aria-hidden="true"></div>
-  <div class="loader__inner">
-    <img class="loader__char" id="loaderChar" src="src/png/footer-anime.png" alt="" width="1024" height="1536" />
-    <div class="loader__count" id="loaderCount" aria-hidden="true">000</div>
+  <div class="loader__body">
+    <div class="loader__top">
+      <span class="loader__tag">Portfolio · 2026</span>
+      <span class="loader__count" id="loaderCount" aria-hidden="true">000</span>
+    </div>
+    <div class="loader__name" aria-hidden="true">
+      <span class="loader__word"><span>Earuva</span></span>
+      <span class="loader__word"><span>Teja</span></span>
+    </div>
+    <div class="loader__bar" aria-hidden="true"><i id="loaderBar"></i></div>
+    <div class="loader__foot">
+      <span class="loader__state">Loading experience</span>
+      <button class="loader__skip" id="loaderSkip" type="button">Skip intro</button>
+    </div>
   </div>
-  <button class="loader__skip" id="loaderSkip" type="button">Skip intro</button>
 </div>
 
 <!-- Pointer -->
@@ -165,11 +174,16 @@
   <a class="scroll-cue" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>
 </section>
 
-<!-- MARQUEE: written once, cloned once by the script for a seamless loop -->
+<!-- MARQUEE: two rows moving in opposite directions; each group is cloned once by the script -->
 <div class="marquee" aria-hidden="true">
-  <div class="marquee__track" id="marquee">
-    <div class="marquee__group">
-      <span>Django</span><span>Django REST Framework</span><span>FastAPI</span><span>React.js</span><span>Next.js</span><span>Tailwind CSS</span><span>MySQL</span><span>JWT</span><span>Razorpay</span><span>Pandas</span>
+  <div class="marquee__row">
+    <div class="marquee__track" data-marquee>
+      <div class="marquee__group"><span>Django</span><span>Django REST Framework</span><span>FastAPI</span><span>React.js</span><span>Next.js</span><span>Tailwind CSS</span><span>MySQL</span><span>JWT</span><span>Razorpay</span><span>Pandas</span></div>
+    </div>
+  </div>
+  <div class="marquee__row marquee__row--alt">
+    <div class="marquee__track" data-marquee>
+      <div class="marquee__group"><span>Let's talk</span><span>Backend roles</span><span>Full-stack</span><span>Hyderabad</span><span>Open to work</span><span>Python</span></div>
     </div>
   </div>
 </div>
@@ -365,6 +379,12 @@ async def stream(file_id: str): ...</code></pre></div>
         <button class="tab" role="tab" id="tab-cloud" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="4">Cloud and tools</button>
       </div>
       <div class="tabs__panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-backend" tabindex="0">
+        <header class="panel-head">
+          <span class="panel-count" id="panelCount">01 / 05</span>
+          <h3 id="panelTitle">Backend</h3>
+          <p id="panelNote">Server-side Python, APIs and authentication.</p>
+        </header>
+        <div class="panel-body">
         <div class="panel-list" data-panel="0">
           <span>Python</span><span>Django</span><span>Django REST Framework</span><span>FastAPI</span><span>REST APIs</span><span>JWT Authentication</span>
         </div>
@@ -379,6 +399,7 @@ async def stream(file_id: str): ...</code></pre></div>
         </div>
         <div class="panel-list" data-panel="4" hidden>
           <span>Azure</span><span>Databricks</span><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>Playwright</span><span>Postman</span><span>Razorpay API</span><span>VS Code</span><span>Jupyter</span>
+        </div>
         </div>
       </div>
     </div>
