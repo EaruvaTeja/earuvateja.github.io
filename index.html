@@ -31,25 +31,21 @@
 <!-- Ambient background: drifting light, grain, pointer spotlight -->
 <div class="bg" aria-hidden="true"><i class="bg__orb bg__orb--a"></i><i class="bg__orb bg__orb--b"></i><i class="bg__spot"></i><i class="bg__grain"></i></div>
 
-<!-- Loader: name reveal, progress, curtain -->
+<!-- Loader: monogram draws, name rises, counter runs, curtain opens -->
 <div class="loader" id="loader" role="status" aria-label="Loading portfolio">
   <div class="loader__half loader__half--top"></div>
   <div class="loader__half loader__half--bottom"></div>
   <div class="loader__body">
-    <div class="loader__top">
-      <span class="loader__tag">Portfolio · 2026</span>
-      <span class="loader__count" id="loaderCount" aria-hidden="true">000</span>
-    </div>
-    <div class="loader__name" aria-hidden="true">
-      <span class="loader__word"><span>Earuva</span></span>
-      <span class="loader__word"><span>Teja</span></span>
-    </div>
+    <svg class="loader__mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <rect class="mark-frame" x="3" y="3" width="114" height="114" rx="32"/>
+      <path class="mark-e" d="M32 34H58M32 34V86M32 60H53M32 86H58"/>
+      <path class="mark-t" d="M68 34H96M82 34V86"/>
+    </svg>
+    <div class="loader__name" aria-hidden="true"><span class="loader__word"><span>Earuva</span></span><span class="loader__word"><span>Teja</span></span></div>
     <div class="loader__bar" aria-hidden="true"><i id="loaderBar"></i></div>
-    <div class="loader__foot">
-      <span class="loader__state">Loading experience</span>
-      <button class="loader__skip" id="loaderSkip" type="button">Skip intro</button>
-    </div>
+    <div class="loader__foot"><span class="loader__state">Loading experience</span><span class="loader__count" id="loaderCount" aria-hidden="true">000</span></div>
   </div>
+  <button class="loader__skip" id="loaderSkip" type="button">Skip intro</button>
 </div>
 
 <!-- Pointer -->
@@ -84,14 +80,7 @@
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" aria-hidden="true">
   <a href="#about"><span>01</span>About</a><a href="#experience"><span>02</span>Experience</a><a href="#work"><span>03</span>Work</a><a href="#skills"><span>04</span>Skills</a><a href="#education"><span>05</span>Education</a><a href="#contact"><span>06</span>Contact</a>
 </nav>
-<nav class="rail" aria-label="Page sections"><ol>
-  <li><a href="#about"><span class="rail__t">About</span><span class="rail__n">01</span></a></li>
-  <li><a href="#experience"><span class="rail__t">Experience</span><span class="rail__n">02</span></a></li>
-  <li><a href="#work"><span class="rail__t">Work</span><span class="rail__n">03</span></a></li>
-  <li><a href="#skills"><span class="rail__t">Skills</span><span class="rail__n">04</span></a></li>
-  <li><a href="#education"><span class="rail__t">Education</span><span class="rail__n">05</span></a></li>
-  <li><a href="#contact"><span class="rail__t">Contact</span><span class="rail__n">06</span></a></li>
-</ol></nav>
+<nav class="dock" aria-label="Page sections"><ol><li><a href="#about"><i aria-hidden="true"></i><span class="dock__l">About</span></a></li><li><a href="#experience"><i aria-hidden="true"></i><span class="dock__l">Experience</span></a></li><li><a href="#work"><i aria-hidden="true"></i><span class="dock__l">Work</span></a></li><li><a href="#skills"><i aria-hidden="true"></i><span class="dock__l">Skills</span></a></li><li><a href="#education"><i aria-hidden="true"></i><span class="dock__l">Education</span></a></li><li><a href="#contact"><i aria-hidden="true"></i><span class="dock__l">Contact</span></a></li></ol></nav>
 
 <!-- Quick jump -->
 <dialog class="palette" id="palette" aria-label="Quick jump">
@@ -291,9 +280,7 @@
     </div>
     <div class="work-track" id="workTrack">
       <article class="pcard" data-spot data-title="Full-Stack Food Delivery Platform" data-date="Jul 2026 to Dec 2026" data-link="https://github.com/EaruvaTeja" data-stack="Django, DRF, MySQL, JWT, Razorpay, Next.js">
-        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">01</span><span class="pcard__mono">FD</span><pre class="excerpt"><code># stack excerpt, illustrative
-class OrderSerializer(ModelSerializer):
-    fields = ["id", "status", "total"]</code></pre></div>
+        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">01</span><span class="pcard__mono">FD</span><div class="code" aria-label="Illustrative code excerpt, serializers.py"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">serializers.py</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c"># stack excerpt, illustrative</span></span><span class="ln"><span class="k">class</span> <span class="f">OrderSerializer</span>(<span class="f">ModelSerializer</span>):</span><span class="ln">    <span class="v">fields</span> = [<span class="s">"id"</span>, <span class="s">"status"</span>, <span class="s">"total"</span>]</span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Jul 2026 to Dec 2026</p>
           <h3>Full-Stack Food Delivery Platform</h3>
@@ -303,9 +290,7 @@ class OrderSerializer(ModelSerializer):
         </div>
       </article>
       <article class="pcard" data-spot data-title="Order Management System" data-date="Mar 2026 to Jul 2026" data-link="https://github.com/EaruvaTeja/Shopping-app" data-stack="Django REST, MySQL, JWT, GitHub Actions">
-        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">02</span><span class="pcard__mono">OM</span><pre class="excerpt"><code># stack excerpt, illustrative
-class IsRoleAdmin(BasePermission):
-    def has_permission(self, req, view): ...</code></pre></div>
+        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">02</span><span class="pcard__mono">OM</span><div class="code" aria-label="Illustrative code excerpt, permissions.py"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">permissions.py</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c"># stack excerpt, illustrative</span></span><span class="ln"><span class="k">class</span> <span class="f">IsRoleAdmin</span>(<span class="f">BasePermission</span>):</span><span class="ln">    <span class="k">def</span> <span class="f">has_permission</span>(self, req, view): <span class="c">...</span></span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Mar 2026 to Jul 2026</p>
           <h3>Order Management System</h3>
@@ -315,9 +300,7 @@ class IsRoleAdmin(BasePermission):
         </div>
       </article>
       <article class="pcard" data-spot data-title="Flight Fare Prediction and Delay Analysis" data-date="Oct 2025 to Feb 2026" data-link="https://github.com/EaruvaTeja" data-stack="Python, Scikit-learn, XGBoost, EDA">
-        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">03</span><span class="pcard__mono">FF</span><pre class="excerpt"><code># stack excerpt, illustrative
-model = XGBClassifier(n_estimators=300)
-model.fit(X_train, y_train)</code></pre></div>
+        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">03</span><span class="pcard__mono">FF</span><div class="code" aria-label="Illustrative code excerpt, train.py"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">train.py</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c"># stack excerpt, illustrative</span></span><span class="ln"><span class="v">model</span> = <span class="f">XGBClassifier</span>(<span class="v">n_estimators</span>=<span class="n">300</span>)</span><span class="ln">model.<span class="f">fit</span>(X_train, y_train)</span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Oct 2025 to Feb 2026</p>
           <h3>Flight Fare Prediction and Delay Analysis</h3>
@@ -327,8 +310,7 @@ model.fit(X_train, y_train)</code></pre></div>
         </div>
       </article>
       <article class="pcard" data-spot data-title="Thriveni Enterprise" data-date="Solar production app" data-link="https://github.com/EaruvaTeja/EaruvaTeja" data-stack="Next.js, Google Sheets, Apps Script">
-        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">04</span><span class="pcard__mono">TE</span><pre class="excerpt"><code>// stack excerpt, illustrative
-const rows = sheet.getDataRange().getValues();</code></pre></div>
+        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">04</span><span class="pcard__mono">TE</span><div class="code" aria-label="Illustrative code excerpt, sync.gs"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">sync.gs</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c">// stack excerpt, illustrative</span></span><span class="ln"><span class="k">const</span> <span class="v">rows</span> = sheet.<span class="f">getDataRange</span>().<span class="f">getValues</span>();</span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Solar production app</p>
           <h3>Thriveni Enterprise</h3>
@@ -338,9 +320,7 @@ const rows = sheet.getDataRange().getValues();</code></pre></div>
         </div>
       </article>
       <article class="pcard" data-spot data-title="Hearth Media Player" data-date="Web video library" data-link="https://github.com/EaruvaTeja" data-stack="FastAPI, REST, VPS">
-        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">05</span><span class="pcard__mono">HM</span><pre class="excerpt"><code># stack excerpt, illustrative
-@app.get("/stream/{file_id}")
-async def stream(file_id: str): ...</code></pre></div>
+        <div class="pcard__media" aria-hidden="true"><span class="pcard__num">05</span><span class="pcard__mono">HM</span><div class="code" aria-label="Illustrative code excerpt, stream.py"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">stream.py</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c"># stack excerpt, illustrative</span></span><span class="ln"><span class="d">@app.get("/stream/{file_id}")</span></span><span class="ln"><span class="k">async def</span> <span class="f">stream</span>(file_id: <span class="v">str</span>): <span class="c">...</span></span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Web video library</p>
           <h3>Hearth Media Player</h3>
@@ -370,13 +350,13 @@ async def stream(file_id: str): ...</code></pre></div>
       <span class="eyebrow">04 — Skills</span>
       <h2 id="skills-h" class="split">The toolkit I reach for.</h2>
     </header>
-    <div class="tabs">
-      <div class="tabs__list" role="tablist" aria-label="Skill groups">
-        <button class="tab" role="tab" id="tab-backend" aria-controls="panel-skills" aria-selected="true" tabindex="0" data-tab="0">Backend</button>
-        <button class="tab" role="tab" id="tab-frontend" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="1">Frontend</button>
-        <button class="tab" role="tab" id="tab-data" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="2">Data and ML</button>
-        <button class="tab" role="tab" id="tab-db" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="3">Databases</button>
-        <button class="tab" role="tab" id="tab-cloud" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="4">Cloud and tools</button>
+    <div class="skills-show reveal">
+      <div class="tabs__list" role="tablist" aria-label="Skill groups" aria-orientation="vertical">
+        <button class="tab" role="tab" id="tab-backend" aria-controls="panel-skills" aria-selected="true" tabindex="0" data-tab="0"><span class="tab__n">01</span><span class="tab__t">Backend</span><span class="tab__c">06</span></button>
+        <button class="tab" role="tab" id="tab-frontend" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="1"><span class="tab__n">02</span><span class="tab__t">Frontend</span><span class="tab__c">07</span></button>
+        <button class="tab" role="tab" id="tab-data" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="2"><span class="tab__n">03</span><span class="tab__t">Data and ML</span><span class="tab__c">08</span></button>
+        <button class="tab" role="tab" id="tab-db" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="3"><span class="tab__n">04</span><span class="tab__t">Databases</span><span class="tab__c">06</span></button>
+        <button class="tab" role="tab" id="tab-cloud" aria-controls="panel-skills" aria-selected="false" tabindex="-1" data-tab="4"><span class="tab__n">05</span><span class="tab__t">Cloud and tools</span><span class="tab__c">10</span></button>
       </div>
       <div class="tabs__panel" id="panel-skills" role="tabpanel" aria-labelledby="tab-backend" tabindex="0">
         <header class="panel-head">
@@ -385,21 +365,11 @@ async def stream(file_id: str): ...</code></pre></div>
           <p id="panelNote">Server-side Python, APIs and authentication.</p>
         </header>
         <div class="panel-body">
-        <div class="panel-list" data-panel="0">
-          <span>Python</span><span>Django</span><span>Django REST Framework</span><span>FastAPI</span><span>REST APIs</span><span>JWT Authentication</span>
-        </div>
-        <div class="panel-list" data-panel="1" hidden>
-          <span>React.js</span><span>Next.js</span><span>shadcn/ui</span><span>Tailwind CSS</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span>
-        </div>
-        <div class="panel-list" data-panel="2" hidden>
-          <span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>Seaborn</span><span>EDA</span><span>Tableau</span><span>PySpark</span><span>Spark SQL</span>
-        </div>
-        <div class="panel-list" data-panel="3" hidden>
-          <span>MySQL</span><span>PyMySQL</span><span>PostgreSQL</span><span>Redis</span><span>MongoDB</span><span>SQL</span>
-        </div>
-        <div class="panel-list" data-panel="4" hidden>
-          <span>Azure</span><span>Databricks</span><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>Playwright</span><span>Postman</span><span>Razorpay API</span><span>VS Code</span><span>Jupyter</span>
-        </div>
+          <div class="panel-list" data-panel="0"><span>Python</span><span>Django</span><span>Django REST Framework</span><span>FastAPI</span><span>REST APIs</span><span>JWT Authentication</span></div>
+          <div class="panel-list" data-panel="1" hidden><span>React.js</span><span>Next.js</span><span>shadcn/ui</span><span>Tailwind CSS</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
+          <div class="panel-list" data-panel="2" hidden><span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>Seaborn</span><span>EDA</span><span>Tableau</span><span>PySpark</span><span>Spark SQL</span></div>
+          <div class="panel-list" data-panel="3" hidden><span>MySQL</span><span>PyMySQL</span><span>PostgreSQL</span><span>Redis</span><span>MongoDB</span><span>SQL</span></div>
+          <div class="panel-list" data-panel="4" hidden><span>Azure</span><span>Databricks</span><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>Playwright</span><span>Postman</span><span>Razorpay API</span><span>VS Code</span><span>Jupyter</span></div>
         </div>
       </div>
     </div>
@@ -418,7 +388,18 @@ async def stream(file_id: str): ...</code></pre></div>
       <li class="edu-item reveal"><span class="score">2021 to 2025 · CGPA 7.4/10</span><h3>B.Tech, Computer Science and Engineering</h3><p>Kakatiya University College of Engineering and Technology.</p></li>
       <li class="edu-item reveal"><span class="score">2019 to 2021 · CGPA 6.6/10</span><h3>Intermediate (MPC)</h3><p>Sri Chaitanya Junior College.</p></li>
       <li class="edu-item reveal"><span class="score">2018 to 2019 · CGPA 8.8/10</span><h3>Secondary School Certificate</h3><p>Grace Mission High School.</p></li>
-      <li class="edu-item edu-item--wide reveal"><span class="score">2025</span><h3>Data Science Certification</h3><p>Simplilearn and IBM. Capstone projects covering Python, machine learning, Tableau and data analytics.</p></li>
+      <li class="edu-item edu-item--wide cert reveal">
+        <div class="cert__seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M32 4l6 6 8-1 3 7 7 3-1 8 6 6-6 6 1 8-7 3-3 7-8-1-6 6-6-6-8 1-3-7-7-3 1-8-6-6 6-6-1-8 7-3 3-7 8 1z"/><circle cx="32" cy="32" r="10"/><path d="M27 32l3 3 6-6"/></svg>
+        </div>
+        <div class="cert__body">
+          <span class="score">2025 · Certificate</span>
+          <h3>Data Science Certification</h3>
+          <p class="cert__by">Simplilearn and IBM</p>
+          <p>Capstone projects covering Python, machine learning, Tableau and data analytics.</p>
+          <a class="cert__link" href="https://success.simplilearn.com/3ac26ab9-e057-46c4-bbc4-f8f0164bd490#acc.dJp4XE5c" target="_blank" rel="noopener">Data Scientist • Earuva Teja • Simplilearn <span aria-hidden="true">↗</span></a>
+        </div>
+      </li>
     </ol>
   </div>
 </section>
@@ -430,9 +411,9 @@ async def stream(file_id: str): ...</code></pre></div>
     <div class="contact__copy reveal">
       <span class="eyebrow">06 — Contact</span>
       <h2 id="contact-h" class="split">Let's build something useful.</h2>
-      <button class="copy-email" id="copyEmail" type="button" data-cursor="Copy">
-        <span id="emailText">earuvateja@gmail.com</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+      <button class="copy-email" id="copyEmail" type="button" aria-label="Copy email address">
+        <span class="copy-email__text" id="emailText">earuvateja@gmail.com</span>
+        <span class="copy-email__chip"><span class="copy-email__idle">Copy</span><span class="copy-email__done">Copied</span></span>
       </button>
       <p class="contact__meta">Phone <a href="tel:+919100159469">+91 9100159469</a><br />Hyderabad, Telangana, India</p>
     </div>
@@ -444,10 +425,12 @@ async def stream(file_id: str): ...</code></pre></div>
       <p class="form__note">Opens your mail app with the message filled in. Nothing is stored or sent from this page.</p>
     </form>
   </div>
-  <div class="container socials reveal">
-    <a class="social" href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener"><span class="social__n">LinkedIn</span><span class="social__h">earuva-teja</span><span aria-hidden="true">↗</span></a>
-    <a class="social" href="https://github.com/EaruvaTeja" target="_blank" rel="noopener"><span class="social__n">GitHub</span><span class="social__h">EaruvaTeja</span><span aria-hidden="true">↗</span></a>
-    <a class="social" href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener"><span class="social__n">Instagram</span><span class="social__h">_mr_heist_x</span><span aria-hidden="true">↗</span></a>
+  <div class="container">
+    <div class="socials reveal">
+      <a class="social-card" data-spot href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></span><span class="social-card__meta"><span class="social-card__n">LinkedIn</span><span class="social-card__h">earuva-teja</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
+      <a class="social-card" data-spot href="https://github.com/EaruvaTeja" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span><span class="social-card__meta"><span class="social-card__n">GitHub</span><span class="social-card__h">EaruvaTeja</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
+      <a class="social-card" data-spot href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="social-card__meta"><span class="social-card__n">Instagram</span><span class="social-card__h">_mr_heist_x</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </section>
 
@@ -456,15 +439,7 @@ async def stream(file_id: str): ...</code></pre></div>
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container">
-    <h2 class="name name--footer" aria-label="Earuva Teja">
-      <span class="name__line" aria-hidden="true"><span class="name__l"><span class="name__g">E</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__l"><span class="name__g">r</span></span><span class="name__l"><span class="name__g">u</span></span><span class="name__l"><span class="name__g">v</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__sp" aria-hidden="true"></span><span class="name__l"><span class="name__g">T</span></span><span class="name__l"><span class="name__g">e</span></span><span class="name__l"><span class="name__g">j</span></span><span class="name__l"><span class="name__g">a</span></span></span>
-    </h2>
-    <div class="footer__grid">
-      <nav class="footer__col" aria-label="Footer sections"><h4>Sections</h4><ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-      <div class="footer__col"><h4>Elsewhere</h4><ul><li><a href="https://github.com/EaruvaTeja" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
-      <div class="footer__col"><h4>Contact</h4><ul><li><a href="mailto:earuvateja@gmail.com">earuvateja@gmail.com</a></li><li><a href="tel:+919100159469">+91 9100159469</a></li><li>Hyderabad, Telangana</li></ul></div>
-    </div>
-    <div class="footer__bottom">
+    <div class="footer__top">
       <div class="footer__who">
         <div class="figure figure--mini" data-figure>
           <div class="figure__stage">
@@ -473,9 +448,21 @@ async def stream(file_id: str): ...</code></pre></div>
             <span class="eye eye--r" aria-hidden="true"><span class="pupil"></span><span class="lid"></span></span>
           </div>
         </div>
-        <span>&copy; <span id="year"></span> Earuva Teja. Built with HTML, CSS and JavaScript.</span>
+        <p class="footer__tag">APIs, dashboards and the data behind them, built in Hyderabad.</p>
       </div>
-      <button class="to-top" id="toTop" type="button">Back to top <span aria-hidden="true">↑</span></button>
+      <div class="footer__clock" aria-label="Local time in Hyderabad"><span class="live" aria-hidden="true"></span><span>Hyderabad · <b id="localTime">--:--</b> IST</span></div>
+    </div>
+    <h2 class="name name--footer" aria-label="Earuva Teja">
+      <span class="name__line" aria-hidden="true"><span class="name__l"><span class="name__g">E</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__l"><span class="name__g">r</span></span><span class="name__l"><span class="name__g">u</span></span><span class="name__l"><span class="name__g">v</span></span><span class="name__l"><span class="name__g">a</span></span><span class="name__sp" aria-hidden="true"></span><span class="name__l"><span class="name__g">T</span></span><span class="name__l"><span class="name__g">e</span></span><span class="name__l"><span class="name__g">j</span></span><span class="name__l"><span class="name__g">a</span></span></span>
+    </h2>
+    <div class="footer__grid">
+      <nav class="footer__col" aria-label="Footer sections"><h4>Sections</h4><ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+      <div class="footer__col"><h4>Elsewhere</h4><ul><li><a href="https://github.com/EaruvaTeja" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.buymeacoffee.com/earuvateja" target="_blank" rel="noopener">Buy me a coffee</a></li></ul></div>
+      <div class="footer__col"><h4>Contact</h4><ul><li><a href="mailto:earuvateja@gmail.com">earuvateja@gmail.com</a></li><li><a href="tel:+919100159469">+91 9100159469</a></li><li>Hyderabad, Telangana</li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span class="footer__copy">&copy; <span id="year"></span> Earuva Teja</span>
+      <div class="footer__cta"><a class="btn btn--ghost btn--sm" href="src/pdf/EaruvaTeja_Resume.pdf" download>Resume</a><button class="to-top" id="toTop" type="button">Back to top <span aria-hidden="true">↑</span></button></div>
     </div>
   </div>
 </footer>
@@ -488,6 +475,8 @@ async def stream(file_id: str): ...</code></pre></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<!-- Buy Me a Coffee floating button (original widget settings) -->
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="earuvateja" data-description="Support me on Buy me a coffee!" data-message="Thank you for visiting!" data-color="#16b5ad" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
 <script defer src="main.js"></script>
 </body>
 </html>

@@ -118,31 +118,36 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 2200);
   }
 
-  /* E. Pointer ------------------------------------------------------------------- */
-  var cursor = $("#cursor"), cDot = $(".cursor__dot", cursor), cRing = $(".cursor__ring", cursor), cLabel = $("#cursorLabel");
+  /* E. Pointer: a precise core, and a lens that stretches and turns with movement */
+  var cursor = $("#cursor"), cRing = $(".cursor__ring", cursor), cLabel = $("#cursorLabel");
   var pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, seen: false };
-  var ringPos = { x: pointer.x, y: pointer.y };
+  var lens = { x: pointer.x, y: pointer.y, sx: 1, sy: 1, ang: 0 };
   var cursorOn = fine && !reduce;
-
   if (cursorOn) {
     document.body.classList.add("has-cursor");
     (function cursorLoop() {
-      ringPos.x = lerp(ringPos.x, pointer.x, 0.2);
-      ringPos.y = lerp(ringPos.y, pointer.y, 0.2);
+      var prevX = lens.x, prevY = lens.y;
+      lens.x = lerp(lens.x, pointer.x, 0.22);
+      lens.y = lerp(lens.y, pointer.y, 0.22);
+      var dx = lens.x - prevX, dy = lens.y - prevY;
+      var speed = Math.hypot(dx, dy);
+      lens.sx = lerp(lens.sx, 1 + Math.min(speed * 0.012, 0.32), 0.18);
+      lens.sy = lerp(lens.sy, 1 - Math.min(speed * 0.006, 0.16), 0.18);
+      if (speed > 0.4) lens.ang = Math.atan2(dy, dx) * 180 / Math.PI;
       cursor.style.transform = "translate3d(" + pointer.x + "px," + pointer.y + "px,0)";
-      cRing.style.transform = "translate3d(" + (ringPos.x - pointer.x).toFixed(2) + "px," + (ringPos.y - pointer.y).toFixed(2) + "px,0)";
+      cRing.style.transform = "translate3d(" + (lens.x - pointer.x).toFixed(2) + "px," + (lens.y - pointer.y).toFixed(2) + "px,0) rotate(" + lens.ang.toFixed(1) + "deg) scale(" + lens.sx.toFixed(3) + "," + lens.sy.toFixed(3) + ")";
       requestAnimationFrame(cursorLoop);
     })();
 
     window.addEventListener("pointermove", function (e) {
       if (e.pointerType === "touch") return;
       pointer.x = e.clientX; pointer.y = e.clientY;
-      if (!pointer.seen) { pointer.seen = true; ringPos.x = pointer.x; ringPos.y = pointer.y; }
+      if (!pointer.seen) { pointer.seen = true; lens.x = pointer.x; lens.y = pointer.y; }
       cursor.style.opacity = "1";
       var t = e.target;
       var labelEl = t && t.closest ? t.closest("[data-cursor]") : null;
-      var linkEl = t && t.closest ? t.closest("a, button, [data-magnetic], summary, .tab, .panel-list span") : null;
-      var textEl = t && t.closest ? t.closest("p, h1, h2, h3, h4, li, dd") : null;
+      var linkEl = t && t.closest ? t.closest("a, button, [data-magnetic], summary, .tab, .panel-list span, .social-card, .pcard") : null;
+      var textEl = t && t.closest ? t.closest("p, h1, h2, h3, h4, li, dd, blockquote") : null;
       var label = labelEl ? labelEl.getAttribute("data-cursor") : "";
       cursor.classList.toggle("is-label", !!label);
       cLabel.textContent = label;
@@ -243,16 +248,23 @@
     var counter = { v: 0 };
     var halves = $$(".loader__half");
     var words = $$(".loader__word > span", loader);
-    var bar = $("#loaderBar"), body = $(".loader__body", loader);
+    var bar = $("#loaderBar"), body = $(".loader__body", loader), frame = $(".mark-frame", loader);
+    var paths = $$(".loader__mark path", loader);
+    paths.forEach(function (p) {
+      var len = p.getTotalLength();
+      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+    });
     gsap.set(words, { yPercent: 110 });
     var tl = gsap.timeline({ onComplete: finishLoader });
-    tl.to(words, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.12 }, 0.1)
-      .to(bar, { scaleX: 1, duration: 1.3, ease: "power2.inOut" }, 0.25)
-      .to(counter, { v: 100, duration: 1.3, ease: "power2.inOut",
-        onUpdate: function () { loaderCount.textContent = String(Math.round(counter.v)).padStart(3, "0"); } }, 0.25)
-      .to(body, { opacity: 0, y: -24, duration: 0.5, ease: "power2.in" }, 1.85)
-      .to(halves[0], { yPercent: -101, duration: 1, ease: "expo.inOut" }, 2.05)
-      .to(halves[1], { yPercent: 101, duration: 1, ease: "expo.inOut" }, "<");
+    tl.fromTo(frame, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 0)
+      .to(paths, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut", stagger: 0.12 }, 0.1)
+      .to(words, { yPercent: 0, duration: 1, ease: "expo.out", stagger: 0.1 }, 0.55)
+      .to(bar, { scaleX: 1, duration: 1.2, ease: "power2.inOut" }, 0.45)
+      .to(counter, { v: 100, duration: 1.2, ease: "power2.inOut",
+        onUpdate: function () { loaderCount.textContent = String(Math.round(counter.v)).padStart(3, "0"); } }, 0.45)
+      .to(body, { opacity: 0, y: -18, duration: 0.45, ease: "power2.in" }, 1.8)
+      .to(halves[0], { yPercent: -101, duration: 0.9, ease: "expo.inOut" }, 1.95)
+      .to(halves[1], { yPercent: 101, duration: 0.9, ease: "expo.inOut" }, "<");
     loaderSkip.addEventListener("click", function () { tl.progress(1); });
     window.addEventListener("keydown", function once(e) {
       if (e.key === "Tab") return;
@@ -457,12 +469,19 @@
     toast("Opening your mail app");
   });
 
+  var copyTimer = null;
   function copyEmail() {
     var email = $("#emailText").textContent.trim();
+    var btn = $("#copyEmail");
+    var done = function () {
+      btn.classList.add("is-copied");
+      toast("Email copied to clipboard");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { btn.classList.remove("is-copied"); }, 2200);
+    };
     var fallback = function () { window.location.href = "mailto:" + email; };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(function () { toast("Email copied to clipboard"); }, fallback);
-    } else { fallback(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(done, fallback);
+    else fallback();
   }
   $("#copyEmail").addEventListener("click", copyEmail);
 
@@ -485,7 +504,7 @@
   }, { passive: true });
   onScroll();
 
-  var spyLinks = $$(".nav__links a, .rail a");
+  var spyLinks = $$(".nav__links a, .dock a");
   if ("IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -759,7 +778,31 @@
   }
 
   /* R. Boot ------------------------------------------------------------------------------- */
-    runLoader();
+    /* The section dock steps aside once the footer is on screen */
+  var footerEl = $(".footer");
+  if (footerEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) {
+      document.body.classList.toggle("at-footer", en[0].isIntersecting);
+    }, { rootMargin: "0px 0px -10% 0px" }).observe(footerEl);
+  }
+
+  /* Footer clock: local time in Hyderabad */
+  var clockEl = $("#localTime");
+  function tickClock() {
+    try {
+      clockEl.textContent = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+    } catch (e) {}
+  }
+  tickClock();
+  setInterval(tickClock, 30000);
+
+  /* Skill counts on the group tabs */
+  tabs.forEach(function (t, i) {
+    var c = $(".tab__c", t);
+    if (c && panels[i]) c.textContent = String(panels[i].children.length).padStart(2, "0");
+  });
+
+  runLoader();
   scrollChoreography();
   pinnedGallery();
   trackWorkIndex();
