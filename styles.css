@@ -278,7 +278,7 @@ body.at-footer .dock{opacity:0;pointer-events:none;translate:0 24px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--accent);position:relative}
 .status i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--accent);animation:ping 2.4s var(--ease) infinite}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s3)}
-.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-7{grid-column:span 7}.c-8{grid-column:span 8}
+.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-7{grid-column:span 7}
 .card--stat{min-height:0;gap:10px;padding:22px 24px}
 .c-4 .card__value{font-size:clamp(1.2rem,1.9vw,1.5rem)}
 .stat{font:800 clamp(3rem,5.2vw,4.2rem)/.9 var(--font-display);letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -462,7 +462,7 @@ mark.hit{background:none;color:var(--accent);font-weight:800}
   .hero__grid{grid-template-columns:1fr}
   .hero__art{order:-1;width:min(56vw,280px)}
   .hero{padding-top:calc(var(--nav-h) + 16px)}
-  .c-4,.c-5,.c-7,.c-8{grid-column:span 6}
+  .c-4,.c-5,.c-7{grid-column:span 6}
   .edu{grid-template-columns:1fr}
   .contact__grid{grid-template-columns:1fr;gap:var(--s5)}
   .work-stage{height:auto;overflow:visible}
@@ -479,7 +479,7 @@ mark.hit{background:none;color:var(--accent);font-weight:800}
 @media (max-width:720px){
   .sec{padding-block:var(--s6)}
   .btn--sm{display:none}
-  .c-4,.c-5,.c-7,.c-8{grid-column:span 12}
+  .c-4,.c-5,.c-7{grid-column:span 12}
   .palette__foot{display:none}
   .ghost{font-size:clamp(4rem,30vw,8rem);top:2%}
   .timeline{padding-left:var(--s3)}
@@ -548,7 +548,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .bg,.loader,.cursor,.nav,.dock,.progress,.fab,.toast,.palette,.case,.shortcuts,.ghost,.marquee,.hero__art,.scroll-cue,.form,.socials,.menu-btn,.work-progress{display:none!important}
   html,body{background:#fff!important;color:#111!important}
   .sec,.hero{padding:16px 0!important;min-height:0!important}
-  .job,.card,.edu-item,.pcard,.other{border-color:#ccc!important;background:#fff!important;color:#111!important;break-inside:avoid}
+  .job,.card,.edu-item,.pcard{border-color:#ccc!important;background:#fff!important;color:#111!important;break-inside:avoid}
   .work-track{display:block!important;transform:none!important}
   .pcard{margin-bottom:12px}
   .pcard__media{display:none}
