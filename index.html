@@ -50,15 +50,7 @@
 
 <!-- Pointer -->
 <div class="cursor" id="cursor" aria-hidden="true">
-  <svg class="cursor__arrow" viewBox="0 0 100 120" width="30" height="36" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="cursorGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#D4FCFF"/><stop offset=".5" stop-color="#3FD3FF"/><stop offset="1" stop-color="#0A7FD6"/>
-      </linearGradient>
-    </defs>
-    <path class="cursor__shape" d="M5 5 L95 46 L66 55 L72 66 Q80 92 86 106 L58 92 L48 116 Z"/>
-    <path class="cursor__inner" d="M23 19 L60 38 L49 40 L53 52 L46 66 L36 50 L28 56 Z"/>
-  </svg>
+  <img class="cursor__img" src="src/cursor/arrow.png" width="26" height="29" alt="" draggable="false" />
   <span class="cursor__label" id="cursorLabel"></span>
 </div>
 
@@ -106,15 +98,14 @@
     <button class="viewer__btn viewer__nav viewer__prev" id="viewerPrev" type="button" aria-label="Previous certificate">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
     </button>
-    <img class="viewer__img" id="viewerImg" alt="" />
+    <img class="viewer__img" id="viewerImg" alt="" draggable="false" />
     <button class="viewer__btn viewer__nav viewer__next" id="viewerNext" type="button" aria-label="Next certificate">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </button>
   </div>
   <div class="viewer__foot">
     <span class="viewer__count" id="viewerCount"></span>
-    <a class="viewer__link" id="viewerPdf" href="#" target="_blank" rel="noopener">Open PDF ↗</a>
-    <a class="viewer__link" id="viewerVerify" href="#" target="_blank" rel="noopener" hidden>Verify credential ↗</a>
+    <a class="viewer__link" id="viewerLink" href="#" target="_blank" rel="noopener">View on GitHub ↗</a>
   </div>
 </dialog>
 
@@ -435,54 +426,54 @@
       <p>A working record of courses, internships and assessments completed along the way.</p>
     </header>
     <div class="creds-grid">
-      <button class="cred cred--featured reveal" type="button" data-cursor="View" data-title="Data Science Certification" data-meta="Simplilearn · Jul 2025" data-full="src/certs/full/data-science-certification.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Earuva%20Teja%20Data%20Scientist%20Certification-156150615.pdf" data-verify="https://success.simplilearn.com/3ac26ab9-e057-46c4-bbc4-f8f0164bd490">
-        <span class="cred__thumb"><span class="cred__flag">Featured</span><img src="src/certs/data-science-certification.jpg" alt="Data Science Certification certificate" loading="lazy" width="460" height="325" /></span>
-        <span class="cred__body"><span class="cred__t">Data Science Certification</span><span class="cred__m">Simplilearn · Jul 2025</span><span class="cred__d">Capstone projects and industry projects completed with distinction.</span></span>
+      <button class="cred reveal cred--featured" type="button" data-cursor="View" data-title="Data Science Certification" data-meta="Simplilearn · Jul 2025" data-full="src/certs/full/data-science-certification.jpg" data-link="https://success.simplilearn.com/3ac26ab9-e057-46c4-bbc4-f8f0164bd490" data-link-label="Verify on Simplilearn">
+        <span class="cred__thumb"><span class="cred__flag">Featured</span><img src="src/certs/data-science-certification.jpg" alt="Data Science Certification certificate" loading="lazy" width="460" height="325" draggable="false" /></span>
+        <span class="cred__body"><span class="cred__t">Data Science Certification</span><span class="cred__m">Simplilearn · Jul 2025</span><span class="cred__d">Graduated with distinction after completing all mandated course requirements and industry projects.</span><ul class="cred__facts"><li><b>Issued</b><span>July 25, 2025</span></li><li><b>Issuer</b><span>Simplilearn</span></li><li><b>Credential ID</b><span>156150615</span></li></ul></span>
         <span class="cred__go" aria-hidden="true">↗</span>
       </button>
-      <button class="cred reveal" type="button" data-cursor="View" data-title="Business Analytics with Excel" data-meta="Simplilearn SkillUp · Mar 2025" data-full="src/certs/full/business-analytics-excel.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Buisiness%20Data%20Analytics%20Certification.pdf">
-        <span class="cred__thumb"><img src="src/certs/business-analytics-excel.jpg" alt="Business Analytics with Excel certificate" loading="lazy" width="460" height="325" /></span>
+      <button class="cred reveal cred--featured" type="button" data-cursor="View" data-title="AI/ML Engineer Intern" data-meta="TensorGo Software Pvt. Ltd. · Aug 2026" data-full="src/certs/full/tensorgo-internship.jpg" data-link="https://github.com/EaruvaTeja/Official-Certificates/blob/main/TensorGo_Intern_Certification_TG-30036.pdf" data-link-label="View on GitHub">
+        <span class="cred__thumb"><span class="cred__flag">Featured</span><img src="src/certs/tensorgo-internship.jpg" alt="AI/ML Engineer Intern certificate" loading="lazy" width="460" height="325" draggable="false" /></span>
+        <span class="cred__body"><span class="cred__t">AI/ML Engineer Intern</span><span class="cred__m">TensorGo Software Pvt. Ltd. · Aug 2026</span><span class="cred__d">Three-month internship on data preprocessing, exploratory data analysis, model development and testing with the Engineering team.</span><ul class="cred__facts"><li><b>Period</b><span>May 19 – Aug 23, 2026</span></li><li><b>Intern ID</b><span>TG-30036</span></li><li><b>Issuer</b><span>TensorGo Software Pvt. Ltd.</span></li></ul></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </button>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Business Analytics with Excel" data-meta="Simplilearn SkillUp · Mar 2025" data-full="src/certs/full/business-analytics-excel.jpg" data-link="https://github.com/EaruvaTeja/Official-Certificates/blob/main/Buisiness%20Data%20Analytics%20Certification.pdf" data-link-label="View on GitHub">
+        <span class="cred__thumb"><img src="src/certs/business-analytics-excel.jpg" alt="Business Analytics with Excel certificate" loading="lazy" width="460" height="325" draggable="false" /></span>
         <span class="cred__body"><span class="cred__t">Business Analytics with Excel</span><span class="cred__m">Simplilearn SkillUp · Mar 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
       </button>
-      <button class="cred reveal" type="button" data-cursor="View" data-title="Data Analytics and Visualization Job Simulation" data-meta="Forage · Accenture · May 2025" data-full="src/certs/full/forage-accenture-data-analytics.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Forage_accenture%20Data%20Analytics%20and%20Visualization_completion_certificate.pdf">
-        <span class="cred__thumb"><img src="src/certs/forage-accenture-data-analytics.jpg" alt="Data Analytics and Visualization Job Simulation certificate" loading="lazy" width="460" height="325" /></span>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Data Analytics and Visualization Job Simulation" data-meta="Forage · Accenture · May 2025" data-full="src/certs/full/forage-accenture-data-analytics.jpg" data-link="https://github.com/EaruvaTeja/Official-Certificates/blob/main/Forage_accenture%20Data%20Analytics%20and%20Visualization_completion_certificate.pdf" data-link-label="View on GitHub">
+        <span class="cred__thumb"><img src="src/certs/forage-accenture-data-analytics.jpg" alt="Data Analytics and Visualization Job Simulation certificate" loading="lazy" width="460" height="325" draggable="false" /></span>
         <span class="cred__body"><span class="cred__t">Data Analytics and Visualization Job Simulation</span><span class="cred__m">Forage · Accenture · May 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
       </button>
-      <button class="cred reveal" type="button" data-cursor="View" data-title="Python 101 for Data Science (PY0101EN)" data-meta="IBM · Simplilearn · May 2025" data-full="src/certs/full/ibm-python-for-data-science.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/IBM%20PY0101EN%20Certificate%20_%20Simplilearn.pdf">
-        <span class="cred__thumb"><img src="src/certs/ibm-python-for-data-science.jpg" alt="Python 101 for Data Science (PY0101EN) certificate" loading="lazy" width="460" height="325" /></span>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Python 101 for Data Science (PY0101EN)" data-meta="IBM · Simplilearn · May 2025" data-full="src/certs/full/ibm-python-for-data-science.jpg" data-link="https://github.com/EaruvaTeja/Official-Certificates/blob/main/IBM%20PY0101EN%20Certificate%20_%20Simplilearn.pdf" data-link-label="View on GitHub">
+        <span class="cred__thumb"><img src="src/certs/ibm-python-for-data-science.jpg" alt="Python 101 for Data Science (PY0101EN) certificate" loading="lazy" width="460" height="325" draggable="false" /></span>
         <span class="cred__body"><span class="cred__t">Python 101 for Data Science (PY0101EN)</span><span class="cred__m">IBM · Simplilearn · May 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
       </button>
-      <button class="cred reveal" type="button" data-cursor="View" data-title="Foundations: Programming Refresher" data-meta="Simplilearn SkillUp · Mar 2025" data-full="src/certs/full/programming-refresher.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Programming%20essenticials%20certification.pdf">
-        <span class="cred__thumb"><img src="src/certs/programming-refresher.jpg" alt="Foundations: Programming Refresher certificate" loading="lazy" width="460" height="325" /></span>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Foundations: Programming Refresher" data-meta="Simplilearn SkillUp · Mar 2025" data-full="src/certs/full/programming-refresher.jpg" data-link="https://github.com/EaruvaTeja/Official-Certificates/blob/main/Programming%20essenticials%20certification.pdf" data-link-label="View on GitHub">
+        <span class="cred__thumb"><img src="src/certs/programming-refresher.jpg" alt="Foundations: Programming Refresher certificate" loading="lazy" width="460" height="325" draggable="false" /></span>
         <span class="cred__body"><span class="cred__t">Foundations: Programming Refresher</span><span class="cred__m">Simplilearn SkillUp · Mar 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
       </button>
-      <button class="cred reveal" type="button" data-cursor="View" data-title="Tata Crucible Corporate Quiz 2025" data-meta="Tata Group · Participation" data-full="src/certs/full/tata-crucible-quiz.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Quiz%20participation%20unstop%20certificate.pdf">
-        <span class="cred__thumb"><img src="src/certs/tata-crucible-quiz.jpg" alt="Tata Crucible Corporate Quiz 2025 certificate" loading="lazy" width="460" height="325" /></span>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Tata Crucible Corporate Quiz 2025" data-meta="Tata Group · Participation" data-full="src/certs/full/tata-crucible-quiz.jpg" data-link="https://github.com/EaruvaTeja/Official-Certificates/blob/main/Quiz%20participation%20unstop%20certificate.pdf" data-link-label="View on GitHub">
+        <span class="cred__thumb"><img src="src/certs/tata-crucible-quiz.jpg" alt="Tata Crucible Corporate Quiz 2025 certificate" loading="lazy" width="460" height="325" draggable="false" /></span>
         <span class="cred__body"><span class="cred__t">Tata Crucible Corporate Quiz 2025</span><span class="cred__m">Tata Group · Participation</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
       </button>
-      <button class="cred reveal" type="button" data-cursor="View" data-title="SQL Certification Course" data-meta="Simplilearn SkillUp · May 2025" data-full="src/certs/full/sql-certification.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/SQL%20Certification%20Simplilearn.pdf">
-        <span class="cred__thumb"><img src="src/certs/sql-certification.jpg" alt="SQL Certification Course certificate" loading="lazy" width="460" height="325" /></span>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="SQL Certification Course" data-meta="Simplilearn SkillUp · May 2025" data-full="src/certs/full/sql-certification.jpg" data-link="https://github.com/EaruvaTeja/Official-Certificates/blob/main/SQL%20Certification%20Simplilearn.pdf" data-link-label="View on GitHub">
+        <span class="cred__thumb"><img src="src/certs/sql-certification.jpg" alt="SQL Certification Course certificate" loading="lazy" width="460" height="325" draggable="false" /></span>
         <span class="cred__body"><span class="cred__t">SQL Certification Course</span><span class="cred__m">Simplilearn SkillUp · May 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
       </button>
-      <button class="cred reveal" type="button" data-cursor="View" data-title="TCS iON NPT — Data Analyst" data-meta="TCS iON · Assessment record" data-full="src/certs/full/tcs-ion-data-analyst.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/TCS%20iON%20NPT%20-%20DA%20Scorecard.pdf">
-        <span class="cred__thumb"><img src="src/certs/tcs-ion-data-analyst.jpg" alt="TCS iON NPT — Data Analyst certificate" loading="lazy" width="460" height="325" /></span>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="TCS iON NPT — Data Analyst" data-meta="TCS iON · Assessment record" data-full="src/certs/full/tcs-ion-data-analyst.jpg" data-link="https://github.com/EaruvaTeja/Official-Certificates/blob/main/TCS%20iON%20NPT%20-%20DA%20Scorecard.pdf" data-link-label="View on GitHub">
+        <span class="cred__thumb"><img src="src/certs/tcs-ion-data-analyst.jpg" alt="TCS iON NPT — Data Analyst certificate" loading="lazy" width="460" height="325" draggable="false" /></span>
         <span class="cred__body"><span class="cred__t">TCS iON NPT — Data Analyst</span><span class="cred__m">TCS iON · Assessment record</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
       </button>
-      <button class="cred reveal" type="button" data-cursor="View" data-title="Data Analysis with Python" data-meta="freeCodeCamp · Mar 2025" data-full="src/certs/full/freecodecamp-data-analysis-python.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/freecodecamp.org_certification_fcc72ff6f90-da2d-43b9-ab5a-5bfea22563b7_data-analysis-with-python-v7.pdf">
-        <span class="cred__thumb"><img src="src/certs/freecodecamp-data-analysis-python.jpg" alt="Data Analysis with Python certificate" loading="lazy" width="460" height="325" /></span>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Data Analysis with Python" data-meta="freeCodeCamp · Mar 2025" data-full="src/certs/full/freecodecamp-data-analysis-python.jpg" data-link="https://github.com/EaruvaTeja/Official-Certificates/blob/main/freecodecamp.org_certification_fcc72ff6f90-da2d-43b9-ab5a-5bfea22563b7_data-analysis-with-python-v7.pdf" data-link-label="View on GitHub">
+        <span class="cred__thumb"><img src="src/certs/freecodecamp-data-analysis-python.jpg" alt="Data Analysis with Python certificate" loading="lazy" width="460" height="325" draggable="false" /></span>
         <span class="cred__body"><span class="cred__t">Data Analysis with Python</span><span class="cred__m">freeCodeCamp · Mar 2025</span></span>
-        <span class="cred__go" aria-hidden="true">↗</span>
-      </button>
-      <button class="cred cred--portrait reveal" type="button" data-cursor="View" data-title="AI/ML Engineer Intern — Completion Letter" data-meta="TensorGo Software Pvt. Ltd. · Aug 2026" data-full="src/certs/full/tensorgo-internship.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/TensorGo_Intern_Certification_TG-30036.pdf">
-        <span class="cred__thumb"><img src="src/certs/tensorgo-internship.jpg" alt="AI/ML Engineer Intern — Completion Letter certificate" loading="lazy" width="460" height="325" /></span>
-        <span class="cred__body"><span class="cred__t">AI/ML Engineer Intern — Completion Letter</span><span class="cred__m">TensorGo Software Pvt. Ltd. · Aug 2026</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
       </button>
     </div>
