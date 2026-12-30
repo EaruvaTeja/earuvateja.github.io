@@ -1,7 +1,7 @@
 /* Service worker: caches the site shell so repeat visits load instantly.
    HTML is network-first (fresh content when online, cached copy offline).
    Static files are cache-first. Bump CACHE when shipping changes. */
-var CACHE = "et-portfolio-v3";
+var CACHE = "et-portfolio-v4";
 var SHELL = [
   "./",
   "index.html",

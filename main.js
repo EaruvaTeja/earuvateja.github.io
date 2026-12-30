@@ -123,27 +123,32 @@
   var pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, seen: false };
   var lens = { x: pointer.x, y: pointer.y, sx: 1, sy: 1, ang: 0 };
   var cursorOn = fine && !reduce;
+  var cursorRunning = false;
+  function cursorTick() {
+    var prevX = lens.x, prevY = lens.y;
+    lens.x = lerp(lens.x, pointer.x, 0.22);
+    lens.y = lerp(lens.y, pointer.y, 0.22);
+    var dx = lens.x - prevX, dy = lens.y - prevY;
+    var speed = Math.hypot(dx, dy);
+    lens.sx = lerp(lens.sx, 1 + Math.min(speed * 0.012, 0.32), 0.18);
+    lens.sy = lerp(lens.sy, 1 - Math.min(speed * 0.006, 0.16), 0.18);
+    if (speed > 0.4) lens.ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    cursor.style.transform = "translate3d(" + pointer.x + "px," + pointer.y + "px,0)";
+    cRing.style.transform = "translate3d(" + (lens.x - pointer.x).toFixed(2) + "px," + (lens.y - pointer.y).toFixed(2) + "px,0) rotate(" + lens.ang.toFixed(1) + "deg) scale(" + lens.sx.toFixed(3) + "," + lens.sy.toFixed(3) + ")";
+    var settled = Math.abs(lens.x - pointer.x) < 0.1 && Math.abs(lens.y - pointer.y) < 0.1 && Math.abs(lens.sx - 1) < 0.002 && Math.abs(lens.sy - 1) < 0.002;
+    if (!settled) requestAnimationFrame(cursorTick);
+    else cursorRunning = false;
+  }
+  function kickCursor() { if (!cursorRunning) { cursorRunning = true; requestAnimationFrame(cursorTick); } }
+
   if (cursorOn) {
     document.body.classList.add("has-cursor");
-    (function cursorLoop() {
-      var prevX = lens.x, prevY = lens.y;
-      lens.x = lerp(lens.x, pointer.x, 0.22);
-      lens.y = lerp(lens.y, pointer.y, 0.22);
-      var dx = lens.x - prevX, dy = lens.y - prevY;
-      var speed = Math.hypot(dx, dy);
-      lens.sx = lerp(lens.sx, 1 + Math.min(speed * 0.012, 0.32), 0.18);
-      lens.sy = lerp(lens.sy, 1 - Math.min(speed * 0.006, 0.16), 0.18);
-      if (speed > 0.4) lens.ang = Math.atan2(dy, dx) * 180 / Math.PI;
-      cursor.style.transform = "translate3d(" + pointer.x + "px," + pointer.y + "px,0)";
-      cRing.style.transform = "translate3d(" + (lens.x - pointer.x).toFixed(2) + "px," + (lens.y - pointer.y).toFixed(2) + "px,0) rotate(" + lens.ang.toFixed(1) + "deg) scale(" + lens.sx.toFixed(3) + "," + lens.sy.toFixed(3) + ")";
-      requestAnimationFrame(cursorLoop);
-    })();
-
     window.addEventListener("pointermove", function (e) {
       if (e.pointerType === "touch") return;
       pointer.x = e.clientX; pointer.y = e.clientY;
       if (!pointer.seen) { pointer.seen = true; lens.x = pointer.x; lens.y = pointer.y; }
       cursor.style.opacity = "1";
+      kickCursor();
       var t = e.target;
       var labelEl = t && t.closest ? t.closest("[data-cursor]") : null;
       var linkEl = t && t.closest ? t.closest("a, button, [data-magnetic], summary, .tab, .panel-list span, .social-card, .pcard") : null;
@@ -177,8 +182,9 @@
     else spot.running = false;
   }
   function kickSpot() { if (!spot.running && !reduce) { spot.running = true; requestAnimationFrame(spotTick); } }
-  window.addEventListener("pointermove", function (e) { spot.tx = e.clientX; spot.ty = e.clientY; kickSpot(); }, { passive: true });
-  kickSpot();
+  if (fine && !reduce) {
+    window.addEventListener("pointermove", function (e) { spot.tx = e.clientX; spot.ty = e.clientY; kickSpot(); }, { passive: true });
+  }
 
   /* G. Card spotlights: border glow follows the pointer */
   function bindSpot(el) {
@@ -188,7 +194,7 @@
       el.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   }
-  $$("[data-spot], .pcard").forEach(bindSpot);
+  $$("[data-spot], .pcard, .cred").forEach(bindSpot);
 
   /* H. Eyes: pupils sit in the measured sockets; the figure leans toward the pointer */
   var figures = $$("[data-figure]").map(function (el) { return { el: el, nx: 0, ny: 0, tx: 0, ty: 0 }; });
@@ -227,7 +233,11 @@
       pointer.x = t.clientX; pointer.y = t.clientY; pointer.seen = true; kickEyes();
     }, { passive: true });
     window.addEventListener("scroll", kickEyes, { passive: true });
-    window.addEventListener("resize", kickEyes);
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(kickEyes, 150);
+    }, { passive: true });
     kickEyes();
   }
 
@@ -385,6 +395,10 @@
     tags.className = "tags";
     var link = $("#caseLink");
     link.href = card.getAttribute("data-link") || "#";
+    var live = $("#caseLive");
+    var liveUrl = card.getAttribute("data-live");
+    if (liveUrl) { live.href = liveUrl; live.hidden = false; }
+    else { live.hidden = true; live.removeAttribute("href"); }
     if (!caseDlg.open) caseDlg.showModal();
     document.body.classList.add("case-open");
     setTimeout(function () { $("#caseClose").focus(); }, 40);
@@ -512,7 +526,7 @@
         spyLinks.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["about", "experience", "work", "skills", "education", "contact"].forEach(function (id) {
+    ["about", "experience", "work", "skills", "education", "certificates", "contact"].forEach(function (id) {
       var s = document.getElementById(id); if (s) spy.observe(s);
     });
   }
@@ -550,7 +564,8 @@
     { group: "Sections", label: "Work", hint: "Projects and case details", icon: "03", run: function () { go("#work"); } },
     { group: "Sections", label: "Skills", hint: "Toolkit by group", icon: "04", run: function () { go("#skills"); } },
     { group: "Sections", label: "Education", hint: "Degrees and certificates", icon: "05", run: function () { go("#education"); } },
-    { group: "Sections", label: "Contact", hint: "Message or copy email", icon: "06", run: function () { go("#contact"); } },
+    { group: "Sections", label: "Certificates", hint: "Courses, internships and assessments", icon: "06", run: function () { go("#certificates"); } },
+    { group: "Sections", label: "Contact", hint: "Message or copy email", icon: "07", run: function () { go("#contact"); } },
     { group: "Actions", label: "Toggle theme", hint: "Light or dark", icon: "◐", run: function () { toggleTheme(); } },
     { group: "Actions", label: "Toggle sound", hint: "Background audio", icon: "♪", run: function () { setSound(!soundOn); } },
     { group: "Actions", label: "Copy email", hint: "earuvateja@gmail.com", icon: "@", run: copyEmail },
@@ -732,31 +747,6 @@
     });
     tracks.forEach(function (t) { marqueeIO.observe(t); });
   }
-  var mqY = window.scrollY, mqBoost = 1, mqTarget = 1;
-  window.addEventListener("scroll", function () {
-    var y = window.scrollY;
-    mqTarget = 1 + Math.min(4, Math.abs(y - mqY) / 14);
-    mqY = y;
-  }, { passive: true });
-  if (!reduce) {
-    (function marqueeLoop() {
-      mqBoost = lerp(mqBoost, mqTarget, 0.1);
-      mqTarget = lerp(mqTarget, 1, 0.06);
-      tracks.forEach(function (t) {
-        t.getAnimations().forEach(function (a) { a.playbackRate = mqBoost; });
-      });
-      requestAnimationFrame(marqueeLoop);
-    })();
-  }
-
-  /* Nav labels scramble briefly on hover (desktop) */
-  if (fine && !reduce) {
-    $$(".nav__links a").forEach(function (a) {
-      var original = a.textContent;
-      a.addEventListener("pointerenter", function () { scramble(a, original, 320); });
-    });
-  }
-
   /* Keyboard: ? opens the sheet, T toggles theme, S toggles sound */
   var shortcuts = $("#shortcuts");
   $("#shortcutsClose").addEventListener("click", function () { shortcuts.close(); });
