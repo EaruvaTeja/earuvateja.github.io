@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232DE2D6'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='800' text-anchor='middle' fill='%230A0B0F'%3EET%3C/text%3E%3C/svg%3E" />
 <link rel="preload" href="src/png/footer-anime.png" as="image" fetchpriority="high" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,14 +50,14 @@
 
 <!-- Pointer -->
 <div class="cursor" id="cursor" aria-hidden="true">
-  <svg class="cursor__arrow" viewBox="0 0 30 36" width="30" height="36">
+  <svg class="cursor__arrow" viewBox="0 0 100 120" width="30" height="36" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="cursorGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#C9FBFF"/><stop offset=".55" stop-color="#3FD3FF"/><stop offset="1" stop-color="#0C8FE0"/>
+        <stop offset="0" stop-color="#D4FCFF"/><stop offset=".5" stop-color="#3FD3FF"/><stop offset="1" stop-color="#0A7FD6"/>
       </linearGradient>
     </defs>
-    <path class="cursor__shape" d="M1.5 1.5 L1.5 27.5 L7.6 21.7 L12.6 32.8 L16.7 30.9 L11.9 20.2 L19.8 20.2 Z"/>
-    <path class="cursor__inner" d="M5.4 7.2 L5.4 19.6 L8.2 16.9 L11.1 23.4 L12.8 22.7 L10 16.2 L13.6 16.2 Z"/>
+    <path class="cursor__shape" d="M5 5 L95 46 L66 55 L72 66 Q80 92 86 106 L58 92 L48 116 Z"/>
+    <path class="cursor__inner" d="M23 19 L60 38 L49 40 L53 52 L46 66 L36 50 L28 56 Z"/>
   </svg>
   <span class="cursor__label" id="cursorLabel"></span>
 </div>
@@ -121,7 +121,7 @@
 <dialog class="palette" id="palette" aria-label="Quick jump">
   <div class="palette__head">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input class="palette__input" id="pInput" type="text" placeholder="Jump to a section or run an action" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pList" aria-autocomplete="list" aria-activedescendant="" />
+    <input class="palette__input" id="pInput" type="text" placeholder="Search sections or actions" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pList" aria-autocomplete="list" aria-activedescendant="" />
     <button class="palette__close" id="pClose" type="button">Esc</button>
   </div>
   <div class="palette__body"><ul id="pList" role="listbox" aria-label="Results"></ul></div>
@@ -564,6 +564,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
 <!-- Buy Me a Coffee floating button (original widget settings) -->
 <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="earuvateja" data-description="Welcome to my portfolio!" data-message="Thanks for stopping by, if you liked what you saw, a coffee helps keep it going!" data-color="#16b5ad" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
-<script defer src="main.js"></script>
+<script defer src="main.js?v=6"></script>
 </body>
 </html>
