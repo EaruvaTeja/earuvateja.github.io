@@ -99,7 +99,7 @@
   function setSound(on) {
     soundOn = on;
     soundBtn.setAttribute("aria-pressed", String(on));
-    soundBtn.setAttribute("aria-label", on ? "Turn background sound off" : "Turn background sound on");
+    soundBtn.setAttribute("aria-label", on ? "Mute background music" : "Play background music");
     if (on) {
       audio.preload = "auto";
       var p = audio.play();
@@ -118,37 +118,16 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 2200);
   }
 
-  /* E. Pointer: a precise core, and a lens that stretches and turns with movement */
-  var cursor = $("#cursor"), cRing = $(".cursor__ring", cursor), cLabel = $("#cursorLabel");
+  /* E. Pointer: an arrow cursor that follows the pointer directly (no animation loop) */
+  var cursor = $("#cursor"), cLabel = $("#cursorLabel");
   var pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, seen: false };
-  var lens = { x: pointer.x, y: pointer.y, sx: 1, sy: 1, ang: 0 };
   var cursorOn = fine && !reduce;
-  var cursorRunning = false;
-  function cursorTick() {
-    var prevX = lens.x, prevY = lens.y;
-    lens.x = lerp(lens.x, pointer.x, 0.22);
-    lens.y = lerp(lens.y, pointer.y, 0.22);
-    var dx = lens.x - prevX, dy = lens.y - prevY;
-    var speed = Math.hypot(dx, dy);
-    lens.sx = lerp(lens.sx, 1 + Math.min(speed * 0.012, 0.32), 0.18);
-    lens.sy = lerp(lens.sy, 1 - Math.min(speed * 0.006, 0.16), 0.18);
-    if (speed > 0.4) lens.ang = Math.atan2(dy, dx) * 180 / Math.PI;
-    cursor.style.transform = "translate3d(" + pointer.x + "px," + pointer.y + "px,0)";
-    cRing.style.transform = "translate3d(" + (lens.x - pointer.x).toFixed(2) + "px," + (lens.y - pointer.y).toFixed(2) + "px,0) rotate(" + lens.ang.toFixed(1) + "deg) scale(" + lens.sx.toFixed(3) + "," + lens.sy.toFixed(3) + ")";
-    var settled = Math.abs(lens.x - pointer.x) < 0.1 && Math.abs(lens.y - pointer.y) < 0.1 && Math.abs(lens.sx - 1) < 0.002 && Math.abs(lens.sy - 1) < 0.002;
-    if (!settled) requestAnimationFrame(cursorTick);
-    else cursorRunning = false;
-  }
-  function kickCursor() { if (!cursorRunning) { cursorRunning = true; requestAnimationFrame(cursorTick); } }
-
   if (cursorOn) {
     document.body.classList.add("has-cursor");
     window.addEventListener("pointermove", function (e) {
       if (e.pointerType === "touch") return;
-      pointer.x = e.clientX; pointer.y = e.clientY;
-      if (!pointer.seen) { pointer.seen = true; lens.x = pointer.x; lens.y = pointer.y; }
+      cursor.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
       cursor.style.opacity = "1";
-      kickCursor();
       var t = e.target;
       var labelEl = t && t.closest ? t.closest("[data-cursor]") : null;
       var linkEl = t && t.closest ? t.closest("a, button, [data-magnetic], summary, .tab, .panel-list span, .social-card, .pcard") : null;
@@ -162,7 +141,7 @@
     window.addEventListener("pointerdown", function () { cursor.classList.add("is-down"); });
     window.addEventListener("pointerup", function () { cursor.classList.remove("is-down"); });
     document.addEventListener("pointerleave", function () { cursor.style.opacity = "0"; });
-    document.addEventListener("pointerenter", function () { if (pointer.seen) cursor.style.opacity = "1"; });
+    document.addEventListener("pointerenter", function () { cursor.style.opacity = "1"; });
   }
 
   /* F. Ambient background: orbs drift against the pointer, spotlight follows it */
@@ -283,27 +262,11 @@
     });
   }
 
-  var GLYPHS = "!<>-_\\/[]{}=+*^?#abcdefghijklmnopqrstuvwxyz";
-  function scramble(el, text, duration) {
-    var start = performance.now();
-    (function frame(now) {
-      var t = clamp((now - start) / duration, 0, 1);
-      var reveal = Math.floor(t * text.length), out = "";
-      for (var i = 0; i < text.length; i++) {
-        out += text[i] === " " || i < reveal ? text[i] : GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
-      }
-      el.textContent = out;
-      if (t < 1) requestAnimationFrame(frame); else el.textContent = text;
-    })(start);
-  }
-
   function heroIntro() {
     if (!hasGSAP || reduce) return;
-    gsap.from(".hero .name__l", { y: 110, opacity: 0, rotate: 4, duration: 1.2, ease: "expo.out", stagger: 0.06 });
+    gsap.from(".hero .name__l", { y: 110, opacity: 0, duration: 1.2, ease: "expo.out", stagger: 0.06 });
     gsap.from(".hero__art .figure", { scale: 0.9, opacity: 0, duration: 1.6, ease: "expo.out", delay: 0.2 });
     gsap.from(".hero .reveal", { y: 28, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.09, delay: 0.4 });
-    var role = $("#role");
-    scramble(role, role.textContent.trim(), 1000);
   }
 
   /* J. Scroll choreography ---------------------------------------------------------- */
@@ -518,7 +481,7 @@
   }, { passive: true });
   onScroll();
 
-  var spyLinks = $$(".nav__links a, .dock a");
+  var spyLinks = $$(".nav__links a");
   if ("IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -569,11 +532,11 @@
     { group: "Actions", label: "Toggle theme", hint: "Light or dark", icon: "◐", run: function () { toggleTheme(); } },
     { group: "Actions", label: "Toggle sound", hint: "Background audio", icon: "♪", run: function () { setSound(!soundOn); } },
     { group: "Actions", label: "Copy email", hint: "earuvateja@gmail.com", icon: "@", run: copyEmail },
-    { group: "Actions", label: "Download resume", hint: "PDF", icon: "↓", run: function () { window.location.href = "src/pdf/EaruvaTeja_Resume.pdf"; } },
+    { group: "Actions", label: "Download resume", hint: "PDF", icon: "↓", run: function () { window.open("https://drive.google.com/file/d/1Ihvww_fvg0vL37p-OpjVs4vQx4gs4FKc/view?usp=sharing", "_blank", "noopener"); } },
     { group: "Actions", label: "Back to top", hint: "Scroll to the start", icon: "↑", run: toTop },
     { group: "Links", label: "GitHub", hint: "EaruvaTeja", icon: "↗", run: function () { window.open("https://github.com/EaruvaTeja", "_blank", "noopener"); } },
-    { group: "Links", label: "LinkedIn", hint: "earuva-teja", icon: "↗", run: function () { window.open("https://www.linkedin.com/in/earuva-teja-5b5146298", "_blank", "noopener"); } },
-    { group: "Links", label: "Instagram", hint: "_mr_heist_x", icon: "↗", run: function () { window.open("https://www.instagram.com/_mr_heist_x/", "_blank", "noopener"); } }
+    { group: "Links", label: "LinkedIn", hint: "earuva-teja", icon: "↗", run: function () { window.open("https://www.linkedin.com/in/earuva-teja/", "_blank", "noopener"); } },
+    { group: "Links", label: "Instagram", hint: "earuva_teja", icon: "↗", run: function () { window.open("https://www.instagram.com/earuva_teja/", "_blank", "noopener"); } }
   ];
   var pIndex = 0, pVisible = [];
   function highlight(host, text, q) {
@@ -659,13 +622,22 @@
     palette.close();
     setTimeout(function () { item.run(); }, 90);
   }
+  function positionPalette() {
+    var r = $("#paletteBtn").getBoundingClientRect();
+    var width = Math.min(360, window.innerWidth - 24);
+    palette.style.top = (r.bottom + 10) + "px";
+    palette.style.left = Math.max(12, r.right - width) + "px";
+  }
   function openPalette() {
     pInput.value = ""; pIndex = 0; renderPalette();
-    if (!palette.open) { palette.showModal(); document.body.classList.add("palette-open"); }
+    if (!palette.open) { positionPalette(); palette.show(); }
     setTimeout(function () { pInput.focus(); }, 30);
   }
   function closePalette() { if (palette.open) palette.close(); }
-  palette.addEventListener("close", function () { document.body.classList.remove("palette-open"); });
+  window.addEventListener("resize", function () { if (palette.open) positionPalette(); }, { passive: true });
+  document.addEventListener("pointerdown", function (e) {
+    if (palette.open && !palette.contains(e.target) && !$("#paletteBtn").contains(e.target)) closePalette();
+  });
   $("#paletteBtn").addEventListener("click", openPalette);
   $("#pClose").addEventListener("click", closePalette);
   pInput.addEventListener("input", function () { pIndex = 0; renderPalette(); });
@@ -675,14 +647,13 @@
     else if (e.key === "ArrowUp") { e.preventDefault(); pIndex = (pIndex - 1 + n) % n; markPalette(); }
     else if (e.key === "Enter") { e.preventDefault(); runPalette(pIndex); }
   });
-  palette.addEventListener("click", function (e) { if (e.target === palette) closePalette(); });
 
   window.addEventListener("keydown", function (e) {
     var isK = (e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey);
     if (isK) { e.preventDefault(); palette.open ? closePalette() : openPalette(); return; }
     var typing = /input|textarea|select/i.test(document.activeElement.tagName);
-    if (e.key === "/" && !palette.open && !caseDlg.open && !typing) { e.preventDefault(); openPalette(); return; }
-    if (e.key === "Escape") setMenu(false);
+    if (e.key === "/" && !palette.open && !caseDlg.open && !viewer.open && !typing) { e.preventDefault(); openPalette(); return; }
+    if (e.key === "Escape") { setMenu(false); closePalette(); }
   });
 
   /* Q. Magnetic buttons (fine pointers) ---------------------------------------------------- */
@@ -707,7 +678,6 @@
     ScrollTrigger.create({
       trigger: stage, start: "top top",
       end: function () { return "+=" + Math.max(1, track.scrollWidth - window.innerWidth); },
-      onToggle: function (self) { document.body.classList.toggle("in-work", self.isActive); },
       onUpdate: function (self) {
         var idx = clamp(Math.floor(self.progress * cards.length + 0.0001), 0, cards.length - 1);
         if (workIndex.textContent !== String(idx + 1).padStart(2, "0")) {
@@ -753,7 +723,7 @@
   shortcuts.addEventListener("click", function (e) { if (e.target === shortcuts) shortcuts.close(); });
   window.addEventListener("keydown", function (e) {
     var typing = /input|textarea|select/i.test(document.activeElement.tagName);
-    var anyOpen = palette.open || caseDlg.open || shortcuts.open;
+    var anyOpen = palette.open || caseDlg.open || shortcuts.open || viewer.open;
     if (typing || anyOpen || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "?") { e.preventDefault(); shortcuts.showModal(); }
     else if (e.key === "t" || e.key === "T") toggleTheme();
@@ -767,16 +737,36 @@
     });
   }
 
-  /* R. Boot ------------------------------------------------------------------------------- */
-    /* The section dock steps aside once the footer is on screen */
-  var footerEl = $(".footer");
-  if (footerEl && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (en) {
-      document.body.classList.toggle("at-footer", en[0].isIntersecting);
-    }, { rootMargin: "0px 0px -10% 0px" }).observe(footerEl);
+  /* T. Certificate viewer: a large view on click (never a download) */
+  var viewer = $("#viewer"), creds = $$("button.cred"), credIndex = 0;
+  function showCred(i) {
+    credIndex = (i + creds.length) % creds.length;
+    var c = creds[credIndex];
+    var img = $("#viewerImg");
+    img.src = c.getAttribute("data-full");
+    img.alt = c.getAttribute("data-title") + " certificate";
+    $("#viewerTitle").textContent = c.getAttribute("data-title");
+    $("#viewerMeta").textContent = c.getAttribute("data-meta");
+    $("#viewerCount").textContent = (credIndex + 1) + " / " + creds.length;
+    $("#viewerPdf").href = c.getAttribute("data-pdf");
+    var verify = $("#viewerVerify"), v = c.getAttribute("data-verify");
+    if (v) { verify.href = v; verify.hidden = false; }
+    else { verify.hidden = true; verify.removeAttribute("href"); }
   }
+  function openViewer(i) { showCred(i); if (!viewer.open) viewer.showModal(); }
+  creds.forEach(function (c, i) { c.addEventListener("click", function () { openViewer(i); }); });
+  $("#viewerClose").addEventListener("click", function () { viewer.close(); });
+  $("#viewerPrev").addEventListener("click", function () { showCred(credIndex - 1); });
+  $("#viewerNext").addEventListener("click", function () { showCred(credIndex + 1); });
+  viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
+  window.addEventListener("keydown", function (e) {
+    if (!viewer.open) return;
+    if (e.key === "ArrowLeft") showCred(credIndex - 1);
+    else if (e.key === "ArrowRight") showCred(credIndex + 1);
+  });
 
-  /* Footer clock: local time in Hyderabad */
+  /* R. Boot ------------------------------------------------------------------------------- */
+    /* Footer clock: local time in Hyderabad */
   var clockEl = $("#localTime");
   function tickClock() {
     try {
