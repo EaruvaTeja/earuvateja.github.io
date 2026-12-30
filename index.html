@@ -80,7 +80,7 @@
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" aria-hidden="true">
   <a href="#about"><span>01</span>About</a><a href="#experience"><span>02</span>Experience</a><a href="#work"><span>03</span>Work</a><a href="#skills"><span>04</span>Skills</a><a href="#education"><span>05</span>Education</a><a href="#contact"><span>06</span>Contact</a>
 </nav>
-<nav class="dock" aria-label="Page sections"><ol><li><a href="#about"><i aria-hidden="true"></i><span class="dock__l">About</span></a></li><li><a href="#experience"><i aria-hidden="true"></i><span class="dock__l">Experience</span></a></li><li><a href="#work"><i aria-hidden="true"></i><span class="dock__l">Work</span></a></li><li><a href="#skills"><i aria-hidden="true"></i><span class="dock__l">Skills</span></a></li><li><a href="#education"><i aria-hidden="true"></i><span class="dock__l">Education</span></a></li><li><a href="#contact"><i aria-hidden="true"></i><span class="dock__l">Contact</span></a></li></ol></nav>
+<nav class="dock" aria-label="Page sections"><ol><li><a href="#about"><i aria-hidden="true"></i><span class="dock__l">About</span></a></li><li><a href="#experience"><i aria-hidden="true"></i><span class="dock__l">Experience</span></a></li><li><a href="#work"><i aria-hidden="true"></i><span class="dock__l">Work</span></a></li><li><a href="#skills"><i aria-hidden="true"></i><span class="dock__l">Skills</span></a></li><li><a href="#education"><i aria-hidden="true"></i><span class="dock__l">Education</span></a></li><li><a href="#certificates"><i aria-hidden="true"></i><span class="dock__l">Certificates</span></a></li><li><a href="#contact"><i aria-hidden="true"></i><span class="dock__l">Contact</span></a></li></ol></nav>
 
 <!-- Quick jump -->
 <dialog class="palette" id="palette" aria-label="Quick jump">
@@ -120,8 +120,12 @@
     <h3 class="case__title" id="caseTitle"></h3>
     <p class="case__desc" id="caseDesc"></p>
     <div class="tags" id="caseTags"></div>
-    <a class="btn btn--solid" id="caseLink" href="#" target="_blank" rel="noopener">Open repository
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <div class="case__actions">
+      <a class="btn btn--solid" id="caseLive" href="#" target="_blank" rel="noopener" hidden>Visit live site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a class="btn btn--ghost" id="caseLink" href="#" target="_blank" rel="noopener">Open repository
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </div>
   </div>
 </dialog>
 
@@ -309,24 +313,24 @@
           <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
         </div>
       </article>
-      <article class="pcard" data-spot data-title="Thriveni Enterprise" data-date="Solar production app" data-link="https://github.com/EaruvaTeja/EaruvaTeja" data-stack="Next.js, Google Sheets, Apps Script">
+      <article class="pcard" data-spot data-title="Thriveni Enterprise" data-date="Solar production app" data-link="https://github.com/EaruvaTeja/EaruvaTeja" data-live="https://thrivenienterprise.com" data-stack="Next.js, Google Sheets, Apps Script">
         <div class="pcard__media" aria-hidden="true"><span class="pcard__num">04</span><span class="pcard__mono">TE</span><div class="code" aria-label="Illustrative code excerpt, sync.gs"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">sync.gs</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c">// stack excerpt, illustrative</span></span><span class="ln"><span class="k">const</span> <span class="v">rows</span> = sheet.<span class="f">getDataRange</span>().<span class="f">getValues</span>();</span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Solar production app</p>
           <h3>Thriveni Enterprise</h3>
           <p class="pcard__desc">A solar production web application with a Next.js frontend, Google Sheets as the database, and Google Apps Script for automated email notifications.</p>
           <div class="tags"><span>Next.js</span><span>Google Sheets</span><span>Apps Script</span></div>
-          <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
+          <div class="pcard__cta"><a class="pcard__live" href="https://thrivenienterprise.com" target="_blank" rel="noopener" data-cursor="Live">Live site <span aria-hidden="true">↗</span></a><button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button></div>
         </div>
       </article>
-      <article class="pcard" data-spot data-title="Hearth Media Player" data-date="Web video library" data-link="https://github.com/EaruvaTeja" data-stack="FastAPI, REST, VPS">
+      <article class="pcard" data-spot data-title="Hearth Media Player" data-date="Web video library" data-link="https://github.com/EaruvaTeja" data-live="https://hearthplay.pages.dev" data-stack="FastAPI, REST, VPS">
         <div class="pcard__media" aria-hidden="true"><span class="pcard__num">05</span><span class="pcard__mono">HM</span><div class="code" aria-label="Illustrative code excerpt, stream.py"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">stream.py</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c"># stack excerpt, illustrative</span></span><span class="ln"><span class="d">@app.get("/stream/{file_id}")</span></span><span class="ln"><span class="k">async def</span> <span class="f">stream</span>(file_id: <span class="v">str</span>): <span class="c">...</span></span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Web video library</p>
           <h3>Hearth Media Player</h3>
           <p class="pcard__desc">A web-based video library and player that streams content directly from Telegram servers, backed by a FastAPI REST API hosted on a VPS.</p>
           <div class="tags"><span>FastAPI</span><span>REST</span><span>VPS</span></div>
-          <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
+          <div class="pcard__cta"><a class="pcard__live" href="https://hearthplay.pages.dev" target="_blank" rel="noopener" data-cursor="Live">Live site <span aria-hidden="true">↗</span></a><button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button></div>
         </div>
       </article>
     </div>
@@ -334,11 +338,6 @@
   </div>
 
   <div class="container">
-    <div class="others">
-      <a class="other reveal" href="https://github.com/EaruvaTeja/Aircargo-Database" target="_blank" rel="noopener"><span class="other__k">Database project</span><h4>Aircargo Database</h4><p>Relational database design for air cargo records.</p><span class="other__go" aria-hidden="true">↗</span></a>
-      <a class="other reveal" href="https://lunetra-studio.netlify.app/" target="_blank" rel="noopener"><span class="other__k">Live site</span><h4>Lunetra Studio</h4><p>A live web project, deployed on Netlify.</p><span class="other__go" aria-hidden="true">↗</span></a>
-      <a class="other reveal" href="https://comickaze.in" target="_blank" rel="noopener"><span class="other__k">Live site</span><h4>Comickaze</h4><p>A live web project on its own domain.</p><span class="other__go" aria-hidden="true">↗</span></a>
-    </div>
   </div>
 </section>
 
@@ -404,12 +403,72 @@
   </div>
 </section>
 
+<!-- CERTIFICATES: sourced from github.com/EaruvaTeja/Official-Certificates -->
+<section id="certificates" class="sec" aria-labelledby="certs-h">
+  <span class="ghost" aria-hidden="true">Credentials</span>
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="eyebrow">06 — Certificates</span>
+      <h2 id="certs-h" class="split">Certifications and credentials.</h2>
+      <p>A working record of courses, internships and assessments completed along the way.</p>
+    </header>
+    <div class="creds-grid">
+      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Buisiness%20Data%20Analytics%20Certification.pdf" target="_blank" rel="noopener" data-cursor="View">
+        <span class="cred__thumb"><img src="src/certs/business-analytics-excel.jpg" alt="Business Analytics with Excel certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">Business Analytics with Excel</span><span class="cred__m">Simplilearn SkillUp · Mar 2025</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Forage_accenture%20Data%20Analytics%20and%20Visualization_completion_certificate.pdf" target="_blank" rel="noopener" data-cursor="View">
+        <span class="cred__thumb"><img src="src/certs/forage-accenture-data-analytics.jpg" alt="Data Analytics and Visualization Job Simulation certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">Data Analytics and Visualization Job Simulation</span><span class="cred__m">Forage · Accenture · May 2025</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/IBM%20PY0101EN%20Certificate%20_%20Simplilearn.pdf" target="_blank" rel="noopener" data-cursor="View">
+        <span class="cred__thumb"><img src="src/certs/ibm-python-for-data-science.jpg" alt="Python 101 for Data Science (PY0101EN) certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">Python 101 for Data Science (PY0101EN)</span><span class="cred__m">IBM · Simplilearn · May 2025</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Programming%20essenticials%20certification.pdf" target="_blank" rel="noopener" data-cursor="View">
+        <span class="cred__thumb"><img src="src/certs/programming-refresher.jpg" alt="Foundations: Programming Refresher certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">Foundations: Programming Refresher</span><span class="cred__m">Simplilearn SkillUp · Mar 2025</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Quiz%20participation%20unstop%20certificate.pdf" target="_blank" rel="noopener" data-cursor="View">
+        <span class="cred__thumb"><img src="src/certs/tata-crucible-quiz.jpg" alt="Tata Crucible Corporate Quiz 2025 certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">Tata Crucible Corporate Quiz 2025</span><span class="cred__m">Tata Group · Participation · 2025</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/SQL%20Certification%20Simplilearn.pdf" target="_blank" rel="noopener" data-cursor="View">
+        <span class="cred__thumb"><img src="src/certs/sql-certification.jpg" alt="SQL Certification Course certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">SQL Certification Course</span><span class="cred__m">Simplilearn SkillUp · May 2025</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/TCS%20iON%20NPT%20-%20DA%20Scorecard.pdf" target="_blank" rel="noopener" data-cursor="View">
+        <span class="cred__thumb"><img src="src/certs/tcs-ion-data-analyst.jpg" alt="TCS iON NPT — Data Analyst certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">TCS iON NPT — Data Analyst</span><span class="cred__m">Score Card · 2026</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/TensorGo_Intern_Certification_TG-30036.pdf" target="_blank" rel="noopener" data-cursor="View">
+        <span class="cred__thumb"><img src="src/certs/tensorgo-internship.jpg" alt="AI/ML Engineer Intern — Completion Letter certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">AI/ML Engineer Intern — Completion Letter</span><span class="cred__m">TensorGo Software Pvt. Ltd. · Aug 2026</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </a>
+      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/freecodecamp.org_certification_fcc72ff6f90-da2d-43b9-ab5a-5bfea22563b7_data-analysis-with-python-v7.pdf" target="_blank" rel="noopener" data-cursor="View">
+        <span class="cred__thumb"><img src="src/certs/freecodecamp-data-analysis-python.jpg" alt="Data Analysis with Python certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">Data Analysis with Python</span><span class="cred__m">freeCodeCamp · Mar 2025</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <a class="creds-more" href="https://github.com/EaruvaTeja/Official-Certificates" target="_blank" rel="noopener">View the full archive on GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact" class="sec sec--contact" aria-labelledby="contact-h">
   <span class="ghost" aria-hidden="true">Contact</span>
   <div class="container contact__grid">
     <div class="contact__copy reveal">
-      <span class="eyebrow">06 — Contact</span>
+      <span class="eyebrow">07 — Contact</span>
       <h2 id="contact-h" class="split">Let's build something useful.</h2>
       <button class="copy-email" id="copyEmail" type="button" aria-label="Copy email address">
         <span class="copy-email__text" id="emailText">earuvateja@gmail.com</span>
@@ -430,6 +489,7 @@
       <a class="social-card" data-spot href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></span><span class="social-card__meta"><span class="social-card__n">LinkedIn</span><span class="social-card__h">earuva-teja</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
       <a class="social-card" data-spot href="https://github.com/EaruvaTeja" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span><span class="social-card__meta"><span class="social-card__n">GitHub</span><span class="social-card__h">EaruvaTeja</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
       <a class="social-card" data-spot href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="social-card__meta"><span class="social-card__n">Instagram</span><span class="social-card__h">_mr_heist_x</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
+      <a class="social-card" data-spot href="https://www.buymeacoffee.com/earuvateja" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v7a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V9"/><path d="M8 2c0 1-1 1-1 2s1 1 1 2M13 2c0 1-1 1-1 2s1 1 1 2"/></svg></span><span class="social-card__meta"><span class="social-card__n">Buy me a coffee</span><span class="social-card__h">earuvateja</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
@@ -476,7 +536,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
 <!-- Buy Me a Coffee floating button (original widget settings) -->
-<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="earuvateja" data-description="Support me on Buy me a coffee!" data-message="Thank you for visiting!" data-color="#16b5ad" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="earuvateja" data-description="Welcome to my portfolio!" data-message="Thanks for stopping by \u2014 if you liked what you saw, a coffee helps keep it going!" data-color="#16b5ad" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
 <script defer src="main.js"></script>
 </body>
 </html>
