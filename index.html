@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://earuvateja.github.io/src/png/footer-anime.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Earuva Teja","jobTitle":"Python Backend and Full-Stack Developer","email":"mailto:earuvateja@gmail.com","telephone":"+919100159469","url":"https://earuvateja.github.io/","sameAs":["https://github.com/EaruvaTeja","https://www.linkedin.com/in/earuva-teja-5b5146298"],"alumniOf":"Kakatiya University College of Engineering and Technology","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"}}
+{"@context":"https://schema.org","@type":"Person","name":"Earuva Teja","jobTitle":"Python Backend and Full-Stack Developer","email":"mailto:earuvateja@gmail.com","telephone":"+919100159469","url":"https://earuvateja.github.io/","sameAs":["https://github.com/EaruvaTeja","https://www.linkedin.com/in/earuva-teja/"],"alumniOf":"Kakatiya University College of Engineering and Technology","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,7 +49,18 @@
 </div>
 
 <!-- Pointer -->
-<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span><span class="cursor__label" id="cursorLabel"></span></div>
+<div class="cursor" id="cursor" aria-hidden="true">
+  <svg class="cursor__arrow" viewBox="0 0 30 36" width="30" height="36">
+    <defs>
+      <linearGradient id="cursorGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#C9FBFF"/><stop offset=".55" stop-color="#3FD3FF"/><stop offset="1" stop-color="#0C8FE0"/>
+      </linearGradient>
+    </defs>
+    <path class="cursor__shape" d="M1.5 1.5 L1.5 27.5 L7.6 21.7 L12.6 32.8 L16.7 30.9 L11.9 20.2 L19.8 20.2 Z"/>
+    <path class="cursor__inner" d="M5.4 7.2 L5.4 19.6 L8.2 16.9 L11.1 23.4 L12.8 22.7 L10 16.2 L13.6 16.2 Z"/>
+  </svg>
+  <span class="cursor__label" id="cursorLabel"></span>
+</div>
 
 <!-- Progress + navigation -->
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -67,10 +78,11 @@
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light and dark theme">
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn background sound on">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Play background music">
+        <svg class="i-snd-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <svg class="i-snd-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
       </button>
-      <a class="btn btn--solid btn--sm" href="src/pdf/EaruvaTeja_Resume.pdf" download>Resume</a>
+      <a class="btn btn--solid btn--sm" href="https://drive.google.com/file/d/1Ihvww_fvg0vL37p-OpjVs4vQx4gs4FKc/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
         <span class="burger" aria-hidden="true"><i></i><i></i></span>
       </button>
@@ -80,9 +92,32 @@
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" aria-hidden="true">
   <a href="#about"><span>01</span>About</a><a href="#experience"><span>02</span>Experience</a><a href="#work"><span>03</span>Work</a><a href="#skills"><span>04</span>Skills</a><a href="#education"><span>05</span>Education</a><a href="#contact"><span>06</span>Contact</a>
 </nav>
-<nav class="dock" aria-label="Page sections"><ol><li><a href="#about"><i aria-hidden="true"></i><span class="dock__l">About</span></a></li><li><a href="#experience"><i aria-hidden="true"></i><span class="dock__l">Experience</span></a></li><li><a href="#work"><i aria-hidden="true"></i><span class="dock__l">Work</span></a></li><li><a href="#skills"><i aria-hidden="true"></i><span class="dock__l">Skills</span></a></li><li><a href="#education"><i aria-hidden="true"></i><span class="dock__l">Education</span></a></li><li><a href="#certificates"><i aria-hidden="true"></i><span class="dock__l">Certificates</span></a></li><li><a href="#contact"><i aria-hidden="true"></i><span class="dock__l">Contact</span></a></li></ol></nav>
 
 <!-- Quick jump -->
+<!-- Certificate viewer -->
+<dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+  <div class="viewer__bar">
+    <div class="viewer__info"><p class="viewer__m" id="viewerMeta"></p><h3 class="viewer__t" id="viewerTitle"></h3></div>
+    <button class="viewer__btn viewer__close" id="viewerClose" type="button" aria-label="Close certificate">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="viewer__stage">
+    <button class="viewer__btn viewer__nav viewer__prev" id="viewerPrev" type="button" aria-label="Previous certificate">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <img class="viewer__img" id="viewerImg" alt="" />
+    <button class="viewer__btn viewer__nav viewer__next" id="viewerNext" type="button" aria-label="Next certificate">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="viewer__foot">
+    <span class="viewer__count" id="viewerCount"></span>
+    <a class="viewer__link" id="viewerPdf" href="#" target="_blank" rel="noopener">Open PDF ↗</a>
+    <a class="viewer__link" id="viewerVerify" href="#" target="_blank" rel="noopener" hidden>Verify credential ↗</a>
+  </div>
+</dialog>
+
 <dialog class="palette" id="palette" aria-label="Quick jump">
   <div class="palette__head">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -90,7 +125,6 @@
     <button class="palette__close" id="pClose" type="button">Esc</button>
   </div>
   <div class="palette__body"><ul id="pList" role="listbox" aria-label="Results"></ul></div>
-  <div class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
 </dialog>
 
 
@@ -144,7 +178,7 @@
       <p class="hero__lede reveal">I build REST APIs, web apps and the data workflows behind them, using Django, Django REST Framework, FastAPI, React and Next.js.</p>
       <div class="hero__actions reveal">
         <a class="btn btn--solid" href="#work" data-magnetic>View work <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="src/pdf/EaruvaTeja_Resume.pdf" download data-magnetic>Download resume</a>
+        <a class="btn btn--ghost" href="https://drive.google.com/file/d/1Ihvww_fvg0vL37p-OpjVs4vQx4gs4FKc/view?usp=sharing" target="_blank" rel="noopener" data-magnetic>Download resume</a>
       </div>
       <dl class="hero__facts reveal">
         <div><dt>Degree</dt><dd>B.Tech CS, 2025</dd></div>
@@ -387,18 +421,6 @@
       <li class="edu-item reveal"><span class="score">2021 to 2025 · CGPA 7.4/10</span><h3>B.Tech, Computer Science and Engineering</h3><p>Kakatiya University College of Engineering and Technology.</p></li>
       <li class="edu-item reveal"><span class="score">2019 to 2021 · CGPA 6.6/10</span><h3>Intermediate (MPC)</h3><p>Sri Chaitanya Junior College.</p></li>
       <li class="edu-item reveal"><span class="score">2018 to 2019 · CGPA 8.8/10</span><h3>Secondary School Certificate</h3><p>Grace Mission High School.</p></li>
-      <li class="edu-item edu-item--wide cert reveal">
-        <div class="cert__seal" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M32 4l6 6 8-1 3 7 7 3-1 8 6 6-6 6 1 8-7 3-3 7-8-1-6 6-6-6-8 1-3-7-7-3 1-8-6-6 6-6-1-8 7-3 3-7 8 1z"/><circle cx="32" cy="32" r="10"/><path d="M27 32l3 3 6-6"/></svg>
-        </div>
-        <div class="cert__body">
-          <span class="score">2025 · Certificate</span>
-          <h3>Data Science Certification</h3>
-          <p class="cert__by">Simplilearn and IBM</p>
-          <p>Capstone projects covering Python, machine learning, Tableau and data analytics.</p>
-          <a class="cert__link" href="https://success.simplilearn.com/3ac26ab9-e057-46c4-bbc4-f8f0164bd490#acc.dJp4XE5c" target="_blank" rel="noopener">Data Scientist • Earuva Teja • Simplilearn <span aria-hidden="true">↗</span></a>
-        </div>
-      </li>
     </ol>
   </div>
 </section>
@@ -413,51 +435,56 @@
       <p>A working record of courses, internships and assessments completed along the way.</p>
     </header>
     <div class="creds-grid">
-      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Buisiness%20Data%20Analytics%20Certification.pdf" target="_blank" rel="noopener" data-cursor="View">
+      <button class="cred cred--featured reveal" type="button" data-cursor="View" data-title="Data Science Certification" data-meta="Simplilearn · Jul 2025" data-full="src/certs/full/data-science-certification.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Earuva%20Teja%20Data%20Scientist%20Certification-156150615.pdf" data-verify="https://success.simplilearn.com/3ac26ab9-e057-46c4-bbc4-f8f0164bd490">
+        <span class="cred__thumb"><span class="cred__flag">Featured</span><img src="src/certs/data-science-certification.jpg" alt="Data Science Certification certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">Data Science Certification</span><span class="cred__m">Simplilearn · Jul 2025</span><span class="cred__d">Capstone projects and industry projects completed with distinction.</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </button>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Business Analytics with Excel" data-meta="Simplilearn SkillUp · Mar 2025" data-full="src/certs/full/business-analytics-excel.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Buisiness%20Data%20Analytics%20Certification.pdf">
         <span class="cred__thumb"><img src="src/certs/business-analytics-excel.jpg" alt="Business Analytics with Excel certificate" loading="lazy" width="460" height="325" /></span>
         <span class="cred__body"><span class="cred__t">Business Analytics with Excel</span><span class="cred__m">Simplilearn SkillUp · Mar 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
-      </a>
-      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Forage_accenture%20Data%20Analytics%20and%20Visualization_completion_certificate.pdf" target="_blank" rel="noopener" data-cursor="View">
+      </button>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Data Analytics and Visualization Job Simulation" data-meta="Forage · Accenture · May 2025" data-full="src/certs/full/forage-accenture-data-analytics.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Forage_accenture%20Data%20Analytics%20and%20Visualization_completion_certificate.pdf">
         <span class="cred__thumb"><img src="src/certs/forage-accenture-data-analytics.jpg" alt="Data Analytics and Visualization Job Simulation certificate" loading="lazy" width="460" height="325" /></span>
         <span class="cred__body"><span class="cred__t">Data Analytics and Visualization Job Simulation</span><span class="cred__m">Forage · Accenture · May 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
-      </a>
-      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/IBM%20PY0101EN%20Certificate%20_%20Simplilearn.pdf" target="_blank" rel="noopener" data-cursor="View">
+      </button>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Python 101 for Data Science (PY0101EN)" data-meta="IBM · Simplilearn · May 2025" data-full="src/certs/full/ibm-python-for-data-science.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/IBM%20PY0101EN%20Certificate%20_%20Simplilearn.pdf">
         <span class="cred__thumb"><img src="src/certs/ibm-python-for-data-science.jpg" alt="Python 101 for Data Science (PY0101EN) certificate" loading="lazy" width="460" height="325" /></span>
         <span class="cred__body"><span class="cred__t">Python 101 for Data Science (PY0101EN)</span><span class="cred__m">IBM · Simplilearn · May 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
-      </a>
-      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Programming%20essenticials%20certification.pdf" target="_blank" rel="noopener" data-cursor="View">
+      </button>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Foundations: Programming Refresher" data-meta="Simplilearn SkillUp · Mar 2025" data-full="src/certs/full/programming-refresher.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Programming%20essenticials%20certification.pdf">
         <span class="cred__thumb"><img src="src/certs/programming-refresher.jpg" alt="Foundations: Programming Refresher certificate" loading="lazy" width="460" height="325" /></span>
         <span class="cred__body"><span class="cred__t">Foundations: Programming Refresher</span><span class="cred__m">Simplilearn SkillUp · Mar 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
-      </a>
-      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Quiz%20participation%20unstop%20certificate.pdf" target="_blank" rel="noopener" data-cursor="View">
+      </button>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Tata Crucible Corporate Quiz 2025" data-meta="Tata Group · Participation" data-full="src/certs/full/tata-crucible-quiz.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/Quiz%20participation%20unstop%20certificate.pdf">
         <span class="cred__thumb"><img src="src/certs/tata-crucible-quiz.jpg" alt="Tata Crucible Corporate Quiz 2025 certificate" loading="lazy" width="460" height="325" /></span>
-        <span class="cred__body"><span class="cred__t">Tata Crucible Corporate Quiz 2025</span><span class="cred__m">Tata Group · Participation · 2025</span></span>
+        <span class="cred__body"><span class="cred__t">Tata Crucible Corporate Quiz 2025</span><span class="cred__m">Tata Group · Participation</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
-      </a>
-      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/SQL%20Certification%20Simplilearn.pdf" target="_blank" rel="noopener" data-cursor="View">
+      </button>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="SQL Certification Course" data-meta="Simplilearn SkillUp · May 2025" data-full="src/certs/full/sql-certification.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/SQL%20Certification%20Simplilearn.pdf">
         <span class="cred__thumb"><img src="src/certs/sql-certification.jpg" alt="SQL Certification Course certificate" loading="lazy" width="460" height="325" /></span>
         <span class="cred__body"><span class="cred__t">SQL Certification Course</span><span class="cred__m">Simplilearn SkillUp · May 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
-      </a>
-      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/TCS%20iON%20NPT%20-%20DA%20Scorecard.pdf" target="_blank" rel="noopener" data-cursor="View">
+      </button>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="TCS iON NPT — Data Analyst" data-meta="TCS iON · Assessment record" data-full="src/certs/full/tcs-ion-data-analyst.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/TCS%20iON%20NPT%20-%20DA%20Scorecard.pdf">
         <span class="cred__thumb"><img src="src/certs/tcs-ion-data-analyst.jpg" alt="TCS iON NPT — Data Analyst certificate" loading="lazy" width="460" height="325" /></span>
-        <span class="cred__body"><span class="cred__t">TCS iON NPT — Data Analyst</span><span class="cred__m">Score Card · 2026</span></span>
+        <span class="cred__body"><span class="cred__t">TCS iON NPT — Data Analyst</span><span class="cred__m">TCS iON · Assessment record</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
-      </a>
-      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/TensorGo_Intern_Certification_TG-30036.pdf" target="_blank" rel="noopener" data-cursor="View">
-        <span class="cred__thumb"><img src="src/certs/tensorgo-internship.jpg" alt="AI/ML Engineer Intern — Completion Letter certificate" loading="lazy" width="460" height="325" /></span>
-        <span class="cred__body"><span class="cred__t">AI/ML Engineer Intern — Completion Letter</span><span class="cred__m">TensorGo Software Pvt. Ltd. · Aug 2026</span></span>
-        <span class="cred__go" aria-hidden="true">↗</span>
-      </a>
-      <a class="cred reveal" href="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/freecodecamp.org_certification_fcc72ff6f90-da2d-43b9-ab5a-5bfea22563b7_data-analysis-with-python-v7.pdf" target="_blank" rel="noopener" data-cursor="View">
+      </button>
+      <button class="cred reveal" type="button" data-cursor="View" data-title="Data Analysis with Python" data-meta="freeCodeCamp · Mar 2025" data-full="src/certs/full/freecodecamp-data-analysis-python.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/freecodecamp.org_certification_fcc72ff6f90-da2d-43b9-ab5a-5bfea22563b7_data-analysis-with-python-v7.pdf">
         <span class="cred__thumb"><img src="src/certs/freecodecamp-data-analysis-python.jpg" alt="Data Analysis with Python certificate" loading="lazy" width="460" height="325" /></span>
         <span class="cred__body"><span class="cred__t">Data Analysis with Python</span><span class="cred__m">freeCodeCamp · Mar 2025</span></span>
         <span class="cred__go" aria-hidden="true">↗</span>
-      </a>
+      </button>
+      <button class="cred cred--portrait reveal" type="button" data-cursor="View" data-title="AI/ML Engineer Intern — Completion Letter" data-meta="TensorGo Software Pvt. Ltd. · Aug 2026" data-full="src/certs/full/tensorgo-internship.jpg" data-pdf="https://raw.githubusercontent.com/EaruvaTeja/Official-Certificates/main/TensorGo_Intern_Certification_TG-30036.pdf">
+        <span class="cred__thumb"><img src="src/certs/tensorgo-internship.jpg" alt="AI/ML Engineer Intern — Completion Letter certificate" loading="lazy" width="460" height="325" /></span>
+        <span class="cred__body"><span class="cred__t">AI/ML Engineer Intern — Completion Letter</span><span class="cred__m">TensorGo Software Pvt. Ltd. · Aug 2026</span></span>
+        <span class="cred__go" aria-hidden="true">↗</span>
+      </button>
     </div>
     <a class="creds-more" href="https://github.com/EaruvaTeja/Official-Certificates" target="_blank" rel="noopener">View the full archive on GitHub <span aria-hidden="true">↗</span></a>
   </div>
@@ -486,9 +513,9 @@
   </div>
   <div class="container">
     <div class="socials reveal">
-      <a class="social-card" data-spot href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></span><span class="social-card__meta"><span class="social-card__n">LinkedIn</span><span class="social-card__h">earuva-teja</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
+      <a class="social-card" data-spot href="https://www.linkedin.com/in/earuva-teja/" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></span><span class="social-card__meta"><span class="social-card__n">LinkedIn</span><span class="social-card__h">earuva-teja</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
       <a class="social-card" data-spot href="https://github.com/EaruvaTeja" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span><span class="social-card__meta"><span class="social-card__n">GitHub</span><span class="social-card__h">EaruvaTeja</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
-      <a class="social-card" data-spot href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="social-card__meta"><span class="social-card__n">Instagram</span><span class="social-card__h">_mr_heist_x</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
+      <a class="social-card" data-spot href="https://www.instagram.com/earuva_teja/" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="social-card__meta"><span class="social-card__n">Instagram</span><span class="social-card__h">earuva_teja</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
       <a class="social-card" data-spot href="https://www.buymeacoffee.com/earuvateja" target="_blank" rel="noopener"><span class="social-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v7a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V9"/><path d="M8 2c0 1-1 1-1 2s1 1 1 2M13 2c0 1-1 1-1 2s1 1 1 2"/></svg></span><span class="social-card__meta"><span class="social-card__n">Buy me a coffee</span><span class="social-card__h">earuvateja</span></span><span class="social-card__go" aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -517,12 +544,12 @@
     </h2>
     <div class="footer__grid">
       <nav class="footer__col" aria-label="Footer sections"><h4>Sections</h4><ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-      <div class="footer__col"><h4>Elsewhere</h4><ul><li><a href="https://github.com/EaruvaTeja" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/earuva-teja-5b5146298" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/_mr_heist_x/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.buymeacoffee.com/earuvateja" target="_blank" rel="noopener">Buy me a coffee</a></li></ul></div>
+      <div class="footer__col"><h4>Elsewhere</h4><ul><li><a href="https://github.com/EaruvaTeja" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/earuva-teja/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/earuva_teja/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.buymeacoffee.com/earuvateja" target="_blank" rel="noopener">Buy me a coffee</a></li></ul></div>
       <div class="footer__col"><h4>Contact</h4><ul><li><a href="mailto:earuvateja@gmail.com">earuvateja@gmail.com</a></li><li><a href="tel:+919100159469">+91 9100159469</a></li><li>Hyderabad, Telangana</li></ul></div>
     </div>
     <div class="footer__bottom">
       <span class="footer__copy">&copy; <span id="year"></span> Earuva Teja</span>
-      <div class="footer__cta"><a class="btn btn--ghost btn--sm" href="src/pdf/EaruvaTeja_Resume.pdf" download>Resume</a><button class="to-top" id="toTop" type="button">Back to top <span aria-hidden="true">↑</span></button></div>
+      <div class="footer__cta"><a class="btn btn--ghost btn--sm" href="https://drive.google.com/file/d/1Ihvww_fvg0vL37p-OpjVs4vQx4gs4FKc/view?usp=sharing" target="_blank" rel="noopener">Resume</a><button class="to-top" id="toTop" type="button">Back to top <span aria-hidden="true">↑</span></button></div>
     </div>
   </div>
 </footer>
