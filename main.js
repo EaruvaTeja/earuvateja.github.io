@@ -748,10 +748,9 @@
     $("#viewerTitle").textContent = c.getAttribute("data-title");
     $("#viewerMeta").textContent = c.getAttribute("data-meta");
     $("#viewerCount").textContent = (credIndex + 1) + " / " + creds.length;
-    $("#viewerPdf").href = c.getAttribute("data-pdf");
-    var verify = $("#viewerVerify"), v = c.getAttribute("data-verify");
-    if (v) { verify.href = v; verify.hidden = false; }
-    else { verify.hidden = true; verify.removeAttribute("href"); }
+    var link = $("#viewerLink");
+    link.href = c.getAttribute("data-link");
+    link.textContent = c.getAttribute("data-link-label") + " ↗";
   }
   function openViewer(i) { showCred(i); if (!viewer.open) viewer.showModal(); }
   creds.forEach(function (c, i) { c.addEventListener("click", function () { openViewer(i); }); });
