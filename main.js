@@ -131,7 +131,7 @@
       var t = ev.target;
       var field = t && t.closest ? t.closest("input, textarea, select") : null;
       var labelEl = t && t.closest ? t.closest("[data-cursor]") : null;
-      var linkEl = t && t.closest ? t.closest("a, button, [data-magnetic], summary, .tab, .panel-list span, .social-card") : null;
+      var linkEl = t && t.closest ? t.closest("a, button, [data-magnetic], summary, .tab, .panel-list span, .soc") : null;
       var label = labelEl ? labelEl.getAttribute("data-cursor") : "";
       cursor.classList.toggle("is-field", !!field);
       cursor.classList.toggle("is-label", !!label && !field);
@@ -142,6 +142,13 @@
     window.addEventListener("pointerup", function () { cursor.classList.remove("is-down"); });
     document.addEventListener("pointerleave", function () { cursor.style.opacity = "0"; });
     document.addEventListener("pointerenter", function () { if (pointer.seen) cursor.style.opacity = "1"; });
+    /* Dialogs live in the browser's top layer, above the page. Move the arrow into an open dialog so it stays on top. */
+    $$("dialog").forEach(function (dlg) {
+      new MutationObserver(function () {
+        if (dlg.open) dlg.appendChild(cursor);
+        else if (cursor.parentNode !== document.body) document.body.appendChild(cursor);
+      }).observe(dlg, { attributes: true, attributeFilter: ["open"] });
+    });
   }
   /* Project images: the whole card outline highlights while its image is hovered */
   $$(".pcard").forEach(function (card) {
@@ -792,6 +799,14 @@
       hideBubble();
       try { sessionStorage.setItem("et-coffee", "1"); } catch (e) {}
     });
+  }
+
+  /* The coffee button steps aside while the footer (and its own back-to-top button) is on screen */
+  var footerEl = $(".footer");
+  if (footerEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      document.body.classList.toggle("at-footer", entries[0].isIntersecting);
+    }, { rootMargin: "0px 0px -20% 0px" }).observe(footerEl);
   }
 
   /* Footer clock: local time in Hyderabad */

@@ -12,9 +12,9 @@
   --ink:#0A0B0F; --ink-2:#0E1016; --surface:#13161E; --surface-2:#1A1E28; --raise:#20252F;
   --line:#21262F; --line-2:#2D3440;
   --text:#EEF0F6; --muted:#9097A8; --dim:#5C6372;
-  --accent:#2DE2D6; --accent-rgb:45,226,214; --accent-ink:#03161A; --hot:#00EEFF;
+  --accent:#2DE2D6; --accent-rgb:45,226,214; --accent-ink:#03161A; --hot:#00EEFF; --name-hot:#00EEFF;
   --sclera:#FBFAF7; --pupil:#15110F;
-  --font-display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
   --font-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:72px; --s7:112px;
@@ -27,7 +27,7 @@
   --ink:#F6F7FB; --ink-2:#EDF0F6; --surface:#FFFFFF; --surface-2:#F0F3F9; --raise:#E8ECF4;
   --line:#DDE2EC; --line-2:#C5CCDB;
   --text:#0F1320; --muted:#4F5870; --dim:#7D8699;
-  --accent:#06857D; --accent-rgb:6,133,125; --accent-ink:#FFFFFF; --hot:#0076B8;
+  --accent:#06857D; --accent-rgb:6,133,125; --accent-ink:#FFFFFF; --hot:#0076B8; --name-hot:#4A2BD6;
   --sclera:#FFFFFF; --pupil:#15110F;
   color-scheme:light;
 }
@@ -84,11 +84,13 @@ kbd{font:500 .72rem var(--font-mono);display:inline-flex;align-items:center;just
   .cursor.is-label .cursor__shape{transform:scale(1.08)}
   .cursor.is-label .cursor__label{opacity:1;transform:none}
   .cursor.is-field{opacity:0!important}
+  :root[data-theme="light"] .cursor__shape{background:linear-gradient(140deg,#1B2033 0%,#2C3550 55%,#0F1320 100%);filter:drop-shadow(0 0 3px rgba(15,19,32,.35))}
+  :root[data-theme="light"] .cursor.is-link .cursor__shape{filter:drop-shadow(0 0 6px rgba(74,43,214,.55));background:linear-gradient(140deg,#4A2BD6,#2C3550)}
+  :root[data-theme="light"] .cursor__label{background:#0F1320;color:#FFFFFF}
   body.has-cursor{cursor:none}
   body.has-cursor *{cursor:none}
   body.has-cursor input, body.has-cursor textarea, body.has-cursor select{cursor:text}
-  body:has(dialog[open]) .cursor{opacity:0!important}
-  body:has(dialog[open]) *{cursor:auto!important}
+  body.has-cursor .palette .palette__item, body.has-cursor .viewer button, body.has-cursor .case button{cursor:none}
 }
 
 /* 5. Loader ------------------------------------------------------------------- */
@@ -184,13 +186,13 @@ kbd{font:500 .72rem var(--font-mono);display:inline-flex;align-items:center;just
 .hero__facts > div{padding-left:14px;border-left:1px solid var(--line-2)}
 
 /* 9. Name (the original letter-by-letter gradient and wobble, rebuilt) ---------- */
-.name{display:block;font:700 clamp(4.2rem,11vw,9.6rem)/.84 var(--font-display);letter-spacing:.02em;margin:0}
+.name{display:block;font:560 clamp(4.2rem,11vw,9.6rem)/.84 var(--font-display);letter-spacing:-.012em;font-optical-sizing:auto;margin:0}
 .name__line{display:block;white-space:nowrap;height:.86em}
-.hero .name{margin-bottom:var(--s4)}
+.hero .name{margin-bottom:var(--s5)}
 .name__l{display:inline-block;transform-origin:50% 100%}
 .name__l:hover{animation:jello-vertical .9s both}
-.name__g{display:inline-block;line-height:1;padding:0 0 .34em;margin:0 0 -.34em;background-image:linear-gradient(-45deg,var(--text),var(--accent),var(--text),var(--accent));background-size:400% 400%;background-position:100% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:nameFlow 2.6s linear 2}
-.name__l:hover .name__g{background-image:none;-webkit-text-fill-color:#00EEFF;color:#00EEFF}
+.name__g{display:inline-block;line-height:1;padding:0 0 .3em;margin:0 0 -.3em;background-image:linear-gradient(-45deg,var(--text),var(--accent),var(--text),var(--accent));background-size:400% 400%;background-position:100% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:nameFlow 2.6s linear 2}
+.name__l:hover .name__g{background-image:none;-webkit-text-fill-color:var(--name-hot);color:var(--name-hot)}
 .name__dot .name__g{background-image:none;-webkit-text-fill-color:var(--accent);color:var(--accent)}
 .name__sp{display:inline-block;width:.24em}
 @keyframes jello-vertical{0%,100%{transform:scale3d(1,1,1)}30%{transform:scale3d(.75,1.25,1)}40%{transform:scale3d(1.25,.75,1)}50%{transform:scale3d(.85,1.15,1)}65%{transform:scale3d(1.05,.95,1)}75%{transform:scale3d(.95,1.05,1)}}
@@ -524,21 +526,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .copy-email.is-copied .copy-email__chip{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
 /* 32. Social cards: icon, pointer glow, rotating arrow ------------------------------- */
-.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:var(--s6)}
 @media (max-width:760px){ .socials{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:420px){ .socials{grid-template-columns:1fr} .social-card__n{white-space:normal} }
-.social-card{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 22px;border-radius:var(--r2);background:var(--surface);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:border-color .5s,translate .7s var(--ease)}
-.social-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(var(--accent-rgb),.18),transparent 62%);opacity:0;transition:opacity .4s}
-.social-card:hover::before{opacity:1}
-.social-card:hover{border-color:rgba(var(--accent-rgb),.5);translate:0 -4px}
-.social-card__icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;border:1px solid var(--line-2);background:var(--ink-2);color:var(--accent);transition:transform .5s var(--ease),border-color .3s}
-.social-card:hover .social-card__icon{transform:rotate(-6deg) scale(1.05);border-color:rgba(var(--accent-rgb),.6)}
-.social-card__icon svg{width:21px;height:21px}
-.social-card__meta{display:grid;gap:3px;min-width:0}
-.social-card__n{font:700 1.12rem var(--font-display);letter-spacing:-.01em}
-.social-card__h{font:500 .74rem var(--font-mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.social-card__go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--muted);transition:transform .5s var(--ease),color .3s,border-color .3s}
-.social-card:hover .social-card__go{transform:rotate(45deg);color:var(--accent);border-color:var(--accent)}
 
 /* 34. Code windows ----------------------------------------------------------------------- */
 .code{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:color-mix(in srgb,var(--ink) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:translate .7s var(--ease),border-color .4s}
@@ -566,7 +554,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .footer__tag{color:var(--muted);max-width:44ch;font-size:.98rem;text-align:left}
 .footer__clock{display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border-radius:var(--r4);border:1px solid var(--line-2);font:500 .8rem var(--font-mono);color:var(--muted)}
 .footer__clock b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
-.name--footer{font-size:clamp(3.2rem,10.5vw,9.5rem);letter-spacing:.02em;line-height:.92;display:block}
+.name--footer{font-size:clamp(3.2rem,10.5vw,9.5rem);letter-spacing:-.012em;line-height:.92;display:block}
 .name--footer .name__line{display:block;white-space:nowrap}
 .footer__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line)}
 @media (max-width:640px){ .footer__grid{grid-template-columns:1fr} }
@@ -709,3 +697,29 @@ mark.hit{background:none;color:var(--accent);font-weight:800}
 /* Project card outline: highlights on the outside of the card while its image is hovered */
 .pcard{transition:border-color .45s var(--ease),box-shadow .6s var(--ease)}
 .pcard.is-media-hover{border-color:rgba(var(--accent-rgb),.9);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.55),0 0 26px -6px rgba(var(--accent-rgb),.55),0 30px 70px -36px rgba(var(--accent-rgb),.5)}
+
+/* Coffee steps aside while the footer is on screen */
+.coffee{transition:opacity .4s var(--ease),translate .5s var(--ease)}
+body.at-footer .coffee{opacity:0;translate:0 14px;pointer-events:none}
+
+/* 41. Socials: premium tiles, one per platform -------------------------------------------- */
+.socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-top:var(--s5)}
+.soc{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:22px 22px 22px 20px;border-radius:var(--r2);border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;overflow:hidden;transition:transform .6s var(--ease),border-color .4s,box-shadow .6s var(--ease),background-color .4s}
+.soc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--sx,0%) var(--sy,0%),rgba(var(--accent-rgb),.16),transparent 60%);opacity:0;transition:opacity .5s}
+.soc:hover{transform:translateY(-4px);border-color:rgba(var(--accent-rgb),.6);box-shadow:0 24px 60px -30px rgba(var(--accent-rgb),.55)}
+.soc:hover::before{opacity:1}
+.soc__ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line-2);color:var(--accent);transition:background-color .4s,color .4s,border-color .4s,transform .6s var(--ease)}
+.soc__ico svg{width:24px;height:24px}
+.soc:hover .soc__ico{background:var(--accent);color:var(--accent-ink);border-color:transparent;transform:rotate(-6deg) scale(1.04)}
+.soc__txt{display:grid;gap:4px;min-width:0}
+.soc__name{font:600 1.08rem var(--font-body);letter-spacing:-.01em;color:var(--text)}
+.soc__handle{font:500 .8rem var(--font-mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.soc__arrow{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--muted);transition:transform .6s var(--ease),color .3s,border-color .3s,background-color .3s}
+.soc__arrow svg{width:16px;height:16px}
+.soc:hover .soc__arrow{transform:rotate(45deg);color:var(--accent);border-color:rgba(var(--accent-rgb),.6)}
+@media (min-width:1080px){.socials{grid-template-columns:repeat(4,minmax(0,1fr))}.soc{grid-template-columns:1fr;gap:20px;padding:24px}.soc__arrow{position:absolute;top:18px;right:18px}.soc__ico{width:58px;height:58px;border-radius:18px}}
+@media (max-width:520px){.socials{gap:12px}.soc{grid-template-columns:1fr;gap:14px;padding:18px}.soc__arrow{display:none}.soc__ico{width:46px;height:46px;border-radius:14px}.soc__ico svg{width:21px;height:21px}.soc__name{font-size:.98rem}.soc__handle{white-space:normal;overflow-wrap:anywhere}}
+
+/* The floating back-to-top steps aside on the footer, where the footer has its own */
+body.at-footer .fab{opacity:0;pointer-events:none;translate:0 14px}
+.fab{transition:opacity .4s var(--ease),translate .5s var(--ease)}
