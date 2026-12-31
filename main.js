@@ -118,42 +118,38 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 2200);
   }
 
-  /* E. Pointer: a gradient arrow with a halo that follows with a little lag. The halo loop stops when it settles. */
-  var cursor = $("#cursor"), cHalo = $(".cursor__halo", cursor), cLabel = $("#cursorLabel");
+  /* E. Pointer: one arrow that follows the pointer. Text fields keep the native caret; dialogs keep the native pointer. */
+  var cursor = $("#cursor"), cLabel = $("#cursorLabel");
   var pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, seen: false };
-  var halo = { x: pointer.x, y: pointer.y, running: false };
   var cursorOn = fine && !reduce;
-  function haloTick() {
-    halo.x += (pointer.x - halo.x) * 0.2;
-    halo.y += (pointer.y - halo.y) * 0.2;
-    cHalo.style.transform = "translate3d(" + halo.x.toFixed(1) + "px," + halo.y.toFixed(1) + "px,0)";
-    if (Math.abs(pointer.x - halo.x) > 0.2 || Math.abs(pointer.y - halo.y) > 0.2) requestAnimationFrame(haloTick);
-    else halo.running = false;
-  }
-  function kickHalo() { if (!halo.running) { halo.running = true; requestAnimationFrame(haloTick); } }
   if (cursorOn) {
     document.body.classList.add("has-cursor");
-    window.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      pointer.x = e.clientX; pointer.y = e.clientY;
-      cursor.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+    window.addEventListener("pointermove", function (ev) {
+      if (ev.pointerType === "touch") return;
+      cursor.style.transform = "translate3d(" + ev.clientX + "px," + ev.clientY + "px,0)";
       cursor.style.opacity = "1";
-      kickHalo();
-      var t = e.target;
+      var t = ev.target;
+      var field = t && t.closest ? t.closest("input, textarea, select") : null;
       var labelEl = t && t.closest ? t.closest("[data-cursor]") : null;
-      var linkEl = t && t.closest ? t.closest("a, button, [data-magnetic], summary, .tab, .panel-list span, .social-card, .pcard__media") : null;
-      var textEl = t && t.closest ? t.closest("p, h1, h2, h3, h4, li, dd, blockquote") : null;
+      var linkEl = t && t.closest ? t.closest("a, button, [data-magnetic], summary, .tab, .panel-list span, .social-card") : null;
       var label = labelEl ? labelEl.getAttribute("data-cursor") : "";
-      cursor.classList.toggle("is-label", !!label);
+      cursor.classList.toggle("is-field", !!field);
+      cursor.classList.toggle("is-label", !!label && !field);
       cLabel.textContent = label;
-      cursor.classList.toggle("is-link", !label && !!linkEl);
-      cursor.classList.toggle("is-text", !label && !linkEl && !!textEl);
+      cursor.classList.toggle("is-link", !label && !field && !!linkEl);
     }, { passive: true });
     window.addEventListener("pointerdown", function () { cursor.classList.add("is-down"); });
     window.addEventListener("pointerup", function () { cursor.classList.remove("is-down"); });
     document.addEventListener("pointerleave", function () { cursor.style.opacity = "0"; });
-    document.addEventListener("pointerenter", function () { cursor.style.opacity = "1"; });
+    document.addEventListener("pointerenter", function () { if (pointer.seen) cursor.style.opacity = "1"; });
   }
+  /* Project images: the whole card outline highlights while its image is hovered */
+  $$(".pcard").forEach(function (card) {
+    var media = $(".pcard__media", card);
+    if (!media) return;
+    media.addEventListener("pointerenter", function () { card.classList.add("is-media-hover"); });
+    media.addEventListener("pointerleave", function () { card.classList.remove("is-media-hover"); });
+  });
 
   /* F. Ambient background: orbs drift against the pointer, spotlight follows it */
   var bgEl = $(".bg");
@@ -184,7 +180,7 @@
       el.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   }
-  $$("[data-spot], .pcard__media, .cred").forEach(bindSpot);
+  $$("[data-spot], .cred").forEach(bindSpot);
 
   /* H. Eyes: pupils sit in the measured sockets; the figure leans toward the pointer */
   var figures = $$("[data-figure]").map(function (el) { return { el: el, nx: 0, ny: 0, tx: 0, ty: 0 }; });
