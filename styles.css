@@ -185,12 +185,13 @@ kbd{font:500 .72rem var(--font-mono);display:inline-flex;align-items:center;just
 .name{display:block;font:800 clamp(4.2rem,11vw,9.6rem)/.96 var(--font-display);letter-spacing:-.035em;margin:0}
 .name__line{display:block;white-space:nowrap}
 .name__l{display:inline-block;transform-origin:50% 100%;will-change:transform}
-.name__l:hover{animation:letterJump .7s var(--ease) both}
+.name:hover .name__l{animation:letterWave .9s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
+.name__l:hover .name__g{color:var(--hot)}
 .name__g{display:inline-block;line-height:1.1;padding:0 0 .26em;margin:0 0 -.26em;background-image:linear-gradient(-45deg,var(--text),var(--accent),var(--text),var(--accent));background-size:400% 400%;background-position:100% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:nameFlow 2.6s linear 2}
 .name__l:hover .name__g{background-image:none;-webkit-text-fill-color:var(--hot);color:var(--hot)}
 .name__dot .name__g{background-image:none;-webkit-text-fill-color:var(--accent);color:var(--accent)}
 .name__sp{display:inline-block;width:.24em}
-@keyframes letterJump{0%{transform:translateY(0) scale(1,1)}28%{transform:translateY(-.2em) scale(.96,1.06)}52%{transform:translateY(0) scale(1.06,.94)}72%{transform:translateY(-.06em) scale(1,1)}100%{transform:translateY(0)}}
+@keyframes letterWave{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-.2em) scale(.97,1.05)}55%{transform:translateY(.03em) scale(1.04,.95)}78%{transform:translateY(-.04em) scale(1,1)}100%{transform:translateY(0)}}
 @keyframes nameFlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
 
 /* 10. Character & eyes ------------------------------------------------------------ */

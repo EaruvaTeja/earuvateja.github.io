@@ -264,7 +264,7 @@
 
   function heroIntro() {
     if (!hasGSAP || reduce) return;
-    gsap.from(".hero .name__l", { y: 110, opacity: 0, duration: 1.2, ease: "expo.out", stagger: 0.06 });
+    gsap.from(".hero .name__l", { y: 110, opacity: 0, duration: 1.2, ease: "expo.out", stagger: 0.06, clearProps: "transform,opacity" });
     gsap.from(".hero__art .figure", { scale: 0.9, opacity: 0, duration: 1.6, ease: "expo.out", delay: 0.2 });
     gsap.from(".hero .reveal", { y: 28, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.09, delay: 0.4 });
   }
@@ -320,7 +320,7 @@
         onUpdate: function () { el.textContent = Math.round(o.v); } });
     });
 
-    gsap.from(".name--footer .name__l", { y: 90, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.05,
+    gsap.from(".name--footer .name__l", { y: 90, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.05, clearProps: "transform,opacity",
       scrollTrigger: { trigger: ".footer", start: "top 86%", once: true } });
 
     window.addEventListener("load", function () { ScrollTrigger.refresh(); });
@@ -765,7 +765,31 @@
   });
 
   /* R. Boot ------------------------------------------------------------------------------- */
-    /* Footer clock: local time in Hyderabad */
+    /* Names: letters are separate boxes, so the browser cannot kern them. Measure each pair in the loaded
+     font and apply the difference as a margin, so "Te", "ja", "va" are spaced like normal type. */
+  function kernName(nameEl) {
+    var ctx = document.createElement("canvas").getContext("2d");
+    var cs = getComputedStyle(nameEl);
+    ctx.font = cs.fontWeight + " 100px " + cs.fontFamily;
+    $$(".name__line", nameEl).forEach(function (line) {
+      var letters = $$(".name__l", line);
+      letters.forEach(function (el, i) {
+        el.style.setProperty("--i", String(i));
+        var next = letters[i + 1];
+        if (!next || el.nextElementSibling !== next) return;   // no kerning across the word space
+        var a = el.textContent, b = next.textContent;
+        var kern = (ctx.measureText(a + b).width - ctx.measureText(a).width - ctx.measureText(b).width) / 100;
+        el.style.marginRight = kern.toFixed(4) + "em";
+      });
+    });
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { $$(".name").forEach(kernName); });
+  } else {
+    $$(".name").forEach(kernName);
+  }
+
+  /* Footer clock: local time in Hyderabad */
   var clockEl = $("#localTime");
   function tickClock() {
     try {
