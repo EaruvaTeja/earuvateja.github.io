@@ -1,7 +1,7 @@
 /* Service worker: caches the site shell so repeat visits load instantly.
    HTML is network-first (fresh content when online, cached copy offline).
    Static files are cache-first. Bump CACHE when shipping changes. */
-var CACHE = "et-portfolio-v6";
+var CACHE = "et-portfolio-v11";
 var SHELL = [
   "./",
   "index.html",
@@ -30,31 +30,16 @@ self.addEventListener("fetch", function (event) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-
-  var isPage = req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") > -1;
-  if (isPage) {
-    event.respondWith(
-      fetch(req).then(function (res) {
+  // Network first: visitors always get the latest files when online; the cache is used only offline.
+  event.respondWith(
+    fetch(req).then(function (res) {
+      if (res.ok) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () {
-        return caches.match(req).then(function (hit) { return hit || caches.match("index.html"); });
-      })
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) { return hit || caches.match("index.html"); });
     })
   );
 });

@@ -20,7 +20,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Hanken+Grotesk:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232DE2D6'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='13' font-weight='800' text-anchor='middle' fill='%230A0B0F'%3EET%3C/text%3E%3C/svg%3E" />
 <link rel="preload" href="src/png/footer-anime.png" as="image" fetchpriority="high" />
 <link rel="stylesheet" href="styles.css?v=6" />
@@ -50,7 +50,8 @@
 
 <!-- Pointer -->
 <div class="cursor" id="cursor" aria-hidden="true">
-  <img class="cursor__img" src="src/cursor/arrow.png" width="26" height="29" alt="" draggable="false" />
+  <span class="cursor__halo" aria-hidden="true"></span>
+  <span class="cursor__shape" aria-hidden="true"></span>
   <span class="cursor__label" id="cursorLabel"></span>
 </div>
 
@@ -308,7 +309,7 @@
       <div class="work-meta"><p class="work-hint" aria-hidden="true">Scroll to explore <span class="arrow">→</span></p><p class="work-index" aria-live="off"><span id="workIndex">01</span> / 05</p></div>
     </div>
     <div class="work-track" id="workTrack">
-      <article class="pcard" data-spot data-title="Full-Stack Food Delivery Platform" data-date="Jul 2026 to Dec 2026" data-link="https://github.com/EaruvaTeja" data-stack="Django, DRF, MySQL, JWT, Razorpay, Next.js">
+      <article class="pcard" data-title="Full-Stack Food Delivery Platform" data-date="Jul 2026 to Dec 2026" data-link="https://github.com/EaruvaTeja" data-stack="Django, DRF, MySQL, JWT, Razorpay, Next.js">
         <div class="pcard__media" aria-hidden="true"><span class="pcard__num">01</span><span class="pcard__mono">FD</span><div class="code" aria-label="Illustrative code excerpt, serializers.py"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">serializers.py</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c"># stack excerpt, illustrative</span></span><span class="ln"><span class="k">class</span> <span class="f">OrderSerializer</span>(<span class="f">ModelSerializer</span>):</span><span class="ln">    <span class="v">fields</span> = [<span class="s">"id"</span>, <span class="s">"status"</span>, <span class="s">"total"</span>]</span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Jul 2026 to Dec 2026</p>
@@ -318,7 +319,7 @@
           <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
         </div>
       </article>
-      <article class="pcard" data-spot data-title="Order Management System" data-date="Mar 2026 to Jul 2026" data-link="https://github.com/EaruvaTeja/Shopping-app" data-stack="Django REST, MySQL, JWT, GitHub Actions">
+      <article class="pcard" data-title="Order Management System" data-date="Mar 2026 to Jul 2026" data-link="https://github.com/EaruvaTeja/Shopping-app" data-stack="Django REST, MySQL, JWT, GitHub Actions">
         <div class="pcard__media" aria-hidden="true"><span class="pcard__num">02</span><span class="pcard__mono">OM</span><div class="code" aria-label="Illustrative code excerpt, permissions.py"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">permissions.py</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c"># stack excerpt, illustrative</span></span><span class="ln"><span class="k">class</span> <span class="f">IsRoleAdmin</span>(<span class="f">BasePermission</span>):</span><span class="ln">    <span class="k">def</span> <span class="f">has_permission</span>(self, req, view): <span class="c">...</span></span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Mar 2026 to Jul 2026</p>
@@ -328,7 +329,7 @@
           <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
         </div>
       </article>
-      <article class="pcard" data-spot data-title="Flight Fare Prediction and Delay Analysis" data-date="Oct 2025 to Feb 2026" data-link="https://github.com/EaruvaTeja" data-stack="Python, Scikit-learn, XGBoost, EDA">
+      <article class="pcard" data-title="Flight Fare Prediction and Delay Analysis" data-date="Oct 2025 to Feb 2026" data-link="https://github.com/EaruvaTeja" data-stack="Python, Scikit-learn, XGBoost, EDA">
         <div class="pcard__media" aria-hidden="true"><span class="pcard__num">03</span><span class="pcard__mono">FF</span><div class="code" aria-label="Illustrative code excerpt, train.py"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">train.py</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c"># stack excerpt, illustrative</span></span><span class="ln"><span class="v">model</span> = <span class="f">XGBClassifier</span>(<span class="v">n_estimators</span>=<span class="n">300</span>)</span><span class="ln">model.<span class="f">fit</span>(X_train, y_train)</span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Oct 2025 to Feb 2026</p>
@@ -338,7 +339,7 @@
           <button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button>
         </div>
       </article>
-      <article class="pcard" data-spot data-title="Thriveni Enterprise" data-date="Solar production app" data-link="https://github.com/EaruvaTeja/EaruvaTeja" data-live="https://thrivenienterprise.com" data-stack="Next.js, Google Sheets, Apps Script">
+      <article class="pcard" data-title="Thriveni Enterprise" data-date="Solar production app" data-link="https://github.com/EaruvaTeja/EaruvaTeja" data-live="https://thrivenienterprise.com" data-stack="Next.js, Google Sheets, Apps Script">
         <div class="pcard__media" aria-hidden="true"><span class="pcard__num">04</span><span class="pcard__mono">TE</span><div class="code" aria-label="Illustrative code excerpt, sync.gs"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">sync.gs</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c">// stack excerpt, illustrative</span></span><span class="ln"><span class="k">const</span> <span class="v">rows</span> = sheet.<span class="f">getDataRange</span>().<span class="f">getValues</span>();</span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Solar production app</p>
@@ -348,7 +349,7 @@
           <div class="pcard__cta"><a class="pcard__live" href="https://thrivenienterprise.com" target="_blank" rel="noopener" data-cursor="Live">Live site <span aria-hidden="true">↗</span></a><button class="case-btn" type="button" data-case>View details <span aria-hidden="true">→</span></button></div>
         </div>
       </article>
-      <article class="pcard" data-spot data-title="Hearth Media Player" data-date="Web video library" data-link="https://github.com/EaruvaTeja" data-live="https://hearthplay.pages.dev" data-stack="FastAPI, REST, VPS">
+      <article class="pcard" data-title="Hearth Media Player" data-date="Web video library" data-link="https://github.com/EaruvaTeja" data-live="https://hearthplay.pages.dev" data-stack="FastAPI, REST, VPS">
         <div class="pcard__media" aria-hidden="true"><span class="pcard__num">05</span><span class="pcard__mono">HM</span><div class="code" aria-label="Illustrative code excerpt, stream.py"><div class="code__bar"><i></i><i></i><i></i><span class="code__file">stream.py</span><span class="code__tag">excerpt</span></div><pre class="code__pre"><code><span class="ln"><span class="c"># stack excerpt, illustrative</span></span><span class="ln"><span class="d">@app.get("/stream/{file_id}")</span></span><span class="ln"><span class="k">async def</span> <span class="f">stream</span>(file_id: <span class="v">str</span>): <span class="c">...</span></span></code></pre></div></div>
         <div class="pcard__body">
           <p class="pcard__meta">Web video library</p>
@@ -519,13 +520,6 @@
   <div class="container">
     <div class="footer__top">
       <div class="footer__who">
-        <div class="figure figure--mini" data-figure>
-          <div class="figure__stage">
-            <img class="figure__img" src="src/png/footer-anime.png" alt="" width="1024" height="1536" loading="lazy" />
-            <span class="eye eye--l" aria-hidden="true"><span class="pupil"></span><span class="lid"></span></span>
-            <span class="eye eye--r" aria-hidden="true"><span class="pupil"></span><span class="lid"></span></span>
-          </div>
-        </div>
         <p class="footer__tag">APIs, dashboards and the data behind them, built in Hyderabad.</p>
       </div>
       <div class="footer__clock" aria-label="Local time in Hyderabad"><span class="live" aria-hidden="true"></span><span>Hyderabad · <b id="localTime">--:--</b> IST</span></div>
@@ -553,8 +547,18 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
-<!-- Buy Me a Coffee floating button (original widget settings) -->
-<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="earuvateja" data-description="Welcome to my portfolio!" data-message="Thanks for stopping by, if you liked what you saw, a coffee helps keep it going!" data-color="#16b5ad" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+<!-- Floating support button: a bubble appears after the page has loaded; the button is always on top -->
+<aside class="coffee" id="coffee" aria-label="Support this portfolio">
+  <div class="coffee__bubble" id="coffeeBubble" role="status" hidden>
+    <p>Welcome to my portfolio! If you like what you see, a coffee keeps it going.</p>
+    <button class="coffee__x" id="coffeeX" type="button" aria-label="Dismiss message">&times;</button>
+  </div>
+  <a class="coffee__btn" href="https://www.buymeacoffee.com/earuvateja" target="_blank" rel="noopener" data-cursor="Support">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v7a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V9"/><path d="M8 2c0 1-1 1-1 2s1 1 1 2M13 2c0 1-1 1-1 2s1 1 1 2"/></svg>
+    <span>Buy me a coffee</span>
+  </a>
+</aside>
+
 <script defer src="main.js?v=6"></script>
 </body>
 </html>
