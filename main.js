@@ -118,19 +118,30 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 2200);
   }
 
-  /* E. Pointer: an arrow cursor that follows the pointer directly (no animation loop) */
-  var cursor = $("#cursor"), cLabel = $("#cursorLabel");
+  /* E. Pointer: a gradient arrow with a halo that follows with a little lag. The halo loop stops when it settles. */
+  var cursor = $("#cursor"), cHalo = $(".cursor__halo", cursor), cLabel = $("#cursorLabel");
   var pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, seen: false };
+  var halo = { x: pointer.x, y: pointer.y, running: false };
   var cursorOn = fine && !reduce;
+  function haloTick() {
+    halo.x += (pointer.x - halo.x) * 0.2;
+    halo.y += (pointer.y - halo.y) * 0.2;
+    cHalo.style.transform = "translate3d(" + halo.x.toFixed(1) + "px," + halo.y.toFixed(1) + "px,0)";
+    if (Math.abs(pointer.x - halo.x) > 0.2 || Math.abs(pointer.y - halo.y) > 0.2) requestAnimationFrame(haloTick);
+    else halo.running = false;
+  }
+  function kickHalo() { if (!halo.running) { halo.running = true; requestAnimationFrame(haloTick); } }
   if (cursorOn) {
     document.body.classList.add("has-cursor");
     window.addEventListener("pointermove", function (e) {
       if (e.pointerType === "touch") return;
+      pointer.x = e.clientX; pointer.y = e.clientY;
       cursor.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
       cursor.style.opacity = "1";
+      kickHalo();
       var t = e.target;
       var labelEl = t && t.closest ? t.closest("[data-cursor]") : null;
-      var linkEl = t && t.closest ? t.closest("a, button, [data-magnetic], summary, .tab, .panel-list span, .social-card, .pcard") : null;
+      var linkEl = t && t.closest ? t.closest("a, button, [data-magnetic], summary, .tab, .panel-list span, .social-card, .pcard__media") : null;
       var textEl = t && t.closest ? t.closest("p, h1, h2, h3, h4, li, dd, blockquote") : null;
       var label = labelEl ? labelEl.getAttribute("data-cursor") : "";
       cursor.classList.toggle("is-label", !!label);
@@ -173,7 +184,7 @@
       el.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   }
-  $$("[data-spot], .pcard, .cred").forEach(bindSpot);
+  $$("[data-spot], .pcard__media, .cred").forEach(bindSpot);
 
   /* H. Eyes: pupils sit in the measured sockets; the figure leans toward the pointer */
   var figures = $$("[data-figure]").map(function (el) { return { el: el, nx: 0, ny: 0, tx: 0, ty: 0 }; });
@@ -264,7 +275,6 @@
 
   function heroIntro() {
     if (!hasGSAP || reduce) return;
-    gsap.from(".hero .name__l", { y: 110, opacity: 0, duration: 1.2, ease: "expo.out", stagger: 0.06, clearProps: "transform,opacity" });
     gsap.from(".hero__art .figure", { scale: 0.9, opacity: 0, duration: 1.6, ease: "expo.out", delay: 0.2 });
     gsap.from(".hero .reveal", { y: 28, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.09, delay: 0.4 });
   }
@@ -320,8 +330,6 @@
         onUpdate: function () { el.textContent = Math.round(o.v); } });
     });
 
-    gsap.from(".name--footer .name__l", { y: 90, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.05, clearProps: "transform,opacity",
-      scrollTrigger: { trigger: ".footer", start: "top 86%", once: true } });
 
     window.addEventListener("load", function () { ScrollTrigger.refresh(); });
   }
@@ -687,21 +695,6 @@
     });
   }
 
-  if (fine && !reduce) {
-    $$(".pcard").forEach(function (card) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        card.classList.add("is-tilting");
-        card.style.transform = "rotateX(" + (-py * 5).toFixed(2) + "deg) rotateY(" + (px * 7).toFixed(2) + "deg)";
-      });
-      card.addEventListener("pointerleave", function () {
-        card.classList.remove("is-tilting");
-        card.style.transform = "";
-      });
-    });
-  }
 
   var tracks = $$("[data-marquee]");
   tracks.forEach(function (t) {
@@ -774,7 +767,6 @@
     $$(".name__line", nameEl).forEach(function (line) {
       var letters = $$(".name__l", line);
       letters.forEach(function (el, i) {
-        el.style.setProperty("--i", String(i));
         var next = letters[i + 1];
         if (!next || el.nextElementSibling !== next) return;   // no kerning across the word space
         var a = el.textContent, b = next.textContent;
@@ -787,6 +779,23 @@
     document.fonts.ready.then(function () { $$(".name").forEach(kernName); });
   } else {
     $$(".name").forEach(kernName);
+  }
+
+  /* Coffee bubble: appears only after the page has fully loaded, then fades on its own */
+  var bubble = $("#coffeeBubble"), coffeeDone = false;
+  try { coffeeDone = sessionStorage.getItem("et-coffee") === "1"; } catch (e) {}
+  if (!coffeeDone) {
+    var showBubble = function () {
+      bubble.hidden = false;
+      var hideT = setTimeout(hideBubble, 8000);
+      bubble.addEventListener("pointerenter", function () { clearTimeout(hideT); }, { once: true });
+    };
+    var hideBubble = function () { bubble.hidden = true; };
+    window.addEventListener("load", function () { setTimeout(showBubble, 3500); });
+    $("#coffeeX").addEventListener("click", function () {
+      hideBubble();
+      try { sessionStorage.setItem("et-coffee", "1"); } catch (e) {}
+    });
   }
 
   /* Footer clock: local time in Hyderabad */
